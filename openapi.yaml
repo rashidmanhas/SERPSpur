@@ -457,7 +457,7 @@ paths:
       tags:
         - Keyword Research API
       summary: Single Keyword Intelligence & Related Cluster Scan (Depth 0–4)
-      description: "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Credit Cost: Vault: 5 Cr | D0: 15 | Lite: 18 | D2: 22 | Full 100: 30 | Mega: 50 Cr."
+      description: "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live upstream monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 5 Cr | D0: 15 | Lite: 18 | D2: 22 | Full 100: 30 | Mega: 50 Cr."
       operationId: ep_get_keywords
       responses:
         '200':
@@ -567,22 +567,24 @@ paths:
       tags:
         - 7-Engine SERP API
       summary: Single-Engine Live SERP & Dynamic Rank Match
-      description: "Fetches organic results, AI Overview detection, and SERP features for a keyword on any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank without extra credits. Credit Cost: Vault (24h): 3 Cr | Live: 15 Cr."
+      description: "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (Did you mean) for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank without extra credits. Supports ?format=csv. Credit Cost: Vault (24h): 3 Cr | Live: 15 Cr."
       operationId: ep_get_serp
       responses:
         '200':
-          description: Successful response (JSON or text/csv when ?format=csv is supported).
+          description: Successful response (JSON or text/csv when ?format=csv is passed).
         '401':
           description: Unauthorized — invalid or missing API key (0 credits charged).
         '402':
           description: Insufficient wallet credits (0 credits charged).
         '429':
           description: Rate, burst, or live-concurrency limit exceeded (0 credits charged).
+        '502':
+          description: Transient upstream search-engine error after retry (0 credits charged).
       parameters:
         - name: keyword
           in: query
           required: true
-          description: Search query to check.
+          description: Search query to check (alias q).
           schema:
             type: string
         - name: engine
@@ -594,13 +596,19 @@ paths:
         - name: location
           in: query
           required: false
-          description: Country / market name (e.g. United States, United Kingdom, Germany, India).
+          description: Country / market name or ISO-2 code (e.g. United States or us, gb, de, in). Aliases country, gl.
           schema:
             type: string
         - name: language
           in: query
           required: false
-          description: Search interface language.
+          description: ISO-2 language code (default en) or full name (e.g. English, automatically normalized). Alias hl.
+          schema:
+            type: string
+        - name: device
+          in: query
+          required: false
+          description: "\"desktop\" (default) or \"mobile\" (Google, Bing, Yahoo, YouTube)."
           schema:
             type: string
         - name: domain
@@ -612,13 +620,37 @@ paths:
         - name: depth
           in: query
           required: false
-          description: SERP result depth (10–100).
+          description: SERP result depth (10–100, default 10).
           schema:
             type: integer
         - name: mode
           in: query
           required: false
-          description: "\"sandbox\" (0 Cr), \"vault\" (24h cache), \"live\", or \"auto\"."
+          description: "\"sandbox\" (0 Cr), \"vault\" (24h cache), \"live\" (always fresh), or \"auto\"."
+          schema:
+            type: string
+        - name: ai_overview
+          in: query
+          required: false
+          description: "Google only: pass \"full\" to load asynchronous AI Overviews with markdown & references (adds latency)."
+          schema:
+            type: string
+        - name: paa_depth
+          in: query
+          required: false
+          description: "Google only: People Also Ask expansion click depth (0–2, default 0)."
+          schema:
+            type: integer
+        - name: exact
+          in: query
+          required: false
+          description: "Google only: set 1/true to pass nfpr=1 (disables spellcheck auto-correction). Alias nfpr."
+          schema:
+            type: boolean
+        - name: format
+          in: query
+          required: false
+          description: "\"json\" (default) or \"csv\" (RFC-4180 organic results export)."
           schema:
             type: string
   /serp/multi:

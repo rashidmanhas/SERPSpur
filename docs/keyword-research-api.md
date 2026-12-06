@@ -29,7 +29,8 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 
 - **Base URL:** `https://serpspur.com/api/v1/keywords`
 - **Credit Cost:** Vault: 5 Cr | D0: 15 | Lite: 18 | D2: 22 | Full 100: 30 | Mega: 50 Cr
-- **Cache Policy:** 30-Day Keyword Vault
+- **Cache Policy:** 30-Day Keyword Vault (`<= 1 month` freshness)
+- **Data Freshness:** Live calls pull fresh upstream monthly Google Ads/Labs search volume metrics (`<= 1 month old`); optional shared Vault cache TTL is **30 days** per `(keyword, country, language)`.
 
 Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs).
 
