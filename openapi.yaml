@@ -49,7 +49,7 @@ tags:
   - name: TAI™ Authenticity API
     description: Protect link marketplaces, M&A buyers, and media agencies from domains with artificially inflated traffic charts. SERPSpur's proprietary 4-Pillar Traffic Authenticity Index (TAI™) evaluates Intent Authenticity, Referral Hygiene, Authority Equilibrium, and Routing Integrity to output a 0–100 trust score, verified human share %, valuation multiplier, boolean fraud signals, and a verifiable public certificate URL.
   - name: MCP Server
-    description: "Expose 24 cost-labeled SEO, SERP, Keyword, Backlink, Site Audit, TAI™ Bot Forensics, AI Mentions, and Read-Only Saved Project tools directly to AI coding and chat assistants over standard MCP Streamable HTTP (JSON-RPC 2.0) — with zero-config OAuth 2.1 + PKCE + Dynamic Client Registration or Bearer ss_live_... API keys."
+    description: "Expose 24 cost-labeled SEO, SERP, Keyword, Backlink, Site Audit, TAI™ Bot Forensics, AI Mentions, and Read-Only Saved Project tools directly to any MCP-compatible AI coding, chat, or automation assistant over standard MCP Streamable HTTP (JSON-RPC 2.0) — with zero-config OAuth 2.1 + PKCE + Dynamic Client Registration, Bearer ss_live_... API keys, Node.js stdio bridge, or Docker."
 paths:
   /account:
     get:

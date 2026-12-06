@@ -1,9 +1,9 @@
 # SERPSpur Model Context Protocol (MCP) Server
 
-> **AI Agent & LLM Integration** · `LIVE | Streamable HTTP + OAuth 2.1 + stdio` · **24 Tools · 4 Prompts · 2 Resources**  
+> **AI Agent & LLM Integration** · `LIVE | Streamable HTTP + OAuth 2.1 + stdio + Docker` · **24 Tools · 4 Prompts · 2 Resources**  
 > Interactive Portal & Live Handshake Tester: [serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp) · Web Reference: [serpspur.com/api-docs/mcp-server/](https://serpspur.com/api-docs/mcp-server/)
 
-Connect **Claude.ai, ChatGPT, Claude Code, Claude Desktop, Cursor, VS Code Copilot, Windsurf, Antigravity, n8n**, and custom AI agents directly to all **7 SERPSpur SEO & AI Intelligence APIs** plus **read-only access to your saved SERPSpur site audit projects** — over one unified, rollover-credit wallet with Vault-first caching, per-key scopes, and daily credit guardrails.
+Connect **any MCP-compatible AI tool** — including **Claude (Web & Desktop), ChatGPT, Claude Code, Cursor, Gemini CLI, OpenAI Codex CLI, VS Code Copilot, Windsurf, Docker, Antigravity, n8n, Make, Zapier, LangChain, Cline, Zed**, and custom agents — directly to all **7 SERPSpur SEO & AI Intelligence APIs** plus **read-only access to your saved SERPSpur site audit projects** over one unified, rollover-credit wallet with Vault-first caching, per-key scopes, and daily credit guardrails.
 
 ---
 
@@ -29,10 +29,10 @@ Connect **Claude.ai, ChatGPT, Claude Code, Claude Desktop, Cursor, VS Code Copil
 
 ```mermaid
 flowchart LR
-    C1["Claude.ai / ChatGPT"] -->|"OAuth 2.1 + PKCE (S256)"| OA["/api/v1/oauth/*"]
+    C1["Claude / ChatGPT / Cursor OAuth"] -->|"OAuth 2.1 + PKCE (S256)"| OA["/api/v1/oauth/*"]
     C1 -->|"Streamable HTTP (Bearer)"| MCP["POST /api/v1/mcp"]
-    C2["Cursor / Claude Code / VS Code / Windsurf"] -->|"Streamable HTTP (Bearer / X-API-Key)"| MCP
-    C3["Claude Desktop (stdio)"] -->|"JSON-RPC over stdin/stdout"| BR["npx @serpspur/mcp"]
+    C2["Claude Code / Gemini CLI / Codex CLI / VS Code / Windsurf / n8n"] -->|"Streamable HTTP (Bearer / X-API-Key)"| MCP
+    C3["Claude Desktop / Docker / stdio Clients"] -->|"JSON-RPC over stdin/stdout"| BR["@serpspur/mcp or Docker"]
     BR -->|"Streamable HTTP"| MCP
     OA -->|"Mints scoped revocable token"| KEYS["wp_blc_developer_api_keys"]
     MCP -->|"SHA-256 auth + scope + cap check"| KEYS
@@ -63,7 +63,7 @@ flowchart LR
 - **Supported JSON-RPC methods:** `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`, `prompts/list`, `prompts/get`, `resources/list`, `resources/read`.
 - **HTTP method semantics:**
   - `POST` → JSON-RPC 2.0 response (`200 OK`, `application/json`), or `202 Accepted` with empty body for `notifications/*`.
-  - `GET` → `405 Method Not Allowed` with `Allow: POST, DELETE, OPTIONS` and server discovery metadata (standard stateless Streamable HTTP behavior).
+  - `GET` → `405 Method Not Allowed` with `Allow: POST, DELETE, OPTIONS` and server discovery metadata (standard stateless Streamable HTTP behavior — **seeing HTTP 405 JSON when opening `https://serpspur.com/api/v1/mcp` in a web browser is expected and confirms the server is live**). Use [serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp) for the human-facing interactive setup page.
   - `DELETE` → `204 No Content` (stateless session teardown).
   - `OPTIONS` → `204 No Content` with CORS headers.
 - **Unauthenticated `POST`:** Returns `HTTP 401 Unauthorized` with:
@@ -76,81 +76,39 @@ flowchart LR
 
 ## Quick Start by Client
 
-> **First time?** Generate a dedicated MCP key with a recommended `500 Cr/day` guardrail at **[serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp)** — or test immediately with **`ss_live_sandbox_demo`** (0 credits, read-only mock data).
+SERPSpur implements the open **MCP Streamable HTTP** specification (`POST /api/v1/mcp`), so **one endpoint serves every MCP-compatible AI tool** — not just ChatGPT and Claude.
 
-### 1. Claude.ai & ChatGPT (1-Click OAuth 2.1 — No API Key Needed)
+> **First time?** Use the interactive tabbed setup card with 1-click scoped key generation (`500 Cr/day` default guardrail) and live 0-credit handshake tester at **[serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp)** — or test immediately with **`ss_live_sandbox_demo`** (0 credits, read-only mock data).
 
-1. Open **Settings → Connectors → Add Custom Connector** (or **Apps / MCP Connectors**).
-2. Enter **Server URL:** `https://serpspur.com/api/v1/mcp`
-3. Click **Connect**. Your browser redirects to SERPSpur.
-4. Sign in with your **6-digit passwordless OTP email code**.
-5. On the consent screen, select the **tool scopes** you want to allow and set a **Daily AI-Agent Credit Guardrail** (default: `500 Cr/day`).
-6. Click **Approve & Connect**.
+| Client / Platform | Transport | Auth Method | Jump To |
+| :--- | :--- | :--- | :--- |
+| **Claude (Web & Desktop)** | Streamable HTTP / `stdio` | OAuth 2.1 Connector **or** API Key | [Setup](#1-claude-web--desktop) |
+| **ChatGPT** | Streamable HTTP | 1-Click OAuth 2.1 Connector | [Setup](#2-chatgpt-1-click-oauth-21) |
+| **Claude Code (CLI)** | Streamable HTTP | API Key Header **or** `/mcp` OAuth | [Setup](#3-claude-code-cli) |
+| **Cursor** | Streamable HTTP | API Key Header **or** 1-Click OAuth | [Setup](#4-cursor) |
+| **Gemini CLI** | Streamable HTTP (`httpUrl`) | API Key Header | [Setup](#5-gemini-cli) |
+| **OpenAI Codex CLI** | Streamable HTTP | Env-Var Bearer Token | [Setup](#6-openai-codex-cli) |
+| **VS Code (Copilot Agent)** | Streamable HTTP | API Key Header | [Setup](#7-vs-code-github-copilot-agent-mode) |
+| **Windsurf** | Streamable HTTP (`serverUrl`) | API Key Header | [Setup](#8-windsurf) |
+| **Docker** | Containerized `stdio` | API Key Env Var / `--sandbox` | [Setup](#9-docker-mcpdockerfile) |
+| **Antigravity, n8n, Make, Zapier, LangChain, Cline, Zed, Perplexity** | Streamable HTTP | Bearer / `X-API-Key` / Basic Auth | [Setup](#10-other-clients-antigravity-n8n-make-langchain--generic) |
 
-### 2. Claude Code (CLI)
+### 1. Claude (Web & Desktop)
 
-```bash
-claude mcp add --transport http serpspur "https://serpspur.com/api/v1/mcp" \
-  --header "Authorization: Bearer ss_live_YOUR_API_KEY"
-```
+#### Option A: Connectors (1-Click OAuth 2.1 — Recommended, No API Key Needed)
 
-Add `--scope user` to enable SERPSpur across all local repositories.
+1. Open **Claude.ai** or **Claude Desktop** and go to **Customize → Connectors** (or **Settings → Connectors**).
+2. Click **Add custom connector** and paste the SERPSpur MCP HTTP URL:
+   ```text
+   https://serpspur.com/api/v1/mcp
+   ```
+3. Click **Connect**. Your browser redirects to SERPSpur — sign in with your **6-digit passwordless OTP email code**.
+4. Select your allowed **tool scopes** and **Daily AI-Agent Credit Guardrail** (default: `500 Cr/day`), then click **Approve & Connect**.
+5. Start a new chat. Claude will ask for your approval the first time it calls a SERPSpur tool.
 
-### 3. Cursor
+#### Option B: Config File (`stdio` via `@serpspur/mcp`)
 
-Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
-
-```json
-{
-  "mcpServers": {
-    "serpspur": {
-      "url": "https://serpspur.com/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ss_live_YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
-
-### 4. VS Code (GitHub Copilot Agent Mode)
-
-Add to `.vscode/mcp.json` in your workspace:
-
-```json
-{
-  "servers": {
-    "serpspur": {
-      "type": "http",
-      "url": "https://serpspur.com/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ss_live_YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
-
-### 5. Windsurf
-
-Add to `~/.codeium/windsurf/mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "serpspur": {
-      "serverUrl": "https://serpspur.com/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ss_live_YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
-
-### 6. Claude Desktop (`stdio` via `@serpspur/mcp`)
-
-Add to `claude_desktop_config.json`:
+Add to `claude_desktop_config.json` (requires **Node.js 18+**):
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
@@ -168,9 +126,181 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-*(If running directly from a cloned copy of this repo without npm, set `"command": "node"` and `"args": ["/path/to/SERPSpur/mcp/bin/serpspur-mcp.js"]`.)*
+*(For 0-credit sandbox testing without an account, pass `"args": ["-y", "@serpspur/mcp", "--sandbox"]` and omit `env`. If running from a cloned copy of this repo without npm, set `"command": "node"` and `"args": ["/path/to/SERPSpur/mcp/bin/serpspur-mcp.js"]`.)*
 
-### 7. Antigravity / n8n / Generic Streamable HTTP Client
+### 2. ChatGPT (1-Click OAuth 2.1)
+
+1. Open **ChatGPT** and go to **Settings → Apps & Connectors** *(enable **Developer mode** under Advanced settings if shown)*.
+2. Click **Create** / **Add Custom Connector** and paste the SERPSpur MCP URL:
+   ```text
+   https://serpspur.com/api/v1/mcp
+   ```
+3. Keep authentication set to **OAuth** and click **Create / Connect**.
+4. Sign in to SERPSpur with your **6-digit OTP email code**, choose tool scopes and a daily credit cap (`500 Cr/day` default), and click **Approve**.
+5. Enable **SERPSpur** from your chat composer tools menu. Revoke anytime in your **API Credentials & Keys** table at [serpspur.com/api-docs/](https://serpspur.com/api-docs/).
+
+### 3. Claude Code (CLI)
+
+**Option A — API Key (Streamable HTTP):**
+
+```bash
+claude mcp add --transport http serpspur "https://serpspur.com/api/v1/mcp" \
+  --header "Authorization: Bearer ss_live_YOUR_API_KEY"
+```
+
+**Option B — Interactive OAuth 2.1 (No Static Key):**
+
+```bash
+claude mcp add --transport http serpspur "https://serpspur.com/api/v1/mcp"
+```
+
+Then run `/mcp` inside Claude Code, choose **serpspur**, and authenticate in your browser. Add `--scope user` to enable SERPSpur across all local repositories.
+
+### 4. Cursor
+
+Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+
+**Option A — Static API Key:**
+
+```json
+{
+  "mcpServers": {
+    "serpspur": {
+      "url": "https://serpspur.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ss_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+**Option B — 1-Click OAuth 2.1 (`cursor://` callback supported):**
+
+```json
+{
+  "mcpServers": {
+    "serpspur": {
+      "url": "https://serpspur.com/api/v1/mcp"
+    }
+  }
+}
+```
+
+Open **Cursor Settings → Tools & MCP** and click **Connect / Needs login** next to `serpspur`.
+
+### 5. Gemini CLI
+
+Add to `~/.gemini/settings.json` (global) or `.gemini/settings.json` (project-level). Use **`httpUrl`** (Gemini CLI reserves `url` for legacy SSE servers) and a `60000` ms timeout for live site audits and multi-engine SERP scans:
+
+```json
+{
+  "mcpServers": {
+    "serpspur": {
+      "httpUrl": "https://serpspur.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ss_live_YOUR_API_KEY"
+      },
+      "timeout": 60000
+    }
+  }
+}
+```
+
+Restart Gemini CLI and run `/mcp` to verify all 24 tools loaded.
+
+### 6. OpenAI Codex CLI
+
+**Option A — CLI Command:**
+
+```bash
+export SERPSPUR_API_KEY="ss_live_YOUR_API_KEY"
+codex mcp add serpspur \
+  --url "https://serpspur.com/api/v1/mcp" \
+  --bearer-token-env-var SERPSPUR_API_KEY
+```
+
+**Option B — `~/.codex/config.toml`** *(shared across Codex CLI, IDE extension, and desktop app)*:
+
+```toml
+[mcp_servers.serpspur]
+url = "https://serpspur.com/api/v1/mcp"
+bearer_token_env_var = "SERPSPUR_API_KEY"
+```
+
+> **Note:** `bearer_token_env_var` takes the *name* of the environment variable (`SERPSPUR_API_KEY`), not the raw key string. Verify with `codex mcp list`.
+
+### 7. VS Code (GitHub Copilot Agent Mode)
+
+Add to `.vscode/mcp.json` in your workspace (or user MCP configuration via the Command Palette):
+
+```json
+{
+  "servers": {
+    "serpspur": {
+      "type": "http",
+      "url": "https://serpspur.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ss_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Switch Copilot Chat to **Agent** mode and click **Start** above the server block.
+
+### 8. Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "serpspur": {
+      "serverUrl": "https://serpspur.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ss_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### 9. Docker (`mcp/Dockerfile`)
+
+Run the zero-dependency `stdio` bridge inside a lightweight, non-root `node:20-alpine` container without installing Node.js locally:
+
+```bash
+# Build directly from GitHub
+docker build -t serpspur-mcp https://github.com/rashidmanhas/SERPSpur.git#main:mcp
+
+# Quick 0-credit sandbox test
+docker run -i --rm serpspur-mcp --sandbox
+
+# Production run with scoped API key
+docker run -i --rm -e SERPSPUR_API_KEY="ss_live_YOUR_API_KEY" serpspur-mcp
+```
+
+Use the container inside any `stdio` MCP client config (Claude Desktop, Cursor, LibreChat, Cline, Zed):
+
+```json
+{
+  "mcpServers": {
+    "serpspur": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "SERPSPUR_API_KEY", "serpspur-mcp"],
+      "env": {
+        "SERPSPUR_API_KEY": "ss_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### 10. Other Clients (Antigravity, n8n, Make, LangChain & Generic)
+
+**Generic Streamable HTTP JSON** *(Antigravity, Cline, Roo Code, Zed, Raycast, Goose, LibreChat, Perplexity MCP)*:
 
 ```json
 {
@@ -185,6 +315,12 @@ Add to `claude_desktop_config.json`:
   }
 }
 ```
+
+**Workflow Automation & SDK Parameters** *(n8n MCP Client Tool, Make, Zapier, LangChain, OpenAI Agents SDK)*:
+- **Transport:** Streamable HTTP (stateless JSON-RPC 2.0 over `POST`)
+- **Endpoint URL:** `https://serpspur.com/api/v1/mcp` *(alias: `https://serpspur.com/mcp`)*
+- **Auth Header:** `Authorization: Bearer ss_live_YOUR_API_KEY` *(also supports `X-API-Key: ss_live_...` or HTTP Basic Auth `email:ss_live_...`)*
+- **Protocol Version:** `2025-06-18` *(also supports `2025-03-26` and `2024-11-05`)*
 
 ---
 

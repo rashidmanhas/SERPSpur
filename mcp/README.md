@@ -1,8 +1,8 @@
 # `@serpspur/mcp`
 
-Official zero-dependency Model Context Protocol (`stdio` ↔ Streamable HTTP) bridge for the **SERPSpur Universal SEO & AI Intelligence API** — exposing **24 curated tools**, **4 workflow prompts**, and **2 documentation resources** to Claude Desktop, Cursor, VS Code Copilot, Windsurf, Antigravity, and any MCP client.
+Official zero-dependency Model Context Protocol (`stdio` ↔ Streamable HTTP) bridge and Dockerfile for the **SERPSpur Universal SEO & AI Intelligence API** — exposing **24 curated tools**, **4 workflow prompts**, and **2 documentation resources** to Claude Desktop, Cursor, Gemini CLI, Codex CLI, VS Code Copilot, Windsurf, Docker, Antigravity, and any MCP client.
 
-> **Prefer zero-install remote MCP?** Clients supporting Streamable HTTP & OAuth 2.1 (Claude.ai, ChatGPT, Claude Code, Cursor, VS Code, Windsurf) can connect directly to **`https://serpspur.com/api/v1/mcp`** without Node.js. See the [full MCP Server Guide](../docs/mcp-server.md).
+> **Prefer zero-install remote MCP?** Clients supporting Streamable HTTP & OAuth 2.1 (Claude.ai, ChatGPT, Claude Code, Cursor, Gemini CLI, Codex CLI, VS Code, Windsurf, n8n, Antigravity) can connect directly to **`https://serpspur.com/api/v1/mcp`** without Node.js or Docker. See the [full MCP Server Guide](../docs/mcp-server.md).
 
 ## Requirements
 
@@ -37,6 +37,37 @@ Or directly from a local clone of this repo (before publishing to npm):
 
 ```bash
 node ./mcp/bin/serpspur-mcp.js --sandbox
+```
+
+### Docker (Zero Local Node.js Required)
+
+Build the lightweight non-root `node:20-alpine` image directly from GitHub or a local checkout:
+
+```bash
+# Build directly from GitHub
+docker build -t serpspur-mcp https://github.com/rashidmanhas/SERPSpur.git#main:mcp
+
+# Run in 0-credit sandbox mode
+docker run -i --rm serpspur-mcp --sandbox
+
+# Run with your scoped API key
+docker run -i --rm -e SERPSPUR_API_KEY="ss_live_YOUR_API_KEY" serpspur-mcp
+```
+
+Use in any `stdio` MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "serpspur": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "SERPSPUR_API_KEY", "serpspur-mcp"],
+      "env": {
+        "SERPSPUR_API_KEY": "ss_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
 ```
 
 ## CLI Options & Environment Variables

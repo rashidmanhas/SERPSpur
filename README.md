@@ -56,14 +56,14 @@ All 7 APIs share one unified REST gateway at **`https://serpspur.com/api/v1`**, 
 
 ## Model Context Protocol (MCP) Server
 
-Connect **Claude.ai, ChatGPT, Claude Code, Cursor, VS Code, Windsurf, Claude Desktop, and Antigravity** directly to SERPSpur with **24 MCP tools**, **4 workflow prompts**, **2 live documentation resources**, and per-key daily credit guardrails (recommended `500 Cr/day`).
+Connect **any MCP-compatible AI tool** — **Claude (Web & Desktop), ChatGPT, Claude Code, Cursor, Gemini CLI, OpenAI Codex CLI, VS Code, Windsurf, Docker, Antigravity, n8n, Make, LangChain, Cline, Zed**, and custom agents — directly to SERPSpur with **24 MCP tools**, **4 workflow prompts**, **2 live documentation resources**, and per-key daily credit guardrails (recommended `500 Cr/day`).
 
-- **Remote Streamable HTTP Endpoint (Zero Install):** `https://serpspur.com/api/v1/mcp` *(alias: `https://serpspur.com/mcp`)*
-- **1-Click OAuth 2.1 + PKCE (`S256`):** Automatic discovery via `/.well-known/oauth-protected-resource` & `/.well-known/oauth-authorization-server` for Claude.ai and ChatGPT connectors
-- **API Key Auth:** Standard `Authorization: Bearer ss_live_...` or `X-API-Key: ss_live_...` header (try `ss_live_sandbox_demo` at **0 credits**)
-- **Local `stdio` Bridge (`@serpspur/mcp`):** Zero-dependency Node.js 18+ wrapper in [`./mcp/`](./mcp/) (`SERPSPUR_API_KEY=ss_live_... npx -y @serpspur/mcp` or `node ./mcp/bin/serpspur-mcp.js --sandbox`)
+- **Remote Streamable HTTP Endpoint (Zero Install):** `POST https://serpspur.com/api/v1/mcp` *(alias: `https://serpspur.com/mcp`; browser `GET` returns HTTP `405` by spec)*
+- **1-Click OAuth 2.1 + PKCE (`S256`):** Automatic discovery via `/.well-known/oauth-protected-resource` & `/.well-known/oauth-authorization-server` for Claude, ChatGPT, Claude Code, and Cursor connectors
+- **API Key Auth:** Standard `Authorization: Bearer ss_live_...`, `X-API-Key: ss_live_...`, or HTTP Basic Auth (try `ss_live_sandbox_demo` at **0 credits**)
+- **Local `stdio` Bridge & Docker (`@serpspur/mcp`):** Zero-dependency Node.js 18+ wrapper + non-root Alpine [`Dockerfile`](./mcp/Dockerfile) in [`./mcp/`](./mcp/) (`npx -y @serpspur/mcp` or `docker build -t serpspur-mcp https://github.com/rashidmanhas/SERPSpur.git#main:mcp`)
 
-See the full setup guide for all 7 clients, tool catalog, credit safety rules, and OAuth sequence diagrams in **[`docs/mcp-server.md`](./docs/mcp-server.md)** or generate a scoped MCP key in the **[Developer Portal (`?tab=mcp`)](https://serpspur.com/api-docs/?tab=mcp)**.
+See the full setup guide for all 10 client families, compatibility matrix, tool catalog, credit safety rules, and OAuth sequence diagrams in **[`docs/mcp-server.md`](./docs/mcp-server.md)** or open the interactive tabbed setup portal at **[serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp)**.
 
 ---
 
@@ -145,9 +145,9 @@ Unused credits **never expire** and stack seamlessly across one-time PAYG packs 
 
 ## Postman, OpenAPI 3.1 & Code Examples
 
-- **MCP `stdio` Bridge & Registry Manifest:**
-  - [mcp/](./mcp/) — Zero-dependency Node.js 18+ `stdio` ↔ Streamable HTTP bridge (`@serpspur/mcp`) & [server.json](./mcp/server.json)
-  - [docs/mcp-server.md](./docs/mcp-server.md) — Complete MCP protocol reference, 7 client configurations & OAuth 2.1 guide
+- **MCP `stdio` Bridge, Docker & Registry Manifest:**
+  - [mcp/](./mcp/) — Zero-dependency Node.js 18+ `stdio` ↔ Streamable HTTP bridge (`@serpspur/mcp`), [Dockerfile](./mcp/Dockerfile) & [server.json](./mcp/server.json)
+  - [docs/mcp-server.md](./docs/mcp-server.md) — Complete MCP protocol reference, 10 AI client configurations & OAuth 2.1 guide
 - **OpenAPI 3.1 Specifications:**
   - [openapi.yaml](./openapi.yaml) — YAML 1.2 specification for Swagger UI, Redoc, Mintlify, or SDK generators
   - [openapi.json](./openapi.json) — JSON specification synced with `https://serpspur.com/api/v1/openapi.json`
