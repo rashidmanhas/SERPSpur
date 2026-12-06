@@ -9,16 +9,16 @@ Quantify how often ChatGPT and Google AI Overviews cite and recommend a brand or
 - Dual LLM Engine Coverage: Query ChatGPT, Google AI Overviews, or both in one request
 - Top Citing Domains Leaderboard: Identify exact third-party publishers influencing LLM answers
 - Brand Entities & Categories: See how LLMs classify your brand and adjacent product entities
-- 30-Day GEO Vault + 50-Domain Batch Screening (15 Cr/hit)
+- 30-Day GEO Vault + 50-Domain Batch Screening (6 Cr/hit)
 
-> **Architecture & Billing Note:** Results are cached for 30 days per (domain, location, engine_scope). Vault hits cost 15 Cr vs 125 Cr (single engine) or 245 Cr (both ChatGPT + Google AI live).
+> **Architecture & Billing Note:** Results are cached for 30 days per (domain, location, engine_scope). Vault hits cost 6 Cr vs 100 Cr (single engine) or 195 Cr (both ChatGPT + Google AI live).
 
 ## Endpoints Summary
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/ai-mentions`](#get-apiv1ai-mentions) | Vault (30d): 15 Cr · Single Engine: 125 Cr · Dual Engine: 245 Cr | 30-Day GEO Vault |
-| `POST` | [`/api/v1/ai-mentions/batch`](#post-apiv1ai-mentionsbatch) | 15 Cr / Vault Hit (0 Cr for Misses) | 30-Day GEO Vault |
+| `GET` | [`/api/v1/ai-mentions`](#get-apiv1ai-mentions) | Vault (30d): 6 Cr · Single Engine: 100 Cr · Dual Engine: 195 Cr | 30-Day GEO Vault |
+| `POST` | [`/api/v1/ai-mentions/batch`](#post-apiv1ai-mentionsbatch) | 6 Cr / Vault Hit (0 Cr for Misses) | 30-Day GEO Vault |
 
 ---
 
@@ -27,7 +27,7 @@ Quantify how often ChatGPT and Google AI Overviews cite and recommend a brand or
 ### Brand AI Mentions, Citations & GEO Visibility Score
 
 - **Base URL:** `https://serpspur.com/api/v1/ai-mentions`
-- **Credit Cost:** Vault (30d): 15 Cr | Single Engine: 125 Cr | Dual Engine: 245 Cr
+- **Credit Cost:** Vault (30d): 6 Cr | Single Engine: 100 Cr | Dual Engine: 195 Cr
 - **Cache Policy:** 30-Day GEO Vault
 
 Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories.
@@ -107,7 +107,7 @@ print_r($data);
     "engines": { "chat_gpt": { "geo_score": 74, "mentions": 186 }, "google_ai_overview": { "geo_score": 81, "mentions": 226 } },
     "top_citing_domains": [ { "domain": "g2.com", "mentions": 42, "impressions": 18200 } ]
   },
-  "billing": { "credits_deducted": 245 }
+  "billing": { "credits_deducted": 195 }
 }
 ```
 
@@ -118,7 +118,7 @@ print_r($data);
 ### Batch AI Mentions Vault Lookup (Up to 50 Domains)
 
 - **Base URL:** `https://serpspur.com/api/v1/ai-mentions/batch`
-- **Credit Cost:** 15 Cr / Vault Hit (0 Cr for Misses)
+- **Credit Cost:** 6 Cr / Vault Hit (0 Cr for Misses)
 - **Cache Policy:** 30-Day GEO Vault
 
 Checks up to 50 domains in 1 request against the 30-day GEO Vault. Only cache hits consume credits.
@@ -186,7 +186,7 @@ print_r($data);
 {
   "success": true,
   "data": { "requested_count": 2, "hits_count": 1, "misses_count": 1, "hits": [], "misses": ["ahrefs.com"] },
-  "billing": { "credits_deducted": 15 }
+  "billing": { "credits_deducted": 6 }
 }
 ```
 

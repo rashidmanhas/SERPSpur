@@ -103,25 +103,25 @@ curl -u "developer@yourcompany.com:ss_live_YOUR_API_KEY" \
 | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/api/v1/account` | `0 Cr` (Free) | Live state | [Auth & Quotas](./docs/authentication-and-quotas.md#get-apiv1account) |
 | `GET` | `/api/v1/openapi.json` | `0 Cr` (Public) | 1h HTTP | [Auth & Quotas](./docs/authentication-and-quotas.md#get-apiv1openapijson) |
-| `GET` | `/api/v1/audit` | `3 Cr` Vault · `10 Cr` Live · `20 Cr` Deep (+30 links) | 24h Vault | [Site Audit API](./docs/site-audit-api.md#get-apiv1audit) |
-| `POST` | `/api/v1/audit/crawl` | `2 Cr` / crawled page *(unused auto-refunded)* | Permanent archive | [Site Audit API](./docs/site-audit-api.md#post-apiv1auditcrawl) |
+| `GET` | `/api/v1/audit` | `1 Cr` Vault · `5 Cr` Live · `10 Cr` Deep (+30 links) | 24h Vault | [Site Audit API](./docs/site-audit-api.md#get-apiv1audit) |
+| `POST` | `/api/v1/audit/crawl` | `1 Cr` / crawled page *(unused auto-refunded)* | Permanent archive | [Site Audit API](./docs/site-audit-api.md#post-apiv1auditcrawl) |
 | `GET` | `/api/v1/audit/crawl/{job_id}` | `0 Cr` *(JSON poll & CSV stream)* | Permanent archive | [Site Audit API](./docs/site-audit-api.md#get-apiv1auditcrawljob_id) |
 | `GET` | `/api/v1/audit/crawls` | `0 Cr` (Task history) | Live history | [Site Audit API](./docs/site-audit-api.md#get-apiv1auditcrawls) |
-| `POST` | `/api/v1/audit/batch` | `3 Cr` / hit *(0 Cr misses, up to 50 URLs)* | 24h Vault | [Site Audit API](./docs/site-audit-api.md#post-apiv1auditbatch) |
-| `GET` | `/api/v1/backlinks` | `8 Cr` Vault · `30 Cr` Summary · `110 Cr` P1 1K · `80 Cr` P2+ 1K | 30d Vault | [Backlinks API](./docs/backlinks-api.md#get-apiv1backlinks) |
-| `POST` | `/api/v1/backlinks/gap` | `30 Cr` / intersection (1–4 competitors) | Live | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksgap) |
-| `POST` | `/api/v1/backlinks/batch` | `8 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksbatch) |
-| `GET` | `/api/v1/keywords` | `5 Cr` Vault · `15–50 Cr` Live (Depth `0–4`) | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywords) |
-| `POST` | `/api/v1/keywords/batch` | `18 Cr` / hit *(0 Cr misses; 50 Vault / 10 Live)* | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#post-apiv1keywordsbatch) |
-| `GET` | `/api/v1/keywords/golden` | `5 Cr` / call | Daily / Weekly | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywordsgolden) |
-| `GET` | `/api/v1/serp` | `3 Cr` Vault · `15 Cr` Live | 24h Vault | [7-Engine SERP API](./docs/serp-api.md#get-apiv1serp) |
-| `POST` | `/api/v1/serp/multi` | `10 Cr` / live engine (`3 Cr` cached, 1–7 engines) | 24h Hybrid | [7-Engine SERP API](./docs/serp-api.md#post-apiv1serpmulti) |
-| `GET` | `/api/v1/ai-mentions` | `15 Cr` Vault · `125 Cr` Single · `245 Cr` Dual LLM | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#get-apiv1ai-mentions) |
-| `POST` | `/api/v1/ai-mentions/batch` | `15 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#post-apiv1ai-mentionsbatch) |
-| `GET` | `/api/v1/domain` | `5 Cr` Vault · `20 Cr` Live Global | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#get-apiv1domain) |
-| `POST` | `/api/v1/domain/batch` | `5 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#post-apiv1domainbatch) |
-| `GET` | `/api/v1/tai` | `10 Cr` Vault · `50 Cr` Live Deep Forensics | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#get-apiv1tai) |
-| `POST` | `/api/v1/tai/batch` | `10 Cr` / hit *(0 Cr misses, up to 50 domains)* | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#post-apiv1taibatch) |
+| `POST` | `/api/v1/audit/batch` | `1 Cr` / hit *(0 Cr misses, up to 50 URLs)* | 24h Vault | [Site Audit API](./docs/site-audit-api.md#post-apiv1auditbatch) |
+| `GET` | `/api/v1/backlinks` | `3 Cr` Vault · `20 Cr` Summary · `75 Cr` P1 1K · `50 Cr` P2+ 1K | 30d Vault | [Backlinks API](./docs/backlinks-api.md#get-apiv1backlinks) |
+| `POST` | `/api/v1/backlinks/gap` | `25 Cr` / intersection (1–4 competitors) | Live | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksgap) |
+| `POST` | `/api/v1/backlinks/batch` | `3 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksbatch) |
+| `GET` | `/api/v1/keywords` | `2 Cr` Vault · `10–32 Cr` Live (Depth `0–4`) | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywords) |
+| `POST` | `/api/v1/keywords/batch` | `11 Cr` / hit *(0 Cr misses; 50 Vault / 10 Live)* | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#post-apiv1keywordsbatch) |
+| `GET` | `/api/v1/keywords/golden` | `2 Cr` / call | Daily / Weekly | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywordsgolden) |
+| `GET` | `/api/v1/serp` | `1 Cr` Vault · **`2 Cr` base Live** (`d=10`, +[surcharges](./docs/serp-api.md#dynamic-live-credit-surcharges--google-search-operators)) | 24h Vault | [7-Engine SERP API](./docs/serp-api.md#get-apiv1serp) |
+| `POST` | `/api/v1/serp/multi` | `2 Cr` base / live eng (`1 Cr` cached, `d=10`, 1–7 engines) | 24h Hybrid | [7-Engine SERP API](./docs/serp-api.md#post-apiv1serpmulti) |
+| `GET` | `/api/v1/ai-mentions` | `6 Cr` Vault · `100 Cr` Single · `195 Cr` Dual LLM | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#get-apiv1ai-mentions) |
+| `POST` | `/api/v1/ai-mentions/batch` | `6 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#post-apiv1ai-mentionsbatch) |
+| `GET` | `/api/v1/domain` | `2 Cr` Vault · `16 Cr` Live Global | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#get-apiv1domain) |
+| `POST` | `/api/v1/domain/batch` | `2 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#post-apiv1domainbatch) |
+| `GET` | `/api/v1/tai` | `5 Cr` Vault · `110 Cr` Live Deep Forensics | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#get-apiv1tai) |
+| `POST` | `/api/v1/tai/batch` | `5 Cr` / hit *(0 Cr misses, up to 50 domains)* | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#post-apiv1taibatch) |
 | `POST` | `/api/v1/mcp` | `0 Cr` handshake / saved projects; tool-specific REST cost | Underlying tool | [MCP Server Guide](./docs/mcp-server.md) |
 | `POST` | `/api/v1/oauth/register` | `0 Cr` (RFC 7591 dynamic client registration) | Live state | [MCP Server Guide](./docs/mcp-server.md#option-b-oauth-21--pkce-s256-full-protocol-flow) |
 | `POST` | `/api/v1/oauth/token` | `0 Cr` (PKCE `S256` code exchange → revocable key) | Live state | [MCP Server Guide](./docs/mcp-server.md#option-b-oauth-21--pkce-s256-full-protocol-flow) |

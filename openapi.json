@@ -139,7 +139,7 @@
                     "Site Audit & Crawl API"
                 ],
                 "summary": "Single-URL Technical SEO, CWV & AI-Visibility Audit",
-                "description": "Audits a single URL with full live JS rendering (desktop 1366x768 or mobile 390x844). Returns 60+ technical data points across HTTP, On-Page SEO, Core Web Vitals, Page Weight, Links/Media, Security Headers, AI Search Readiness, and prioritized issues. Add detail=full at 0 extra credits to include deep DOM arrays (headings outline, oversized/missing-alt image URLs, raw JSON-LD, links inventory, and extracted text). Credit Cost: Vault: 3 Cr | Live: 10 Cr | Deep (+30 Links): 20 Cr.",
+                "description": "Audits a single URL with full live JS rendering (desktop 1366x768 or mobile 390x844). Returns 60+ technical data points across HTTP, On-Page SEO, Core Web Vitals, Page Weight, Links/Media, Security Headers, AI Search Readiness, and prioritized issues. Add detail=full at 0 extra credits to include deep DOM arrays (headings outline, oversized/missing-alt image URLs, raw JSON-LD, links inventory, and extracted text). Credit Cost: Vault: 1 Cr | Live: 5 Cr | Deep (+30 Links): 10 Cr.",
                 "operationId": "ep_get_audit",
                 "responses": {
                     "200": {
@@ -187,7 +187,7 @@
                         "name": "check_links",
                         "in": "query",
                         "required": false,
-                        "description": "Set 1 to live-verify HTTP status of up to 30 internal/external links on the page (20 Cr).",
+                        "description": "Set 1 to live-verify HTTP status of up to 30 internal/external links on the page (10 Cr).",
                         "schema": {
                             "type": "string"
                         }
@@ -210,7 +210,7 @@
                     "Site Audit & Crawl API"
                 ],
                 "summary": "Start Async Multi-Page Full-Site Crawl (5–100 Pages)",
-                "description": "Dispatches a non-blocking 5–100 page full JS-rendered site crawl via sitemap discovery + internal link BFS. Returns immediately (<250ms) with a job_id and poll_url so your app never times out. Credits are reserved upfront (max_pages × 2 Cr); if the site has fewer pages than requested, unused credits are auto-refunded atomically upon completion (both when polled and via our 15-minute background reconciler cron). Credit Cost: 2 Cr / crawled page (unused pages auto-refunded).",
+                "description": "Dispatches a non-blocking 5–100 page full JS-rendered site crawl via sitemap discovery + internal link BFS. Returns immediately (<250ms) with a job_id and poll_url so your app never times out. Credits are reserved upfront (max_pages × 1 Cr); if the site has fewer pages than requested, unused credits are auto-refunded atomically upon completion (both when polled and via our 15-minute background reconciler cron). Credit Cost: 1 Cr / crawled page (unused pages auto-refunded).",
                 "operationId": "ep_post_audit_crawl",
                 "responses": {
                     "200": {
@@ -239,7 +239,7 @@
                                     },
                                     "max_pages": {
                                         "type": "integer",
-                                        "description": "Max unique pages to crawl (clamped 5–100). Upfront reserve = max_pages × 2 Cr."
+                                        "description": "Max unique pages to crawl (clamped 5–100). Upfront reserve = max_pages × 1 Cr."
                                     },
                                     "device": {
                                         "type": "string",
@@ -375,7 +375,7 @@
                     "Site Audit & Crawl API"
                 ],
                 "summary": "Batch Technical Audit Vault Lookup (Up to 50 URLs)",
-                "description": "Checks up to 50 URLs against the 24-hour Technical Audit Vault in a single ultra-fast request. You are charged only for cache hits; misses cost 0 credits. Credit Cost: 3 Cr / Vault Hit (0 Cr for Misses).",
+                "description": "Checks up to 50 URLs against the 24-hour Technical Audit Vault in a single ultra-fast request. You are charged only for cache hits; misses cost 0 credits. Credit Cost: 1 Cr / Vault Hit (0 Cr for Misses).",
                 "operationId": "ep_post_audit_batch",
                 "responses": {
                     "200": {
@@ -426,7 +426,7 @@
                     "Backlinks & Gap API"
                 ],
                 "summary": "Domain Authority Summary & Agency-Filtered Backlink Stream",
-                "description": "Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming. Credit Cost: Vault: 8 Cr | Summary: 30 Cr | P1 1K: 110 Cr | P2+ Cursor 1K: 80 Cr.",
+                "description": "Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming. Credit Cost: Vault: 3 Cr | Summary: 20 Cr | P1 1K: 75 Cr | P2+ Cursor 1K: 50 Cr.",
                 "operationId": "ep_get_backlinks",
                 "responses": {
                     "200": {
@@ -456,7 +456,7 @@
                         "name": "include_links",
                         "in": "query",
                         "required": false,
-                        "description": "0 = Authority Summary & distributions only (30 Cr). 1 = Include granular top_backlinks[] rows.",
+                        "description": "0 = Authority Summary & distributions only (20 Cr). 1 = Include granular top_backlinks[] rows.",
                         "schema": {
                             "type": "string"
                         }
@@ -587,7 +587,7 @@
                     "Backlinks & Gap API"
                 ],
                 "summary": "Competitor Backlink Gap Intersection (1–4 Competitors)",
-                "description": "Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting. Credit Cost: 30 Credits / Analysis.",
+                "description": "Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting. Credit Cost: 25 Credits / Analysis.",
                 "operationId": "ep_post_backlinks_gap",
                 "responses": {
                     "200": {
@@ -647,7 +647,7 @@
                     "Backlinks & Gap API"
                 ],
                 "summary": "Batch Backlinks Vault Lookup (Up to 50 Domains)",
-                "description": "Screens up to 50 domains in one call against the 30-day Backlinks Vault for authority summaries. Only cache hits are billed (8 Cr/hit). Credit Cost: 8 Cr / Vault Hit (0 Cr for Misses).",
+                "description": "Screens up to 50 domains in one call against the 30-day Backlinks Vault for authority summaries. Only cache hits are billed (3 Cr/hit). Credit Cost: 3 Cr / Vault Hit (0 Cr for Misses).",
                 "operationId": "ep_post_backlinks_batch",
                 "responses": {
                     "200": {
@@ -694,7 +694,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Single Keyword Intelligence & Related Cluster Scan (Depth 0–4)",
-                "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live upstream monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 5 Cr | D0: 15 | Lite: 18 | D2: 22 | Full 100: 30 | Mega: 50 Cr.",
+                "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live upstream monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 20 | Mega: 32 Cr.",
                 "operationId": "ep_get_keywords",
                 "responses": {
                     "200": {
@@ -742,7 +742,7 @@
                         "name": "depth",
                         "in": "query",
                         "required": false,
-                        "description": "0=Seed only (15 Cr), 1=Lite/8 KWs (18 Cr), 2=Standard/30 KWs (22 Cr), 3=Full/100 KWs (30 Cr), 4=Mega/200 KWs (50 Cr).",
+                        "description": "0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (20 Cr), 4=Mega/200 KWs (32 Cr).",
                         "schema": {
                             "type": "integer"
                         }
@@ -751,7 +751,7 @@
                         "name": "mode",
                         "in": "query",
                         "required": false,
-                        "description": "\"sandbox\" (0 Cr), \"vault\" (5 Cr; 404 = 0 Cr), \"seed\", \"lite\", \"standard\", \"full\", or \"mega\".",
+                        "description": "\"sandbox\" (0 Cr), \"vault\" (2 Cr; 404 = 0 Cr), \"seed\", \"lite\", \"standard\", \"full\", or \"mega\".",
                         "schema": {
                             "type": "string"
                         }
@@ -765,7 +765,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Batch Keyword Intelligence (Up to 50 Vault / 10 Live)",
-                "description": "Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live. Credit Cost: 18 Cr / Hit (0 Cr for Vault Misses).",
+                "description": "Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live. Credit Cost: 11 Cr / Hit (0 Cr for Vault Misses).",
                 "operationId": "ep_post_keywords_batch",
                 "responses": {
                     "200": {
@@ -816,7 +816,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Community Golden Gems Feed (Low-KD High-Volume Keywords)",
-                "description": "Returns trending high-opportunity, low-difficulty Golden Keywords discovered across the SERPSpur ecosystem over the last day or week. Credit Cost: 5 Credits / Call.",
+                "description": "Returns trending high-opportunity, low-difficulty Golden Keywords discovered across the SERPSpur ecosystem over the last day or week. Credit Cost: 2 Credits / Call.",
                 "operationId": "ep_get_keywords_golden",
                 "responses": {
                     "200": {
@@ -860,7 +860,7 @@
                     "7-Engine SERP API"
                 ],
                 "summary": "Single-Engine Live SERP & Dynamic Rank Match",
-                "description": "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (\"Did you mean\") for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank without extra credits. Supports ?format=csv. Credit Cost: Vault (24h): 3 Cr | Live: 15 Cr.",
+                "description": "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (\"Did you mean\") for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank at 0 extra credits. Live cost scales transparently with depth, async AI Overview, PAA click depth, and Google search operators (call mode=sandbox to preview exact estimated_live_cost for 0 Cr). Supports ?format=csv. Credit Cost: Vault (24h): 1 Cr flat | Live: 2 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
                 "operationId": "ep_get_serp",
                 "responses": {
                     "200": {
@@ -881,7 +881,7 @@
                         "name": "keyword",
                         "in": "query",
                         "required": true,
-                        "description": "Search query to check (alias: q).",
+                        "description": "Search query to check (alias: q). Google advanced operators (site:, inurl:, intitle:, filetype:, etc.) apply a 5× live multiplier; retired cache: returns HTTP 400 (0 Cr).",
                         "schema": {
                             "type": "string"
                         }
@@ -926,7 +926,7 @@
                         "name": "domain",
                         "in": "query",
                         "required": false,
-                        "description": "Optional root domain for automatic organic rank & URL matching.",
+                        "description": "Optional root domain for automatic organic rank & URL matching (0 extra Cr).",
                         "schema": {
                             "type": "string"
                         }
@@ -935,7 +935,7 @@
                         "name": "depth",
                         "in": "query",
                         "required": false,
-                        "description": "SERP result depth (10–100). Defaults to 10 (page 1) for fastest live latency (~1.6 s).",
+                        "description": "SERP result depth (10–100). Base live price (2 Cr) covers up to 10 results (page 1, ~1.6 s). Each extra 10 results adds +2 Cr live (YouTube & Baidu auto-clamped to 20 — never overcharged).",
                         "schema": {
                             "type": "integer"
                         }
@@ -944,7 +944,7 @@
                         "name": "mode",
                         "in": "query",
                         "required": false,
-                        "description": "\"sandbox\" (0 Cr), \"vault\" (24h cache), \"live\" (always fresh real-time), or \"auto\".",
+                        "description": "\"sandbox\" (0 Cr + returns estimated_live_cost preview), \"vault\" (24h cache flat fee), \"live\" (always fresh), or \"auto\".",
                         "schema": {
                             "type": "string"
                         }
@@ -953,7 +953,7 @@
                         "name": "ai_overview",
                         "in": "query",
                         "required": false,
-                        "description": "Google only: pass \"full\" to also fetch asynchronous AI Overviews with markdown & citations (adds latency).",
+                        "description": "Google only: pass \"full\" to also fetch asynchronous AI Overviews with markdown & citations (+2 Cr live; adds ~10 s latency).",
                         "schema": {
                             "type": "string"
                         }
@@ -962,7 +962,7 @@
                         "name": "paa_depth",
                         "in": "query",
                         "required": false,
-                        "description": "Google only: People Also Ask expansion click depth (0–2).",
+                        "description": "Google only: People Also Ask expansion click depth (0–2). Adds +1 Cr per level live.",
                         "schema": {
                             "type": "integer"
                         }
@@ -971,7 +971,7 @@
                         "name": "exact",
                         "in": "query",
                         "required": false,
-                        "description": "Google only: set 1/true to pass nfpr=1 (disables spellcheck auto-correction). Alias: nfpr.",
+                        "description": "Google only: set 1/true to pass nfpr=1 (disables spellcheck auto-correction; 0 extra surcharge). Alias: nfpr.",
                         "schema": {
                             "type": "string"
                         }
@@ -994,7 +994,7 @@
                     "7-Engine SERP API"
                 ],
                 "summary": "Parallel Multi-Engine SERP & Rank Comparison (1–7 Engines)",
-                "description": "Dispatches up to 7 search engines concurrently in one request and returns side-by-side positions, AI Overview presence, and organic results for every engine. Credit Cost: 10 Cr / Live Engine (3 Cr if 24h Cached).",
+                "description": "Dispatches up to 7 search engines concurrently in one request (default depth=10) and returns side-by-side positions, AI Overview presence, organic results, and per-engine billing breakdown. Failed engines charge 0 Cr. Credit Cost: 2 Cr base / Live Engine (depth=10) + surcharges · 1 Cr flat if 24h Cached.",
                 "operationId": "ep_post_serp_multi",
                 "responses": {
                     "200": {
@@ -1019,11 +1019,15 @@
                                 "properties": {
                                     "keyword": {
                                         "type": "string",
-                                        "description": "Target keyword."
+                                        "description": "Target keyword. Google search operators apply 5× only to the google engine row; retired cache: returns HTTP 400 (0 Cr)."
                                     },
                                     "engines": {
                                         "type": "array",
                                         "description": "1 to 7 engines: google, bing, yahoo, youtube, seznam, naver, baidu."
+                                    },
+                                    "depth": {
+                                        "type": "integer",
+                                        "description": "Results depth per engine (10–100). Base covers 10; each extra 10 adds +2 Cr per live engine (YouTube/Baidu clamped to 20)."
                                     },
                                     "domain": {
                                         "type": "string",
@@ -1031,7 +1035,7 @@
                                     },
                                     "location / mode": {
                                         "type": "string",
-                                        "description": "Geo market and \"sandbox\"|\"auto\"|\"live\"."
+                                        "description": "Geo market and \"sandbox\"|\"auto\"|\"live\". Optional google fields: ai_overview (\"full\"), paa_depth (0–2)."
                                     }
                                 },
                                 "required": [
@@ -1049,7 +1053,7 @@
                     "AI Mentions (GEO) API"
                 ],
                 "summary": "Brand AI Mentions, Citations & GEO Visibility Score",
-                "description": "Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories. Credit Cost: Vault (30d): 15 Cr | Single Engine: 125 Cr | Dual Engine: 245 Cr.",
+                "description": "Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories. Credit Cost: Vault (30d): 6 Cr | Single Engine: 100 Cr | Dual Engine: 195 Cr.",
                 "operationId": "ep_get_ai_mentions",
                 "responses": {
                     "200": {
@@ -1120,7 +1124,7 @@
                     "AI Mentions (GEO) API"
                 ],
                 "summary": "Batch AI Mentions Vault Lookup (Up to 50 Domains)",
-                "description": "Checks up to 50 domains in 1 request against the 30-day GEO Vault. Only cache hits consume credits. Credit Cost: 15 Cr / Vault Hit (0 Cr for Misses).",
+                "description": "Checks up to 50 domains in 1 request against the 30-day GEO Vault. Only cache hits consume credits. Credit Cost: 6 Cr / Vault Hit (0 Cr for Misses).",
                 "operationId": "ep_post_ai_mentions_batch",
                 "responses": {
                     "200": {
@@ -1167,7 +1171,7 @@
                     "Domain Explorer API"
                 ],
                 "summary": "Global Domain Traffic, Position Distribution & Top Countries",
-                "description": "Returns deduplicated worldwide organic & paid traffic metrics, USD valuation, position buckets, keyword velocity, top countries, and cross-intelligence signals. Credit Cost: Vault (30d): 5 Cr | Live Global Scan: 20 Cr.",
+                "description": "Returns deduplicated worldwide organic & paid traffic metrics, USD valuation, position buckets, keyword velocity, top countries, and cross-intelligence signals. Credit Cost: Vault (30d): 2 Cr | Live Global Scan: 16 Cr.",
                 "operationId": "ep_get_domain",
                 "responses": {
                     "200": {
@@ -1220,7 +1224,7 @@
                     "Domain Explorer API"
                 ],
                 "summary": "Batch Domain Explorer Vault Lookup (Up to 50 Domains)",
-                "description": "Screens up to 50 domains in one call against the 30-day Domain Explorer Vault. Misses cost 0 credits. Credit Cost: 5 Cr / Vault Hit (0 Cr for Misses).",
+                "description": "Screens up to 50 domains in one call against the 30-day Domain Explorer Vault. Misses cost 0 credits. Credit Cost: 2 Cr / Vault Hit (0 Cr for Misses).",
                 "operationId": "ep_post_domain_batch",
                 "responses": {
                     "200": {
@@ -1267,7 +1271,7 @@
                     "TAI™ Authenticity API"
                 ],
                 "summary": "Single Domain TAI™ Traffic Authenticity Audit",
-                "description": "Computes or retrieves the 4-pillar TAI™ score (0–100), risk verdict, verified human vs phantom traffic percentages, fraud risk booleans, and verifiable certificate URL. Credit Cost: 90-Day Vault: 10 Cr | Live Deep Scan: 110 Cr.",
+                "description": "Computes or retrieves the 4-pillar TAI™ score (0–100), risk verdict, verified human vs phantom traffic percentages, fraud risk booleans, and verifiable certificate URL. Credit Cost: 90-Day Vault: 5 Cr | Live Deep Scan: 110 Cr.",
                 "operationId": "ep_get_tai",
                 "responses": {
                     "200": {
@@ -1311,7 +1315,7 @@
                     "TAI™ Authenticity API"
                 ],
                 "summary": "Batch TAI™ Vault Vetting (Up to 50 Domains)",
-                "description": "Vets up to 50 publisher domains in 1 request against the 90-day TAI™ Vault. Uncached domains return in misses[] at 0 credits. Credit Cost: 10 Cr / Vault Hit (0 Cr for Misses).",
+                "description": "Vets up to 50 publisher domains in 1 request against the 90-day TAI™ Vault. Uncached domains return in misses[] at 0 credits. Credit Cost: 5 Cr / Vault Hit (0 Cr for Misses).",
                 "operationId": "ep_post_tai_batch",
                 "responses": {
                     "200": {
