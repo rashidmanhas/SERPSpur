@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.serpspur/mcp",
+  "title": "SERPSpur SEO & AI Intelligence",
+  "description": "Connect AI assistants to 7 live SEO & AI intelligence APIs (SERP, Keywords, Backlinks, Site Audit, Domain Traffic, TAI™ Bot Forensics, AI Mentions) plus read-only saved audit projects.",
+  "version": "1.0.0",
+  "websiteUrl": "https://serpspur.com/api-docs/mcp-server/",
+  "repository": {
+    "url": "https://github.com/rashidmanhas/SERPSpur",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://serpspur.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer ss_live_... API key (or omit to authenticate via OAuth 2.1 + PKCE).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@serpspur/mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SERPSPUR_API_KEY",
+          "description": "Your SERPSpur API key (ss_live_...), or ss_live_sandbox_demo for 0-credit sandbox mode.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

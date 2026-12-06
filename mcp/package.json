@@ -1,0 +1,45 @@
+{
+  "name": "@serpspur/mcp",
+  "version": "1.0.0",
+  "description": "Official SERPSpur Model Context Protocol (MCP) stdio bridge for Claude Desktop, Cursor, VS Code, Windsurf, and AI agents — 24 SEO, SERP, Keyword, Backlink, Site Audit, TAI™ Bot Forensics, AI Mentions & Saved Project tools.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "serpspur-mcp": "./bin/serpspur-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "serpspur",
+    "seo",
+    "serp-api",
+    "keyword-research",
+    "backlinks",
+    "site-audit",
+    "ai-mentions",
+    "geo",
+    "bot-traffic-detector",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://serpspur.com/api-docs/mcp-server/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rashidmanhas/SERPSpur.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/rashidmanhas/SERPSpur/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -77,6 +77,10 @@
         {
             "name": "TAI™ Authenticity API",
             "description": "Protect link marketplaces, M&A buyers, and media agencies from domains with artificially inflated traffic charts. SERPSpur's proprietary 4-Pillar Traffic Authenticity Index (TAI™) evaluates Intent Authenticity, Referral Hygiene, Authority Equilibrium, and Routing Integrity to output a 0–100 trust score, verified human share %, valuation multiplier, boolean fraud signals, and a verifiable public certificate URL."
+        },
+        {
+            "name": "MCP Server",
+            "description": "Expose 24 cost-labeled SEO, SERP, Keyword, Backlink, Site Audit, TAI™ Bot Forensics, AI Mentions, and Read-Only Saved Project tools directly to AI coding and chat assistants over standard MCP Streamable HTTP (JSON-RPC 2.0) — with zero-config OAuth 2.1 + PKCE + Dynamic Client Registration or Bearer ss_live_... API keys."
         }
     ],
     "paths": {
@@ -1341,6 +1345,172 @@
                                 },
                                 "required": [
                                     "domains"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mcp": {
+            "post": {
+                "tags": [
+                    "MCP Server"
+                ],
+                "summary": "MCP Streamable HTTP JSON-RPC 2.0 Endpoint",
+                "description": "Handles initialize, notifications/initialized, ping, tools/list (scope-filtered), tools/call (24 tools), prompts/list, prompts/get (4 workflow prompts), resources/list, and resources/read. Unauthenticated requests return HTTP 401 with RFC 9728 WWW-Authenticate resource_metadata for automatic OAuth 2.1 discovery. Credit Cost: Handshake / tools/list / projects: 0 Cr | Tool calls: same as REST.",
+                "operationId": "ep_post_mcp",
+                "responses": {
+                    "200": {
+                        "description": "Successful response (JSON or text/csv when ?format=csv is supported)."
+                    },
+                    "401": {
+                        "description": "Unauthorized — invalid or missing API key (0 credits charged)."
+                    },
+                    "402": {
+                        "description": "Insufficient wallet credits (0 credits charged)."
+                    },
+                    "429": {
+                        "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "jsonrpc": {
+                                        "type": "string",
+                                        "description": "JSON-RPC protocol version (must be \"2.0\")."
+                                    },
+                                    "id": {
+                                        "type": "integer",
+                                        "description": "Request identifier (omit for notifications/*)."
+                                    },
+                                    "method": {
+                                        "type": "string",
+                                        "description": "initialize, ping, notifications/initialized, tools/list, tools/call, prompts/list, prompts/get, resources/list, or resources/read."
+                                    },
+                                    "params": {
+                                        "type": "string",
+                                        "description": "Method-specific payload (e.g. { \"name\": \"serpspur_check_serp\", \"arguments\": { \"keyword\": \"seo api\", \"mode\": \"auto\" } })."
+                                    }
+                                },
+                                "required": [
+                                    "jsonrpc",
+                                    "method"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/oauth/register": {
+            "post": {
+                "tags": [
+                    "MCP Server"
+                ],
+                "summary": "OAuth 2.1 Dynamic Client Registration (RFC 7591)",
+                "description": "Registers an MCP client dynamically to obtain a client_id for the OAuth 2.1 + PKCE authorization code flow. Credit Cost: 0 Credits (Free).",
+                "operationId": "ep_post_oauth_register",
+                "responses": {
+                    "200": {
+                        "description": "Successful response (JSON or text/csv when ?format=csv is supported)."
+                    },
+                    "401": {
+                        "description": "Unauthorized — invalid or missing API key (0 credits charged)."
+                    },
+                    "402": {
+                        "description": "Insufficient wallet credits (0 credits charged)."
+                    },
+                    "429": {
+                        "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "client_name": {
+                                        "type": "string",
+                                        "description": "Human-readable name shown on the user consent screen."
+                                    },
+                                    "redirect_uris": {
+                                        "type": "array",
+                                        "description": "1 to 10 allowed https://, localhost/127.0.0.1 loopback, or safe desktop custom-scheme callback URIs."
+                                    }
+                                },
+                                "required": [
+                                    "redirect_uris"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/oauth/token": {
+            "post": {
+                "tags": [
+                    "MCP Server"
+                ],
+                "summary": "OAuth 2.1 Token Exchange (PKCE S256)",
+                "description": "Exchanges a single-use authorization code plus PKCE S256 code_verifier for a revocable Bearer ss_live_... access token stored in the user's API Keys table. Credit Cost: 0 Credits (Free).",
+                "operationId": "ep_post_oauth_token",
+                "responses": {
+                    "200": {
+                        "description": "Successful response (JSON or text/csv when ?format=csv is supported)."
+                    },
+                    "401": {
+                        "description": "Unauthorized — invalid or missing API key (0 credits charged)."
+                    },
+                    "402": {
+                        "description": "Insufficient wallet credits (0 credits charged)."
+                    },
+                    "429": {
+                        "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "grant_type": {
+                                        "type": "string",
+                                        "description": "Must be \"authorization_code\"."
+                                    },
+                                    "code": {
+                                        "type": "string",
+                                        "description": "Single-use authorization code from /api/v1/oauth/authorize."
+                                    },
+                                    "client_id": {
+                                        "type": "string",
+                                        "description": "Registered client_id."
+                                    },
+                                    "redirect_uri": {
+                                        "type": "string",
+                                        "description": "Exact redirect_uri passed during authorization."
+                                    },
+                                    "code_verifier": {
+                                        "type": "string",
+                                        "description": "Plain PKCE verifier whose base64url(SHA-256) matches code_challenge."
+                                    }
+                                },
+                                "required": [
+                                    "grant_type",
+                                    "code",
+                                    "client_id",
+                                    "redirect_uri",
+                                    "code_verifier"
                                 ]
                             }
                         }

@@ -7,11 +7,12 @@
 <h1 align="center">SERPSpur Universal SEO &amp; AI Intelligence API (v3.0)</h1>
 
 <p align="center">
-  Official developer documentation, OpenAPI 3.1 specifications, Postman collections, and client code examples for all <strong>7 live SERPSpur REST APIs (21 endpoints)</strong>.
+  Official developer documentation, OpenAPI 3.1 specifications, Postman collections, client code examples, and the **Model Context Protocol (MCP) server &amp; `stdio` bridge** for all <strong>7 live SERPSpur REST APIs (24 endpoints)</strong>.
 </p>
 
 <p align="center">
   <a href="https://serpspur.com/api-docs/"><img src="https://img.shields.io/badge/API_Version-v3.0-10b981?style=flat-square" alt="API Version v3.0" /></a>
+  <a href="./docs/mcp-server.md"><img src="https://img.shields.io/badge/MCP-24_Tools_%7C_OAuth_2.1-8b5cf6?style=flat-square" alt="MCP Server 24 Tools | OAuth 2.1" /></a>
   <a href="./openapi.yaml"><img src="https://img.shields.io/badge/OpenAPI-3.1.0-3b82f6?style=flat-square" alt="OpenAPI 3.1.0" /></a>
   <a href="./docs/credits-and-vault-caching.md"><img src="https://img.shields.io/badge/Sandbox-0_Credits_Free-0f172a?style=flat-square" alt="0-Credit Sandbox" /></a>
   <a href="https://serpspur.com/api-docs/pricing-calculator/"><img src="https://img.shields.io/badge/Cost_Calculator-Live-6366f1?style=flat-square" alt="Interactive Cost Calculator" /></a>
@@ -25,6 +26,9 @@
 | Resource | URL |
 | :--- | :--- |
 | **Developer Portal & Live Playground** | https://serpspur.com/api-docs/ |
+| **Connect via MCP (AI Agents & IDEs)** | https://serpspur.com/api-docs/?tab=mcp |
+| **MCP Server Documentation Hub** | https://serpspur.com/api-docs/mcp-server/ |
+| **Remote MCP Endpoint (Streamable HTTP)** | `https://serpspur.com/api/v1/mcp` |
 | **Interactive API Cost Calculator** | https://serpspur.com/api-docs/pricing-calculator/ |
 | **Live OpenAPI 3.1 Spec (JSON)** | https://serpspur.com/api/v1/openapi.json |
 | **API Pricing & Rollover Credits** | https://serpspur.com/pricing/?tab=api |
@@ -46,6 +50,20 @@ All 7 APIs share one unified REST gateway at **`https://serpspur.com/api/v1`**, 
 | **5** | **AI Mentions & GEO Visibility API** | Quantify brand citations, AI search impressions, `0–100` GEO Visibility Score, top citing domains, and LLM entity associations across **ChatGPT** and **Google AI Overviews** | 2 | [AI Mentions (GEO) API](./docs/ai-mentions-geo-api.md) |
 | **6** | **Domain Traffic & Competitor Explorer API** | Deduplicated worldwide organic & paid traffic, equivalent PPC value (USD), SERP position buckets, keyword momentum, country breakdown & zero-cost cross-vault enrichment | 2 | [Domain Explorer API](./docs/domain-explorer-api.md) |
 | **7** | **TAI™ Traffic Authenticity API** | Proprietary 4-pillar fake traffic & ad-fraud forensics (Intent Authenticity, Referral Hygiene, Authority Equilibrium, Routing Integrity), `0.00–1.00` valuation multiplier, boolean cloaking/botnet flags & verifiable certificate URL | 2 | [TAI™ Forensics API](./docs/tai-forensics-api.md) |
+| **8** | **MCP Server & OAuth 2.1** | Remote Streamable HTTP MCP gateway (`2025-06-18` / `2025-03-26` / `2024-11-05`), **24 tools** (20 SEO/AI + 4 free saved-project reads), 4 workflow prompts, 2 docs resources, OAuth 2.1 + PKCE (`S256`) + RFC 7591 dynamic client registration | 3 | [MCP Server Guide](./docs/mcp-server.md) |
+
+---
+
+## Model Context Protocol (MCP) Server
+
+Connect **Claude.ai, ChatGPT, Claude Code, Cursor, VS Code, Windsurf, Claude Desktop, and Antigravity** directly to SERPSpur with **24 MCP tools**, **4 workflow prompts**, **2 live documentation resources**, and per-key daily credit guardrails (recommended `500 Cr/day`).
+
+- **Remote Streamable HTTP Endpoint (Zero Install):** `https://serpspur.com/api/v1/mcp` *(alias: `https://serpspur.com/mcp`)*
+- **1-Click OAuth 2.1 + PKCE (`S256`):** Automatic discovery via `/.well-known/oauth-protected-resource` & `/.well-known/oauth-authorization-server` for Claude.ai and ChatGPT connectors
+- **API Key Auth:** Standard `Authorization: Bearer ss_live_...` or `X-API-Key: ss_live_...` header (try `ss_live_sandbox_demo` at **0 credits**)
+- **Local `stdio` Bridge (`@serpspur/mcp`):** Zero-dependency Node.js 18+ wrapper in [`./mcp/`](./mcp/) (`SERPSPUR_API_KEY=ss_live_... npx -y @serpspur/mcp` or `node ./mcp/bin/serpspur-mcp.js --sandbox`)
+
+See the full setup guide for all 7 clients, tool catalog, credit safety rules, and OAuth sequence diagrams in **[`docs/mcp-server.md`](./docs/mcp-server.md)** or generate a scoped MCP key in the **[Developer Portal (`?tab=mcp`)](https://serpspur.com/api-docs/?tab=mcp)**.
 
 ---
 
@@ -79,7 +97,7 @@ curl -u "developer@yourcompany.com:ss_live_YOUR_API_KEY" \
 
 ---
 
-## Complete Endpoint Reference (All 21 Endpoints)
+## Complete Endpoint Reference (All 24 Endpoints)
 
 | Method | Endpoint | Credit Cost | Vault Cache | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
@@ -104,6 +122,9 @@ curl -u "developer@yourcompany.com:ss_live_YOUR_API_KEY" \
 | `POST` | `/api/v1/domain/batch` | `5 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#post-apiv1domainbatch) |
 | `GET` | `/api/v1/tai` | `10 Cr` Vault · `50 Cr` Live Deep Forensics | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#get-apiv1tai) |
 | `POST` | `/api/v1/tai/batch` | `10 Cr` / hit *(0 Cr misses, up to 50 domains)* | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#post-apiv1taibatch) |
+| `POST` | `/api/v1/mcp` | `0 Cr` handshake / saved projects; tool-specific REST cost | Underlying tool | [MCP Server Guide](./docs/mcp-server.md) |
+| `POST` | `/api/v1/oauth/register` | `0 Cr` (RFC 7591 dynamic client registration) | Live state | [MCP Server Guide](./docs/mcp-server.md#option-b-oauth-21--pkce-s256-full-protocol-flow) |
+| `POST` | `/api/v1/oauth/token` | `0 Cr` (PKCE `S256` code exchange → revocable key) | Live state | [MCP Server Guide](./docs/mcp-server.md#option-b-oauth-21--pkce-s256-full-protocol-flow) |
 
 ---
 
@@ -124,6 +145,9 @@ Unused credits **never expire** and stack seamlessly across one-time PAYG packs 
 
 ## Postman, OpenAPI 3.1 & Code Examples
 
+- **MCP `stdio` Bridge & Registry Manifest:**
+  - [mcp/](./mcp/) — Zero-dependency Node.js 18+ `stdio` ↔ Streamable HTTP bridge (`@serpspur/mcp`) & [server.json](./mcp/server.json)
+  - [docs/mcp-server.md](./docs/mcp-server.md) — Complete MCP protocol reference, 7 client configurations & OAuth 2.1 guide
 - **OpenAPI 3.1 Specifications:**
   - [openapi.yaml](./openapi.yaml) — YAML 1.2 specification for Swagger UI, Redoc, Mintlify, or SDK generators
   - [openapi.json](./openapi.json) — JSON specification synced with `https://serpspur.com/api/v1/openapi.json`
