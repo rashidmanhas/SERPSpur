@@ -775,7 +775,7 @@ paths:
       tags:
         - Domain Explorer API
       summary: "Global Domain Traffic, Position Distribution & Top Countries"
-      description: "Returns deduplicated worldwide organic & paid traffic metrics, USD valuation, position buckets, keyword velocity, top countries, and cross-intelligence signals. Credit Cost: Vault (30d): 2 Cr | Live Global Scan: 16 Cr."
+      description: "Returns deduplicated worldwide organic & paid traffic metrics, USD valuation, position buckets, keyword velocity, top countries, and cross-intelligence signals. Credit Cost: Vault (30d): 2 Cr | Live Global Scan: 18 Cr."
       operationId: ep_get_domain
       responses:
         '200':

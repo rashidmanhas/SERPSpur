@@ -29,7 +29,7 @@ Every intelligence module maintains a shared, freshness-scoped Vault. Passing `m
 | **7-Engine SERP (`GET /serp`)** | 24 hours | `1 Cr` flat | `2 Cr` base (`d=10`) + [surcharges](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators) | **50–99%** |
 | **Backlinks (`GET /backlinks`)** | 30 days | `3 Cr` | `20 Cr` Summary / `45+ Cr` Links | **85–96%** |
 | **Keyword Research (`GET /keywords`)** | 30 days | `2 Cr` | `10–32 Cr` (Depth `0–4`) | **80–94%** |
-| **Domain Explorer (`GET /domain`)** | 30 days | `2 Cr` | `16 Cr` Global | **88%** |
+| **Domain Explorer (`GET /domain`)** | 30 days | `2 Cr` | `18 Cr` Global | **89%** |
 | **AI Mentions GEO (`GET /ai-mentions`)** | 30 days | `6 Cr` | `100 Cr` Single / `195 Cr` Dual | **94–97%** |
 | **TAI™ Forensics (`GET /tai`)** | 90 days | `5 Cr` | `110 Cr` Live Deep Scan | **95%** |
 
@@ -56,7 +56,7 @@ Every intelligence module maintains a shared, freshness-scoped Vault. Passing `m
 | **7-Engine SERP** | `POST /api/v1/serp/multi` | `2 Cr` base / live engine (`depth=10`) + per-engine surcharges · `1 Cr` flat / cached engine (1–7 engines in parallel; failed engines `0 Cr`) |
 | **AI Mentions** | `GET /api/v1/ai-mentions` | `6 Cr` (Vault) · `100 Cr` (Single LLM: ChatGPT or Google AI) · `195 Cr` (Both LLMs) |
 | **AI Mentions** | `POST /api/v1/ai-mentions/batch` | `6 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
-| **Domain Explorer** | `GET /api/v1/domain` | `2 Cr` (Vault) · `16 Cr` (Live Global) |
+| **Domain Explorer** | `GET /api/v1/domain` | `2 Cr` (Vault) · `18 Cr` (Live Global) |
 | **Domain Explorer** | `POST /api/v1/domain/batch` | `2 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
 | **TAI™ Forensics** | `GET /api/v1/tai` | `5 Cr` (Vault) · `110 Cr` (Live 4-Pillar Deep Scan) |
 | **TAI™ Forensics** | `POST /api/v1/tai/batch` | `5 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |

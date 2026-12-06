@@ -118,7 +118,7 @@ curl -u "developer@yourcompany.com:ss_live_YOUR_API_KEY" \
 | `POST` | `/api/v1/serp/multi` | `2 Cr` base / live eng (`1 Cr` cached, `d=10`, 1–7 engines) | 24h Hybrid | [7-Engine SERP API](./docs/serp-api.md#post-apiv1serpmulti) |
 | `GET` | `/api/v1/ai-mentions` | `6 Cr` Vault · `100 Cr` Single · `195 Cr` Dual LLM | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#get-apiv1ai-mentions) |
 | `POST` | `/api/v1/ai-mentions/batch` | `6 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#post-apiv1ai-mentionsbatch) |
-| `GET` | `/api/v1/domain` | `2 Cr` Vault · `16 Cr` Live Global | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#get-apiv1domain) |
+| `GET` | `/api/v1/domain` | `2 Cr` Vault · `18 Cr` Live Global | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#get-apiv1domain) |
 | `POST` | `/api/v1/domain/batch` | `2 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Domain Explorer API](./docs/domain-explorer-api.md#post-apiv1domainbatch) |
 | `GET` | `/api/v1/tai` | `5 Cr` Vault · `110 Cr` Live Deep Forensics | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#get-apiv1tai) |
 | `POST` | `/api/v1/tai/batch` | `5 Cr` / hit *(0 Cr misses, up to 50 domains)* | 90d Vault | [TAI™ Forensics API](./docs/tai-forensics-api.md#post-apiv1taibatch) |

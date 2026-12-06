@@ -435,7 +435,7 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_domain_traffic` | `domain` | `auto` | `2 Cr` Vault · `16 Cr` Live | `domain` *(req)*, `mode` |
+| `serpspur_check_domain_traffic` | `domain` | `auto` | `2 Cr` Vault · `18 Cr` Live | `domain` *(req)*, `mode` |
 | `serpspur_batch_domain_traffic` | `domain` | `vault` | `2 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### TAI™ Bot Traffic Forensics API (2 Tools · 90-Day Vault)
