@@ -14,8 +14,8 @@ You are **strictly billed `0 credits`** in all of the following scenarios:
 2. **All HTTP Errors (`4xx` & `5xx`):** Invalid parameters (`400`), auth failures (`401`/`403`), rate limits (`429`), unreachable target websites (`422`), or upstream timeouts (`503`/`504`).
 3. **Vault Misses (`404` or Batch `misses[]`):** Querying `mode=vault` or any `/batch` endpoint when a target is not yet cached charges `0 Cr` for every miss.
 4. **Account & History Calls:** `GET /api/v1/account`, `GET /api/v1/openapi.json`, `GET /api/v1/audit/crawls`, and polling/downloading CSV from `GET /api/v1/audit/crawl/{job_id}`.
-5. **Async Crawl Unused-Page Auto-Refund:** `POST /api/v1/audit/crawl` reserves `max_pages × 2 Cr` upfront, then **automatically refunds** every uncrawled page upon completion (e.g., requesting `100` pages on a 42-page site refunds `116 Cr` automatically).
-6. **Zero-Link Backlinks Auto-Downgrade:** Requesting `GET /api/v1/backlinks?include_links=1` on a domain with `0` matching backlinks automatically downgrades the charge to the Summary rate (`30 Cr`) instead of the Links rate.
+5. **Async Crawl Unused-Page Auto-Refund:** `POST /api/v1/audit/crawl` reserves `max_pages × 1 Cr` upfront, then **automatically refunds** every uncrawled page upon completion (e.g., requesting `100` pages on a 42-page site refunds `58 Cr` automatically).
+6. **Zero-Link Backlinks Auto-Downgrade:** Requesting `GET /api/v1/backlinks?include_links=1` on a domain with `0` matching backlinks automatically downgrades the charge to the Summary rate (`20 Cr`) instead of the Links rate.
 
 ---
 
@@ -25,13 +25,13 @@ Every intelligence module maintains a shared, freshness-scoped Vault. Passing `m
 
 | API Module | Vault TTL | Vault Hit Cost | Live Cost | Max Savings |
 | :--- | :---: | ---: | ---: | :---: |
-| **Site Audit (`GET /audit`)** | 24 hours | `3 Cr` | `10 Cr` (Std) / `20 Cr` (Deep) | **70–85%** |
-| **7-Engine SERP (`GET /serp`)** | 24 hours | `3 Cr` | `15 Cr` (Single) / `10 Cr` (Multi) | **70–80%** |
-| **Backlinks (`GET /backlinks`)** | 30 days | `8 Cr` | `30 Cr` Summary / `60+ Cr` Links | **73%+** |
-| **Keyword Research (`GET /keywords`)** | 30 days | `5 Cr` | `15–50 Cr` (Depth `0–4`) | **67–90%** |
-| **Domain Explorer (`GET /domain`)** | 30 days | `5 Cr` | `20 Cr` Global | **75%** |
-| **AI Mentions GEO (`GET /ai-mentions`)** | 30 days | `15 Cr` | `125 Cr` Single / `245 Cr` Dual | **88–94%** |
-| **TAI™ Forensics (`GET /tai`)** | 90 days | `10 Cr` | `50 Cr` Live Deep Scan | **80%** |
+| **Site Audit (`GET /audit`)** | 24 hours | `1 Cr` | `5 Cr` (Std) / `10 Cr` (Deep) | **80–90%** |
+| **7-Engine SERP (`GET /serp`)** | 24 hours | `1 Cr` flat | `2 Cr` base (`d=10`) + [surcharges](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators) | **50–99%** |
+| **Backlinks (`GET /backlinks`)** | 30 days | `3 Cr` | `20 Cr` Summary / `45+ Cr` Links | **85–96%** |
+| **Keyword Research (`GET /keywords`)** | 30 days | `2 Cr` | `10–32 Cr` (Depth `0–4`) | **80–94%** |
+| **Domain Explorer (`GET /domain`)** | 30 days | `2 Cr` | `16 Cr` Global | **88%** |
+| **AI Mentions GEO (`GET /ai-mentions`)** | 30 days | `6 Cr` | `100 Cr` Single / `195 Cr` Dual | **94–97%** |
+| **TAI™ Forensics (`GET /tai`)** | 90 days | `5 Cr` | `110 Cr` Live Deep Scan | **95%** |
 
 > **Tip for High-Volume Pipelines:** Run a `POST /*/batch` call in `mode=vault` first (up to **50 domains/URLs/keywords per request**). You pay only for cached hits and receive uncached targets in `misses[]` at `0 Cr`, letting you selectively run live calls only for targets that matter.
 
@@ -42,24 +42,24 @@ Every intelligence module maintains a shared, freshness-scoped Vault. Passing `m
 | API Module | Endpoint | Pricing Breakdown |
 | :--- | :--- | :--- |
 | **Core** | `GET /api/v1/account`, `GET /api/v1/openapi.json` | `0 Cr` (Free) |
-| **Site Audit** | `GET /api/v1/audit` | `3 Cr` (Vault) · `10 Cr` (Live Standard & `detail=full`) · `20 Cr` (Live + `check_links=1`) |
-| **Site Audit** | `POST /api/v1/audit/crawl` | `2 Cr` / crawled page (`5–100` pages; unused pages auto-refunded) |
+| **Site Audit** | `GET /api/v1/audit` | `1 Cr` (Vault) · `5 Cr` (Live Standard & `detail=full`) · `10 Cr` (Live + `check_links=1`) |
+| **Site Audit** | `POST /api/v1/audit/crawl` | `1 Cr` / crawled page (`5–100` pages; unused pages auto-refunded) |
 | **Site Audit** | `GET /api/v1/audit/crawl/{job_id}`, `GET /api/v1/audit/crawls` | `0 Cr` (Polling, JSON pagination & RFC-4180 CSV export) |
-| **Site Audit** | `POST /api/v1/audit/batch` | `3 Cr` / Vault hit (`0 Cr` misses; up to 50 URLs) |
-| **Backlinks** | `GET /api/v1/backlinks` | `8 Cr` (Vault) · `30 Cr` (Summary only) · **Page 1 Links:** `60 Cr + 5 Cr / 100 links` (`65 Cr` for 100; `110 Cr` for 1,000) · **Page 2+ Cursor (`cursor=`):** `30 Cr + 5 Cr / 100 links` (`80 Cr` per 1,000 links, skips Summary) |
-| **Backlinks** | `POST /api/v1/backlinks/gap` | `30 Cr` / intersection (1–4 competitors) |
-| **Backlinks** | `POST /api/v1/backlinks/batch` | `8 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
-| **Keywords** | `GET /api/v1/keywords` | `5 Cr` (Vault) · `15 Cr` (Depth 0 Seed) · `18 Cr` (Depth 1 Lite / 8 KWs) · `22 Cr` (Depth 2 / 30 KWs) · `30 Cr` (Depth 3 Full / 100 KWs) · `50 Cr` (Depth 4 Mega / 200 KWs) |
-| **Keywords** | `POST /api/v1/keywords/batch` | `18 Cr` / hit (`0 Cr` Vault misses; up to 50 Vault / 10 Live) |
-| **Keywords** | `GET /api/v1/keywords/golden` | `5 Cr` / call |
-| **7-Engine SERP** | `GET /api/v1/serp` | `3 Cr` (Vault) · `15 Cr` (Live) |
-| **7-Engine SERP** | `POST /api/v1/serp/multi` | `10 Cr` / live engine + `3 Cr` / cached engine (1–7 engines in parallel) |
-| **AI Mentions** | `GET /api/v1/ai-mentions` | `15 Cr` (Vault) · `125 Cr` (Single LLM: ChatGPT or Google AI) · `245 Cr` (Both LLMs) |
-| **AI Mentions** | `POST /api/v1/ai-mentions/batch` | `15 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
-| **Domain Explorer** | `GET /api/v1/domain` | `5 Cr` (Vault) · `20 Cr` (Live Global) |
-| **Domain Explorer** | `POST /api/v1/domain/batch` | `5 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
-| **TAI™ Forensics** | `GET /api/v1/tai` | `10 Cr` (Vault) · `50 Cr` (Live 4-Pillar Deep Scan) |
-| **TAI™ Forensics** | `POST /api/v1/tai/batch` | `10 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
+| **Site Audit** | `POST /api/v1/audit/batch` | `1 Cr` / Vault hit (`0 Cr` misses; up to 50 URLs) |
+| **Backlinks** | `GET /api/v1/backlinks` | `3 Cr` (Vault) · `20 Cr` (Summary only) · **Page 1 Links:** `45 Cr + 3 Cr / 100 links` (`48 Cr` for 100; `75 Cr` for 1,000) · **Page 2+ Cursor (`cursor=`):** `20 Cr + 3 Cr / 100 links` (`50 Cr` per 1,000 links, skips Summary) |
+| **Backlinks** | `POST /api/v1/backlinks/gap` | `25 Cr` / intersection (1–4 competitors) |
+| **Backlinks** | `POST /api/v1/backlinks/batch` | `3 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
+| **Keywords** | `GET /api/v1/keywords` | `2 Cr` (Vault) · `10 Cr` (Depth 0 Seed) · `11 Cr` (Depth 1 Lite / 8 KWs) · `14 Cr` (Depth 2 / 30 KWs) · `20 Cr` (Depth 3 Full / 100 KWs) · `32 Cr` (Depth 4 Mega / 200 KWs) |
+| **Keywords** | `POST /api/v1/keywords/batch` | `11 Cr` / hit (`0 Cr` Vault misses; up to 50 Vault / 10 Live) |
+| **Keywords** | `GET /api/v1/keywords/golden` | `2 Cr` / call |
+| **7-Engine SERP** | `GET /api/v1/serp` | `1 Cr` flat (Vault) · **`2 Cr` base Live (`depth=10`)** + `+2 Cr / extra 10 results` + `+2 Cr` async AI Overview + `+1 Cr / PAA level` · **`5×` Google search operators** (`site:`, `inurl:`, `intitle:`, etc.; `cache:` rejected at `0 Cr`). See [SERP surcharge rules](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators). |
+| **7-Engine SERP** | `POST /api/v1/serp/multi` | `2 Cr` base / live engine (`depth=10`) + per-engine surcharges · `1 Cr` flat / cached engine (1–7 engines in parallel; failed engines `0 Cr`) |
+| **AI Mentions** | `GET /api/v1/ai-mentions` | `6 Cr` (Vault) · `100 Cr` (Single LLM: ChatGPT or Google AI) · `195 Cr` (Both LLMs) |
+| **AI Mentions** | `POST /api/v1/ai-mentions/batch` | `6 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
+| **Domain Explorer** | `GET /api/v1/domain` | `2 Cr` (Vault) · `16 Cr` (Live Global) |
+| **Domain Explorer** | `POST /api/v1/domain/batch` | `2 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
+| **TAI™ Forensics** | `GET /api/v1/tai` | `5 Cr` (Vault) · `110 Cr` (Live 4-Pillar Deep Scan) |
+| **TAI™ Forensics** | `POST /api/v1/tai/batch` | `5 Cr` / Vault hit (`0 Cr` misses; up to 50 domains) |
 
 ---
 
@@ -81,8 +81,9 @@ Every intelligence module maintains a shared, freshness-scoped Vault. Passing `m
 Every API response includes exact accounting headers so your application can track unit economics in real time without polling `/account`:
 
 ```http
-X-SerpSpur-Credits-Deducted: 15
-X-SerpSpur-Credits-Remaining: 69985
+X-SerpSpur-Credits-Deducted: 2
+X-SerpSpur-Credits-Remaining: 69998
+X-SerpSpur-Cost-Breakdown: base=2;extra_pages=0;depth_add=0;aio_add=0;paa_add=0;op_mult=1;total=2
 X-SerpSpur-Cache: MISS
 X-SerpSpur-Low-Balance: true
 X-SerpSpur-Low-Balance-Threshold: 1000

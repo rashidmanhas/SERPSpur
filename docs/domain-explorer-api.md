@@ -9,16 +9,16 @@ Get an instant worldwide organic and paid traffic profile for any domain: total 
 - Global Deduplicated Country Rollup: Accurate worldwide traffic across all ranking markets
 - SERP Position Buckets & Keyword Momentum: Track Top-3, Top-10, new, improved, declined & lost keywords
 - Zero-Cost Cross-Intelligence Peek: Automatically enriches with cached TAI Score, DR, GEO Score & Tech Health
-- 30-Day Vault (5 Cr) + 50-Domain Batch Screening
+- 30-Day Vault (2 Cr) + 50-Domain Batch Screening
 
-> **Architecture & Billing Note:** Domain profiles are cached in the shared 30-day Domain Explorer Vault (5 Cr hit vs 20 Cr live global scan).
+> **Architecture & Billing Note:** Domain profiles are cached in the shared 30-day Domain Explorer Vault (2 Cr hit vs 16 Cr live global scan).
 
 ## Endpoints Summary
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/domain`](#get-apiv1domain) | Vault (30d): 5 Cr · Live Global Scan: 20 Cr | 30-Day Domain Vault |
-| `POST` | [`/api/v1/domain/batch`](#post-apiv1domainbatch) | 5 Cr / Vault Hit (0 Cr for Misses) | 30-Day Domain Vault |
+| `GET` | [`/api/v1/domain`](#get-apiv1domain) | Vault (30d): 2 Cr · Live Global Scan: 16 Cr | 30-Day Domain Vault |
+| `POST` | [`/api/v1/domain/batch`](#post-apiv1domainbatch) | 2 Cr / Vault Hit (0 Cr for Misses) | 30-Day Domain Vault |
 
 ---
 
@@ -27,7 +27,7 @@ Get an instant worldwide organic and paid traffic profile for any domain: total 
 ### Global Domain Traffic, Position Distribution & Top Countries
 
 - **Base URL:** `https://serpspur.com/api/v1/domain`
-- **Credit Cost:** Vault (30d): 5 Cr | Live Global Scan: 20 Cr
+- **Credit Cost:** Vault (30d): 2 Cr | Live Global Scan: 16 Cr
 - **Cache Policy:** 30-Day Domain Vault
 
 Returns deduplicated worldwide organic & paid traffic metrics, USD valuation, position buckets, keyword velocity, top countries, and cross-intelligence signals.
@@ -105,7 +105,7 @@ print_r($data);
     "position_distribution": { "pos_1": 18400, "pos_2_3": 22200, "top_10_total": 94100 },
     "top_countries": [ { "country": "United States", "iso": "US", "organic_traffic": 1890000, "traffic_share_pct": 44.9 } ]
   },
-  "billing": { "credits_deducted": 20 }
+  "billing": { "credits_deducted": 16 }
 }
 ```
 
@@ -116,7 +116,7 @@ print_r($data);
 ### Batch Domain Explorer Vault Lookup (Up to 50 Domains)
 
 - **Base URL:** `https://serpspur.com/api/v1/domain/batch`
-- **Credit Cost:** 5 Cr / Vault Hit (0 Cr for Misses)
+- **Credit Cost:** 2 Cr / Vault Hit (0 Cr for Misses)
 - **Cache Policy:** 30-Day Domain Vault
 
 Screens up to 50 domains in one call against the 30-day Domain Explorer Vault. Misses cost 0 credits.
@@ -184,7 +184,7 @@ print_r($data);
 {
   "success": true,
   "data": { "requested_count": 2, "hits_count": 1, "misses_count": 1, "hits": [], "misses": ["ahrefs.com"] },
-  "billing": { "credits_deducted": 5 }
+  "billing": { "credits_deducted": 2 }
 }
 ```
 

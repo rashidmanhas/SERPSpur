@@ -9,16 +9,16 @@ Protect link marketplaces, M&A buyers, and media agencies from domains with arti
 - 4-Pillar Forensics: Intent Authenticity, Referral Hygiene, Authority Equilibrium & Routing Integrity
 - Automated Valuation Multiplier: Instant 0.00–1.00 multiplier to discount inflated traffic claims
 - 4 Boolean Risk Signals: Keyword manipulation, botnet referrers, payload cloaking & WAF challenge flags
-- 90-Day Shared Vault (10 Cr) + 50-Domain Batch Vetting
+- 90-Day Shared Vault (5 Cr) + 50-Domain Batch Vetting
 
-> **Architecture & Billing Note:** Verified TAI™ certificates stay valid in the shared 90-day Vault (10 Cr per vault hit vs 50 Cr for a fresh deep behavioral scan).
+> **Architecture & Billing Note:** Verified TAI™ certificates stay valid in the shared 90-day Vault (5 Cr per vault hit vs 110 Cr for a fresh deep behavioral scan).
 
 ## Endpoints Summary
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/tai`](#get-apiv1tai) | 90-Day Vault: 10 Cr · Live Deep Scan: 50 Cr | 90-Day TAI Vault |
-| `POST` | [`/api/v1/tai/batch`](#post-apiv1taibatch) | 10 Cr / Vault Hit (0 Cr for Misses) | 90-Day TAI Vault |
+| `GET` | [`/api/v1/tai`](#get-apiv1tai) | 90-Day Vault: 5 Cr · Live Deep Scan: 110 Cr | 90-Day TAI Vault |
+| `POST` | [`/api/v1/tai/batch`](#post-apiv1taibatch) | 5 Cr / Vault Hit (0 Cr for Misses) | 90-Day TAI Vault |
 
 ---
 
@@ -27,7 +27,7 @@ Protect link marketplaces, M&A buyers, and media agencies from domains with arti
 ### Single Domain TAI™ Traffic Authenticity Audit
 
 - **Base URL:** `https://serpspur.com/api/v1/tai`
-- **Credit Cost:** 90-Day Vault: 10 Cr | Live Deep Scan: 50 Cr
+- **Credit Cost:** 90-Day Vault: 5 Cr | Live Deep Scan: 110 Cr
 - **Cache Policy:** 90-Day TAI Vault
 
 Computes or retrieves the 4-pillar TAI™ score (0–100), risk verdict, verified human vs phantom traffic percentages, fraud risk booleans, and verifiable certificate URL.
@@ -103,7 +103,7 @@ print_r($data);
     "authenticity_multipliers": { "verified_human_share_pct": 94, "phantom_inflation_pct": 6, "valuation_multiplier": 0.94 },
     "risk_signals": { "intent_manipulation_detected": false, "botnet_referrers_detected": false, "payload_cloaking_detected": false, "waf_challenge_active": false }
   },
-  "billing": { "credits_deducted": 10 }
+  "billing": { "credits_deducted": 5 }
 }
 ```
 
@@ -114,7 +114,7 @@ print_r($data);
 ### Batch TAI™ Vault Vetting (Up to 50 Domains)
 
 - **Base URL:** `https://serpspur.com/api/v1/tai/batch`
-- **Credit Cost:** 10 Cr / Vault Hit (0 Cr for Misses)
+- **Credit Cost:** 5 Cr / Vault Hit (0 Cr for Misses)
 - **Cache Policy:** 90-Day TAI Vault
 
 Vets up to 50 publisher domains in 1 request against the 90-day TAI™ Vault. Uncached domains return in misses[] at 0 credits.
@@ -182,7 +182,7 @@ print_r($data);
 {
   "success": true,
   "data": { "requested_count": 2, "hits_count": 1, "misses_count": 1, "hits": [], "misses": ["ahrefs.com"] },
-  "billing": { "credits_deducted": 10 }
+  "billing": { "credits_deducted": 5 }
 }
 ```
 

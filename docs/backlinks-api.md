@@ -6,9 +6,9 @@ Built for link-building agencies, domain marketplaces, and SEO SaaS platforms wo
 
 ## Key Capabilities
 
-- Agency Cursor Pagination: Stream millions of links (1,000/page) — Page 2+ skips summary at 80 Cr / 1,000 links
+- Agency Cursor Pagination: Stream millions of links (1,000/page) — Page 2+ skips summary at 50 Cr / 1,000 links
 - 11 Zero-Surcharge Filters: CMS/platform, link type, live/lost, dofollow, min_rank, max_spam_score, TLD, anchor & more
-- Fair Zero-Link Auto-Downgrade: If a domain has 0 matching backlinks, automatically bills Summary rate (30 Cr) instead of Links rate
+- Fair Zero-Link Auto-Downgrade: If a domain has 0 matching backlinks, automatically bills Summary rate (20 Cr) instead of Links rate
 - Direct CSV Streaming: Append ?format=csv to download filtered backlink rows cleanly
 
 > **Architecture & Billing Note:** Page 1 with include_links=1 bills 60 Cr base + 5 Cr per 100 actually returned links (65 Cr for 100 links; 110 Cr for 1,000 links). Pass pagination.next_cursor into cursor= on Page 2+ to skip the authority summary automatically and pay only 30 Cr base + 5 Cr / 100 returned (80 Cr per 1,000 links) with zero 10,000-row cap!
@@ -17,9 +17,9 @@ Built for link-building agencies, domain marketplaces, and SEO SaaS platforms wo
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/backlinks`](#get-apiv1backlinks) | Vault: 8 Cr · Summary: 30 Cr · P1 1K: 110 Cr · P2+ Cursor 1K: 80 Cr | 30-Day Vault (Unfiltered) / Live Filtered |
+| `GET` | [`/api/v1/backlinks`](#get-apiv1backlinks) | Vault: 3 Cr · Summary: 20 Cr · P1 1K: 75 Cr · P2+ Cursor 1K: 50 Cr | 30-Day Vault (Unfiltered) / Live Filtered |
 | `POST` | [`/api/v1/backlinks/gap`](#post-apiv1backlinksgap) | 30 Credits / Analysis | Live Intersection |
-| `POST` | [`/api/v1/backlinks/batch`](#post-apiv1backlinksbatch) | 8 Cr / Vault Hit (0 Cr for Misses) | 30-Day Vault Only |
+| `POST` | [`/api/v1/backlinks/batch`](#post-apiv1backlinksbatch) | 3 Cr / Vault Hit (0 Cr for Misses) | 30-Day Vault Only |
 
 ---
 
@@ -28,7 +28,7 @@ Built for link-building agencies, domain marketplaces, and SEO SaaS platforms wo
 ### Domain Authority Summary & Agency-Filtered Backlink Stream
 
 - **Base URL:** `https://serpspur.com/api/v1/backlinks`
-- **Credit Cost:** Vault: 8 Cr | Summary: 30 Cr | P1 1K: 110 Cr | P2+ Cursor 1K: 80 Cr
+- **Credit Cost:** Vault: 3 Cr | Summary: 20 Cr | P1 1K: 75 Cr | P2+ Cursor 1K: 50 Cr
 - **Cache Policy:** 30-Day Vault (Unfiltered) / Live Filtered
 
 Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming.
@@ -38,7 +38,7 @@ Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spa
 | Parameter | Required | Type | Default | Description |
 | :--- | :---: | :--- | :--- | :--- |
 | `domain` | **Yes** | `string` | `—` | Target root domain (e.g. ahrefs.com). |
-| `include_links` | No | `0 \| 1` | `0` | 0 = Authority Summary & distributions only (30 Cr). 1 = Include granular top_backlinks[] rows. |
+| `include_links` | No | `0 \| 1` | `0` | 0 = Authority Summary & distributions only (20 Cr). 1 = Include granular top_backlinks[] rows. |
 | `limit` | No | `integer` | `50` | Backlinks per page (10 to 1,000). Usage-billed per 100 actually returned rows. |
 | `cursor` | No | `string` | `null` | Opaque pagination.next_cursor token from prior response for unlimited Page 2+ streaming (skips Summary automatically). |
 | `offset / links_only` | No | `int / 0\|1` | `0 / 0` | Integer offset up to 10,000 (use cursor past 10K). links_only=1 skips Summary on Page 1. |
@@ -92,7 +92,7 @@ Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spa
 curl -X GET "https://serpspur.com/api/v1/backlinks?domain=serpspur.com&include_links=1&limit=1000&link_mode=one_per_domain&dofollow_only=1&platform_type=blogs&min_rank=40" \
   -H "Authorization: Bearer ss_live_YOUR_API_KEY"
 
-# Page 2+: Stream Millions Using next_cursor (Skips Summary -> 80 Cr / 1,000)
+# Page 2+: Stream Millions Using next_cursor (Skips Summary -> 50 Cr / 1,000)
 curl -X GET "https://serpspur.com/api/v1/backlinks?domain=serpspur.com&cursor=NEXT_CURSOR_TOKEN&limit=1000&format=csv" \
   -H "Authorization: Bearer ss_live_YOUR_API_KEY" -o backlinks-page2.csv
 ```
@@ -147,7 +147,7 @@ print_r($data);
     "top_backlinks": [ { "referring_domain": "techcrunch.com", "domain_rank": 92, "is_dofollow": true, "platform_type": "cms,blogs", "first_seen": "2026-03-14" } ],
     "pagination": { "returned_count": 100, "total_available": 28400, "has_more": true, "next_cursor": "eyJzZWFyY2hfYWZ0ZXIiOi..." }
   },
-  "billing": { "credits_deducted": 65, "links_returned": 100, "summary_skipped": false, "downgraded_zero_links": false }
+  "billing": { "credits_deducted": 48, "links_returned": 100, "summary_skipped": false, "downgraded_zero_links": false }
 }
 ```
 
@@ -164,7 +164,7 @@ techcrunch.com,https://techcrunch.com/seo-analytics-platforms-2026/,https://serp
 ### Competitor Backlink Gap Intersection (1–4 Competitors)
 
 - **Base URL:** `https://serpspur.com/api/v1/backlinks/gap`
-- **Credit Cost:** 30 Credits / Analysis
+- **Credit Cost:** 25 Credits / Analysis
 - **Cache Policy:** Live Intersection
 
 Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting.
@@ -236,7 +236,7 @@ print_r($data);
 {
   "success": true,
   "data": { "target": "serpspur.com", "competitors": ["ahrefs.com","semrush.com"], "total_opportunities": 42, "gap_opportunities": [ { "domain": "searchenginejournal.com", "domain_rank": 89, "competitors_linked_count": 2 } ] },
-  "billing": { "credits_deducted": 30 }
+  "billing": { "credits_deducted": 25 }
 }
 ```
 
@@ -247,10 +247,10 @@ print_r($data);
 ### Batch Backlinks Vault Lookup (Up to 50 Domains)
 
 - **Base URL:** `https://serpspur.com/api/v1/backlinks/batch`
-- **Credit Cost:** 8 Cr / Vault Hit (0 Cr for Misses)
+- **Credit Cost:** 3 Cr / Vault Hit (0 Cr for Misses)
 - **Cache Policy:** 30-Day Vault Only
 
-Screens up to 50 domains in one call against the 30-day Backlinks Vault for authority summaries. Only cache hits are billed (8 Cr/hit).
+Screens up to 50 domains in one call against the 30-day Backlinks Vault for authority summaries. Only cache hits are billed (3 Cr/hit).
 
 #### Parameters
 
@@ -315,7 +315,7 @@ print_r($data);
 {
   "success": true,
   "data": { "requested_count": 2, "hits_count": 1, "misses_count": 1, "hits": [], "misses": ["ahrefs.com"] },
-  "billing": { "credits_deducted": 8 }
+  "billing": { "credits_deducted": 3 }
 }
 ```
 

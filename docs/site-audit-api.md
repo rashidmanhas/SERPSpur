@@ -11,17 +11,17 @@ Execute real Headless Chrome rendering on desktop or mobile viewports to measure
 - Async 100-Page Crawl: Instant dispatch (<250ms), webhook push, 15-min auto-sync & automatic unused-page credit refund
 - 0-Credit Streaming CSV Export: Download all crawled pages in RFC-4180 CSV via ?format=csv
 
-> **Architecture & Billing Note:** Single-URL audits (GET /api/v1/audit) check the 24-hour Audit Vault first in mode=auto (3 Cr hit vs 10 Cr live). Multi-page crawls (POST /api/v1/audit/crawl) execute asynchronously in the background: credits are reserved for max_pages × 2 Cr, and any uncrawled pages are refunded automatically via atomic compare-and-swap on completion.
+> **Architecture & Billing Note:** Single-URL audits (GET /api/v1/audit) check the 24-hour Audit Vault first in mode=auto (1 Cr hit vs 5 Cr live). Multi-page crawls (POST /api/v1/audit/crawl) execute asynchronously in the background: credits are reserved for max_pages × 1 Cr, and any uncrawled pages are refunded automatically via atomic compare-and-swap on completion.
 
 ## Endpoints Summary
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/audit`](#get-apiv1audit) | Vault: 3 Cr · Live: 10 Cr · Deep (+30 Links): 20 Cr | 24-Hour Shared Vault |
-| `POST` | [`/api/v1/audit/crawl`](#post-apiv1auditcrawl) | 2 Cr / crawled page (unused pages auto-refunded) | Async Queue + Permanent Archive |
+| `GET` | [`/api/v1/audit`](#get-apiv1audit) | Vault: 1 Cr · Live: 5 Cr · Deep (+30 Links): 10 Cr | 24-Hour Shared Vault |
+| `POST` | [`/api/v1/audit/crawl`](#post-apiv1auditcrawl) | 1 Cr / crawled page (unused pages auto-refunded) | Async Queue + Permanent Archive |
 | `GET` | [`/api/v1/audit/crawl/{job_id}`](#get-apiv1auditcrawljob_id) | 0 Credits (Free Polling & CSV Download) | Permanent DB Archive Once Completed |
 | `GET` | [`/api/v1/audit/crawls`](#get-apiv1auditcrawls) | 0 Credits (Free Task History) | Direct DB History |
-| `POST` | [`/api/v1/audit/batch`](#post-apiv1auditbatch) | 3 Cr / Vault Hit (0 Cr for Misses) | 24-Hour Vault Only |
+| `POST` | [`/api/v1/audit/batch`](#post-apiv1auditbatch) | 1 Cr / Vault Hit (0 Cr for Misses) | 24-Hour Vault Only |
 
 ---
 
@@ -30,7 +30,7 @@ Execute real Headless Chrome rendering on desktop or mobile viewports to measure
 ### Single-URL Headless Chrome Technical, CWV & AI-Crawler Audit
 
 - **Base URL:** `https://serpspur.com/api/v1/audit`
-- **Credit Cost:** Vault: 3 Cr | Live: 10 Cr | Deep (+30 Links): 20 Cr
+- **Credit Cost:** Vault: 1 Cr | Live: 5 Cr | Deep (+30 Links): 10 Cr
 - **Cache Policy:** 24-Hour Shared Vault
 
 Audits a single URL in Headless Chrome (desktop 1366x768 or mobile 390x844). Returns 60+ technical data points across HTTP, On-Page SEO, Core Web Vitals, Page Weight, Links/Media, Security Headers, AI Crawler Readiness, and prioritized issues. Add detail=full at 0 extra credits to include deep DOM arrays (headings outline, oversized/missing-alt image URLs, raw JSON-LD, links inventory, and extracted text).
@@ -42,7 +42,7 @@ Audits a single URL in Headless Chrome (desktop 1366x768 or mobile 390x844). Ret
 | `url` | **Yes** | `string` | `—` | Full public HTTP/HTTPS URL or domain (e.g. https://serpspur.com/). Private/loopback/metadata IPs are blocked. |
 | `device` | No | `enum` | `"desktop"` | Viewport emulation: "desktop" (1366×768) or "mobile" (390×844). |
 | `detail` | No | `enum` | `"standard"` | "standard" (compact metrics) or "full" (adds deep_onpage object with full headings outline, images, OG/Twitter, JSON-LD, links inventory & 5,000-char text preview for 0 extra credits). |
-| `check_links` | No | `0 \| 1` | `0` | Set 1 to live-verify HTTP status of up to 30 internal/external links on the page (20 Cr). |
+| `check_links` | No | `0 \| 1` | `0` | Set 1 to live-verify HTTP status of up to 30 internal/external links on the page (10 Cr). |
 | `mode` | No | `enum` | `"auto"` | "sandbox" (0 Cr), "vault" (24h cache only; 404 = 0 Cr), "live" (force fresh render), or "auto" (24h vault hit -> live fallback). |
 
 #### Response Fields
@@ -175,7 +175,7 @@ print_r($data);
     "ai_crawler_readiness": { "has_robots_txt": true, "has_llms_txt": true, "ai_readiness_score": 100, "crawlers": { "gptbot": "allowed", "claudebot": "allowed", "perplexitybot": "allowed" } },
     "deep_onpage": { "headings_outline": [], "oversized_images": [], "links_inventory": [] }
   },
-  "billing": { "credits_deducted": 10, "remaining_balance": 69990, "billing_tier": "live_full" }
+  "billing": { "credits_deducted": 5, "remaining_balance": 69995, "billing_tier": "live_full" }
 }
 ```
 
@@ -186,17 +186,17 @@ print_r($data);
 ### Start Async Multi-Page Full-Site Crawl (5–100 Pages)
 
 - **Base URL:** `https://serpspur.com/api/v1/audit/crawl`
-- **Credit Cost:** 2 Cr / crawled page (unused pages auto-refunded)
+- **Credit Cost:** 1 Cr / crawled page (unused pages auto-refunded)
 - **Cache Policy:** Async Queue + Permanent Archive
 
-Dispatches a non-blocking 5–100 page Headless Chrome site crawl via sitemap discovery + internal link BFS. Returns immediately (<250ms) with a job_id and poll_url so your app never times out. Credits are reserved upfront (max_pages × 2 Cr); if the site has fewer pages than requested, unused credits are auto-refunded atomically upon completion (both when polled and via our 15-minute background reconciler cron).
+Dispatches a non-blocking 5–100 page Headless Chrome site crawl via sitemap discovery + internal link BFS. Returns immediately (<250ms) with a job_id and poll_url so your app never times out. Credits are reserved upfront (max_pages × 1 Cr); if the site has fewer pages than requested, unused credits are auto-refunded atomically upon completion (both when polled and via our 15-minute background reconciler cron).
 
 #### Parameters
 
 | Parameter | Required | Type | Default | Description |
 | :--- | :---: | :--- | :--- | :--- |
 | `url` | **Yes** | `string` | `—` | Starting root URL or domain (also accepts "domain" alias). |
-| `max_pages` | No | `integer` | `25` | Max unique pages to crawl (clamped 5–100). Upfront reserve = max_pages × 2 Cr. |
+| `max_pages` | No | `integer` | `25` | Max unique pages to crawl (clamped 5–100). Upfront reserve = max_pages × 1 Cr. |
 | `device` | No | `enum` | `"desktop"` | "desktop" or "mobile" Chrome viewport. |
 | `webhook_url` | No | `string (HTTPS)` | `null` | Optional public HTTPS callback URL notified via JSON POST when crawl finishes (SSRF-validated). |
 | `mode` | No | `enum` | `"live"` | "live" (real background crawl) or "sandbox" (0 Cr instant test job). |
@@ -281,7 +281,7 @@ print_r($data);
     "cost_per_page": 2,
     "auto_refund_unused_pages": true
   },
-  "billing": { "credits_deducted": 200, "billing_tier": "live_crawl_reserved" }
+  "billing": { "credits_deducted": 100, "billing_tier": "live_crawl_reserved" }
 }
 ```
 
@@ -496,7 +496,7 @@ print_r($data);
 ### Batch Technical Audit Vault Lookup (Up to 50 URLs)
 
 - **Base URL:** `https://serpspur.com/api/v1/audit/batch`
-- **Credit Cost:** 3 Cr / Vault Hit (0 Cr for Misses)
+- **Credit Cost:** 1 Cr / Vault Hit (0 Cr for Misses)
 - **Cache Policy:** 24-Hour Vault Only
 
 Checks up to 50 URLs against the 24-hour Technical Audit Vault in a single ultra-fast request. You are charged only for cache hits; misses cost 0 credits.
@@ -517,7 +517,7 @@ Checks up to 50 URLs against the 24-hour Technical Audit Vault in a single ultra
 | :--- | :--- | :--- |
 | `data.hits[]` | `array` | Full audit objects for every URL found in the 24h vault. |
 | `data.misses[]` | `array<string>` | URLs not cached within 24h (0 credits billed). |
-| `billing.credits_deducted` | `integer` | hits_count × 3 Cr. |
+| `billing.credits_deducted` | `integer` | hits_count × 1 Cr. |
 
 #### Code Examples
 
@@ -567,7 +567,7 @@ print_r($data);
 {
   "success": true,
   "data": { "requested_count": 2, "hits_count": 1, "misses_count": 1, "hits": [], "misses": ["https://serpspur.com/pricing/"] },
-  "billing": { "credits_deducted": 3 }
+  "billing": { "credits_deducted": 1 }
 }
 ```
 

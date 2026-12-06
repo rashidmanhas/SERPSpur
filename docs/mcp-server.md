@@ -400,24 +400,26 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_serp` | `rank_tracker` | `auto` (`depth=10`) | `3 Cr` Vault · `15 Cr` Live | `keyword` *(req)*, `engine`, `location` *(name or ISO-2)*, `language` *(ISO-2 or full name)*, `device`, `domain`, `depth` (10–100), `ai_overview` (`inline`\|`full`), `exact`, `mode` |
-| `serpspur_check_serp_multi` | `rank_tracker` | `auto` | `3 Cr` cached · `10 Cr` / live eng | `keyword` *(req)*, `domain`, `engines[]` (1–7), `location`, `language`, `mode` |
+| `serpspur_check_serp` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` Vault · `2 Cr` base Live *(+2/+10 res, +2 AIO, +1/PAA, `5×` Google ops)* | `keyword` *(req)*, `engine`, `location` *(name or ISO-2)*, `language` *(ISO-2 or full name)*, `device`, `domain`, `depth` (10–100), `ai_overview` (`inline`\|`full`), `paa_depth` (0–2), `exact`, `mode` |
+| `serpspur_check_serp_multi` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` cached · `2 Cr` base / live eng *(+ surcharges)* | `keyword` *(req)*, `domain`, `engines[]` (1–7), `depth` (10–100), `ai_overview`, `paa_depth`, `location`, `language`, `mode` |
+
+> **Google Search Operators:** Queries on `engine=google` containing `site:`, `inurl:`, `allinurl:`, `intitle:`, `allintitle:`, `intext:`, `allintext:`, `inanchor:`, `allinanchor:`, `filetype:`, `ext:`, `link:`, `define:`, `info:`, `id:`, `related:`, `source:`, `before:`, or `after:` apply the upstream **`5×`** live multiplier (retired `cache:` returns HTTP `400` at `0 Cr`). See [SERP surcharge rules](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators).
 
 ### Keyword Research API (3 Tools · 30-Day Vault · `<= 1 month` Freshness)
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_research_keyword` | `keywords` | `lite` (`depth=1`) | `5 Cr` Vault · `15–50 Cr` by depth | `keyword` *(req)*, `country`, `language`, `depth` (0–4), `mode` |
-| `serpspur_batch_keywords` | `keywords` | `vault` | `5–18 Cr` / hit (`0` miss) | `keywords[]` *(req, max 50 vault / 10 live)*, `country`, `language`, `mode` |
-| `serpspur_golden_keywords` | `keywords` | `live` | `5 Cr` | `period` (`daily`\|`weekly`), `limit` (1–50), `mode` |
+| `serpspur_research_keyword` | `keywords` | `lite` (`depth=1`) | `2 Cr` Vault · `10–32 Cr` by depth | `keyword` *(req)*, `country`, `language`, `depth` (0–4), `mode` |
+| `serpspur_batch_keywords` | `keywords` | `vault` | `2–11 Cr` / hit (`0` miss) | `keywords[]` *(req, max 50 vault / 10 live)*, `country`, `language`, `mode` |
+| `serpspur_golden_keywords` | `keywords` | `live` | `2 Cr` | `period` (`daily`\|`weekly`), `limit` (1–50), `mode` |
 
 ### Technical Site Audit & Async Crawl API (5 Tools · 24h Vault)
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_audit_url` | `site_audit` | `auto` | `3 Cr` Vault · `10 Cr` Std · `20 Cr` Deep | `url` *(req)*, `device`, `detail` (`standard`\|`full`), `check_links` (0\|1), `mode` |
-| `serpspur_batch_audit` | `site_audit` | `vault` | `3 Cr` / hit (`0` miss) | `urls[]` *(req, max 50)*, `mode` |
-| `serpspur_start_site_crawl` | `site_audit` | `live` | `2 Cr` / crawled page *(unused refunded)* | `url` *(req)*, `max_pages` (5–100), `device`, `mode` |
+| `serpspur_audit_url` | `site_audit` | `auto` | `1 Cr` Vault · `5 Cr` Std · `10 Cr` Deep | `url` *(req)*, `device`, `detail` (`standard`\|`full`), `check_links` (0\|1), `mode` |
+| `serpspur_batch_audit` | `site_audit` | `vault` | `1 Cr` / hit (`0` miss) | `urls[]` *(req, max 50)*, `mode` |
+| `serpspur_start_site_crawl` | `site_audit` | `live` | `1 Cr` / crawled page *(unused refunded)* | `url` *(req)*, `max_pages` (5–100), `device`, `mode` |
 | `serpspur_get_crawl_status` | `site_audit` | read | **0 Cr** | `job_id` *(req)*, `page`, `per_page` (1–50), `mode` |
 | `serpspur_list_crawls` | `site_audit` | read | **0 Cr** | `limit` (1–50), `mode` |
 
@@ -425,30 +427,30 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_get_backlinks` | `backlinks` | `auto` | `8 Cr` Vault · `30 Cr` Summary · `60+ Cr` Links | `domain` *(req)*, `include_links` (0\|1), `limit` (1–100, default 25), `dofollow_only`, `one_per_domain`, `mode` |
-| `serpspur_backlink_gap` | `backlinks` | `live` | `30 Cr` | `target` *(req)*, `competitors[]` *(req, 1–4)*, `limit` (1–100), `mode` |
-| `serpspur_batch_backlinks` | `backlinks` | `vault` | `8 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
+| `serpspur_get_backlinks` | `backlinks` | `auto` | `3 Cr` Vault · `20 Cr` Summary · `45+ Cr` Links | `domain` *(req)*, `include_links` (0\|1), `limit` (1–100, default 25), `dofollow_only`, `one_per_domain`, `mode` |
+| `serpspur_backlink_gap` | `backlinks` | `live` | `25 Cr` | `target` *(req)*, `competitors[]` *(req, 1–4)*, `limit` (1–100), `mode` |
+| `serpspur_batch_backlinks` | `backlinks` | `vault` | `3 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### Domain Explorer API (2 Tools · 30-Day Vault)
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_domain_traffic` | `domain` | `auto` | `5 Cr` Vault · `20 Cr` Live | `domain` *(req)*, `mode` |
-| `serpspur_batch_domain_traffic` | `domain` | `vault` | `5 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
+| `serpspur_check_domain_traffic` | `domain` | `auto` | `2 Cr` Vault · `16 Cr` Live | `domain` *(req)*, `mode` |
+| `serpspur_batch_domain_traffic` | `domain` | `vault` | `2 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### TAI™ Bot Traffic Forensics API (2 Tools · 90-Day Vault)
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_tai_score` | `tai` | `auto` | `10 Cr` Vault · `110 Cr` Live | `domain` *(req)*, `mode` |
-| `serpspur_batch_tai_scores` | `tai` | `vault` | `10 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
+| `serpspur_check_tai_score` | `tai` | `auto` | `5 Cr` Vault · `110 Cr` Live | `domain` *(req)*, `mode` |
+| `serpspur_batch_tai_scores` | `tai` | `vault` | `5 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### AI Mentions & GEO Visibility API (2 Tools · 30-Day Vault)
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_ai_mentions` | `ai_mentions` | `auto` | `15 Cr` Vault · `125 Cr` 1-eng · `245 Cr` both | `domain` *(req)*, `engine` (`google`\|`chat_gpt`\|`both`), `country`, `mode` |
-| `serpspur_batch_ai_mentions` | `ai_mentions` | `vault` | `15 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
+| `serpspur_check_ai_mentions` | `ai_mentions` | `auto` | `6 Cr` Vault · `100 Cr` 1-eng · `195 Cr` both | `domain` *(req)*, `engine` (`google`\|`chat_gpt`\|`both`), `country`, `mode` |
+| `serpspur_batch_ai_mentions` | `ai_mentions` | `vault` | `6 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### Saved Dashboard Projects (4 Read-Only Tools · Free `0 Cr`)
 
