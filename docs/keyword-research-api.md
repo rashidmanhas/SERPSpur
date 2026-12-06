@@ -46,21 +46,27 @@ Returns full seed keyword telemetry plus related keyword cluster sized by your c
 
 #### Response Fields
 
-**Seed Keyword Metrics & Momentum (15 Data Points)**
+**Seed Keyword Metrics, Classification, Freshness & Momentum**
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `search_volume / cpc / difficulty / opportunity_score` | `number` | Monthly search volume, estimated CPC (USD), Keyword Difficulty (0–100), and composite Opportunity Score (0–100). |
-| `volume_trend_yoy / qoq_momentum_3m / peak_month / monthly_searches[]` | `mixed` | Year-over-year % trend, 3-month quarter-over-quarter momentum, peak seasonality month, and 12-month sparkline array. |
-| `parent_topic / main_intent` | `string` | Canonical parent topic cluster and search intent (informational, commercial, transactional, navigational). |
-| `serp_features[] / has_forum_weakness` | `array / bool` | Active SERP features (ai_overview, people_also_ask, discussions_and_forums) and easy-win forum weakness flag. |
+| `found` | `boolean` | `true` when the keyword exists in the upstream index. When `false` (`code: "KEYWORD_NOT_FOUND"`), empty telemetry is returned and **never** cached in the 30-day Vault. |
+| `search_volume / cpc / low_bid / high_bid / difficulty / opportunity_score` | `number` | Monthly search volume, estimated CPC & top-of-page bid range (USD), Keyword Difficulty (`0–100`), and composite Opportunity Score (`0–100`). |
+| `competition / competition_index / competition_level` | `number / string` | Normalized ad competition (`0.00–1.00`), integer competition index (`0–100`), and `LOW` / `MEDIUM` / `HIGH` label. |
+| `volume_trend_yoy / qoq_momentum_3m / trend_direction / search_volume_trend / peak_month / monthly_searches[]` | `mixed` | YoY % trend, 3-month momentum, `rising \| stable \| declining` direction, `{ monthly, quarterly, yearly }` trend object, peak seasonality month, and 12-month sparkline array. |
+| `parent_topic / core_keyword / words_count / main_intent / foreign_intent[]` | `string / array` | Canonical parent topic & `core_keyword` (`null` if seed is canonical), exact word count, primary search intent (`informational`, `commercial`, `transactional`, `navigational`), and secondary intents. |
+| `synonym_clustering_algorithm / detected_language / is_another_language / keyword_categories[]` | `mixed` | Upstream clustering algorithm, detected ISO language code, foreign-language flag, and Google taxonomy category IDs. |
+| `serp_features[] / has_ai_overview / has_forum_weakness / results_count / serp_check_url` | `array / bool / string` | Active SERP features, standalone `has_ai_overview` boolean, forum weakness flag, total indexed results count, and SERP verification URL. |
+| `data_freshness / last_updated / serp_last_updated / backlinks_last_updated / intent_last_updated` | `object / string` | Explicit freshness metadata (`source_freshness: "<= 1 month"`, `vault_ttl_days: 30`, `cached`, upstream timestamps). Also emitted in headers `X-SerpSpur-Freshness` and `X-SerpSpur-Found`. |
 
-**backlinks_to_rank & related_keywords[] Cluster Schema**
+**`backlinks_to_rank` & `related_keywords[]` Cluster Schema**
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `backlinks_to_rank.{avg_ref_domains, avg_backlinks, avg_dofollow, avg_domain_rank}` | `object` | Average link authority held by current Top-10 Google organic results. |
-| `related_keywords[].{keyword, volume, trend, difficulty, cpc, intent, ref_domains, dofollow_links, is_golden}` | `array` | Full metrics for every related keyword in the cluster plus is_golden low-KD / high-volume flag. |
+| `backlinks_to_rank` | `object` | Top-10 organic link averages: `avg_ref_domains`, `avg_referring_main_domains`, `avg_referring_pages`, `avg_backlinks`, `avg_dofollow`, `avg_domain_rank` (`0–100`), `avg_url_rank` (`0–100`), `avg_domain_rank_raw`, `avg_url_rank_raw`. |
+| `related_keywords[].{keyword, volume, trend, difficulty, cpc, intent, ref_domains, dofollow_links, is_golden}` | `array` | Full metrics for every related keyword in the cluster plus `is_golden` low-KD / high-volume flag. |
+
+> **Data Freshness & Resilience:** Upstream Google Ads / Labs metrics are updated monthly (**`<= 1 month old`**). Shared Vault cache TTL is **30 days** (`krt_cache_duration = 30`). Transient upstream errors are automatically retried once before returning HTTP `502` (`0 Cr` charged). Empty upstream misses (`found: false`) are never cached in the Vault.
 
 #### Code Examples
 
