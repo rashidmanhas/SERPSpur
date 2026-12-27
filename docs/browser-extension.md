@@ -93,12 +93,14 @@ What the extension sends to SERPSpur, always over HTTPS:
 | When | What is sent |
 | :--- | :--- |
 | Not connected | Nothing. The on-page inspection runs in your browser. |
-| You connect | Which browser you use, recorded with the connection. |
+| You connect | Which browser, operating system and extension version you use, recorded with the connection. |
 | You open the popup while connected | The current site's domain, to show which data is already saved and what each check costs (free). |
 | You search Google while connected (with the results bar on, the default) | Your search query, country and language, and up to 25 result domains, for the same free cost preview. |
 | You click a check | The domain or keyword you chose, with your token. |
 
-To stop the Google preview, turn off **Google SERP Overlay** in the **Agency & Settings** tab. The extension collects no other browsing history, sells no data and runs no remote code.
+To stop the Google preview, turn off **Google SERP Overlay** in the **Agency & Settings** tab.
+
+Each request is logged against your SERPSpur account for 90 days. The log records the date, your browser, operating system and extension version, and the domain or search query. SERPSpur collects no other browsing history, sells no data and runs no remote code in the extension. Full details: https://serpspur.com/privacy-policy/#browser-extension
 
 On Firefox, the add-on declares the data types it may send: authentication info, browsing activity and search terms.
 
