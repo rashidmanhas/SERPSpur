@@ -33,6 +33,7 @@
 | **Live OpenAPI 3.1 Spec (JSON)** | https://serpspur.com/api/v1/openapi.json |
 | **API Pricing & Rollover Credits** | https://serpspur.com/pricing/?tab=api |
 | **Live System Status & Uptime** | https://serpspur.com/system-status/ |
+| **Browser Extension (Chrome, Edge, Firefox)** | https://serpspur.com/browser-extension/ |
 
 ---
 
@@ -64,6 +65,25 @@ Connect **any MCP-compatible AI tool** — **Claude (Web & Desktop), ChatGPT, Cl
 - **Local `stdio` Bridge & Docker (`@serpspur/mcp`):** Zero-dependency Node.js 18+ wrapper + non-root Alpine [`Dockerfile`](./mcp/Dockerfile) in [`./mcp/`](./mcp/) (`npx -y @serpspur/mcp` or `docker build -t serpspur-mcp https://github.com/rashidmanhas/SERPSpur.git#main:mcp`)
 
 See the full setup guide for all 10 client families, compatibility matrix, tool catalog, credit safety rules, and OAuth sequence diagrams in **[`docs/mcp-server.md`](./docs/mcp-server.md)** or open the interactive tabbed setup portal at **[serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp)**.
+
+---
+
+## Browser Extension (Chrome, Edge & Firefox)
+
+The free **SERPSpur SEO & TAI™ Forensics Toolbar** (v1.1.2) brings SERPSpur into your browser:
+
+- **Free, with no account:** a local on-page SEO, Open Graph and Core Web Vitals inspector at 0 credits.
+- **With your SERPSpur account:** on-demand TAI™ traffic checks, domain traffic, backlinks and Google keyword metrics.
+
+| Browser | Install |
+| :--- | :--- |
+| Chrome, Brave, Arc, Vivaldi, Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/serpspur-seo-tai-forensic/ddcdcodpipchmgabiofakfkfbnflcgpb) |
+| Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/serpspur-seo-tai%E2%84%A2-foren/ljmjlelpeijdnfnpdajfaohacgejkahh) |
+| Mozilla Firefox (140+) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/serpspur-seo-tai-toolbar/) |
+
+It uses the same credit balance as the API. It shows every credit cost before you click, and SERPSpur's server enforces your daily credit cap.
+
+Install steps, permissions, what is sent and when, updating and release notes are in **[`docs/browser-extension.md`](./docs/browser-extension.md)**.
 
 ---
 
@@ -174,3 +194,4 @@ Unused credits **never expire** and stack seamlessly across one-time PAYG packs 
 - **Full Documentation Hub:** https://serpspur.com/api-docs/reference/
 - **Technical Support:** https://serpspur.com/contact-us/
 - **Status & Telemetry:** https://serpspur.com/system-status/
+- **Browser Extension:** https://serpspur.com/browser-extension/ ([guide](./docs/browser-extension.md))
