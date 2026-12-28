@@ -48,7 +48,7 @@
     "tags": [
         {
             "name": "Auth, Quotas & Errors",
-            "description": "All 7 SERPSpur REST APIs share one unified gateway at https://serpspur.com/api/v1. Authenticate using Bearer Token, X-API-Key, or HTTP Basic Auth (your account email + ss_live_ API key). Every error response (4xx/5xx) and every sandbox call charges strictly 0 credits."
+            "description": "All 7 SERPSpur REST APIs share one unified gateway at https://serpspur.com/api/v1. Authenticate using Bearer Token, X-API-Key, or HTTP Basic Auth (your account email + ss_live_ API key). Live calls work on paid accounts (any plan or credit pack); sample data with mode=sandbox is open to everyone. Every error response (4xx/5xx) and every sandbox call charges strictly 0 credits."
         },
         {
             "name": "Site Audit & Crawl API",
@@ -100,7 +100,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -124,7 +124,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -149,7 +149,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -220,7 +220,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -279,7 +279,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -332,7 +332,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -385,7 +385,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -436,7 +436,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -587,7 +587,7 @@
                     "Backlinks & Gap API"
                 ],
                 "summary": "Competitor Backlink Gap Intersection (1–4 Competitors)",
-                "description": "Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting. Credit Cost: 25 Credits / Analysis.",
+                "description": "Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting. Credit Cost: 50 Credits / search + 70 per 1,000 rows.",
                 "operationId": "ep_post_backlinks_gap",
                 "responses": {
                     "200": {
@@ -597,7 +597,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -624,7 +624,7 @@
                                     },
                                     "limit": {
                                         "type": "integer",
-                                        "description": "Max prospect domains returned (1–100)."
+                                        "description": "Max prospect domains returned (10–500). You pay for the rows actually returned."
                                     },
                                     "mode": {
                                         "type": "string",
@@ -657,7 +657,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -694,7 +694,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Single Keyword Intelligence & Related Cluster Scan (Depth 0–4)",
-                "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live upstream monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 20 | Mega: 32 Cr.",
+                "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 25 | Mega: 35 Cr.",
                 "operationId": "ep_get_keywords",
                 "responses": {
                     "200": {
@@ -704,7 +704,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -742,7 +742,7 @@
                         "name": "depth",
                         "in": "query",
                         "required": false,
-                        "description": "0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (20 Cr), 4=Mega/200 KWs (32 Cr).",
+                        "description": "0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (25 Cr), 4=Mega/200 KWs (35 Cr).",
                         "schema": {
                             "type": "integer"
                         }
@@ -775,7 +775,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -816,7 +816,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Community Golden Gems Feed (Low-KD High-Volume Keywords)",
-                "description": "Returns trending high-opportunity, low-difficulty Golden Keywords discovered across the SERPSpur ecosystem over the last day or week. Credit Cost: 2 Credits / Call.",
+                "description": "Returns trending high-opportunity, low-difficulty Golden Keywords discovered across the SERPSpur ecosystem over the last day or week. Credit Cost: 5 Credits / Call.",
                 "operationId": "ep_get_keywords_golden",
                 "responses": {
                     "200": {
@@ -826,7 +826,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -860,7 +860,7 @@
                     "7-Engine SERP API"
                 ],
                 "summary": "Single-Engine Live SERP & Dynamic Rank Match",
-                "description": "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (\"Did you mean\") for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank at 0 extra credits. Live cost scales transparently with depth, async AI Overview, PAA click depth, and Google search operators (call mode=sandbox to preview exact estimated_live_cost for 0 Cr). Supports ?format=csv. Credit Cost: Vault (24h): 1 Cr flat | Live: 2 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
+                "description": "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (\"Did you mean\") for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank at 0 extra credits. Live cost scales transparently with depth, async AI Overview, PAA click depth, and Google search operators (call mode=sandbox to preview exact estimated_live_cost for 0 Cr). Supports ?format=csv. Credit Cost: Vault (24h): 1 Cr flat | Live: 3 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
                 "operationId": "ep_get_serp",
                 "responses": {
                     "200": {
@@ -870,7 +870,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -935,7 +935,7 @@
                         "name": "depth",
                         "in": "query",
                         "required": false,
-                        "description": "SERP result depth (10–100). Base live price (2 Cr) covers up to 10 results (page 1, ~1.6 s). Each extra 10 results adds +2 Cr live (YouTube & Baidu auto-clamped to 20 — never overcharged).",
+                        "description": "SERP result depth (10–100). Base live price (3 Cr) covers up to 10 results (page 1, ~1.6 s). Each extra 10 results adds +2 Cr live (YouTube & Baidu auto-clamped to 20 — never overcharged).",
                         "schema": {
                             "type": "integer"
                         }
@@ -1004,7 +1004,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1063,7 +1063,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1134,7 +1134,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1181,7 +1181,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1234,7 +1234,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1281,7 +1281,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1325,7 +1325,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1372,7 +1372,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1428,7 +1428,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
@@ -1475,7 +1475,7 @@
                         "description": "Unauthorized — invalid or missing API key (0 credits charged)."
                     },
                     "402": {
-                        "description": "Insufficient wallet credits (0 credits charged)."
+                        "description": "Free-plan account (paid_plan_required) or not enough credits (insufficient_credits). 0 credits charged; error.upgrade_url links to the prices."
                     },
                     "429": {
                         "description": "Rate, burst, or live-concurrency limit exceeded (0 credits charged)."
