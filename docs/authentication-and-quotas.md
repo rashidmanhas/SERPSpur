@@ -8,10 +8,12 @@ All 7 SERPSpur REST APIs share one unified gateway at https://serpspur.com/api/v
 
 - Dual Auth: Bearer Token, X-API-Key header, or HTTP Basic Auth (Email + ss_live_ Key)
 - 0-Credit Sandbox: Pass mode=sandbox with Bearer ss_live_sandbox_demo to test integrations free
-- Tier-Scaled Quotas: Up to 300 req/min, 15 req/sec burst, and 12 simultaneous live upstream scans
+- Tier-Scaled Quotas: Up to 300 req/min, 15 req/sec burst, and 12 simultaneous live scans
 - Proactive Outage Protection: X-SerpSpur-Low-Balance headers + 24h email & HTTPS webhook alerts
 
 > **Architecture & Billing Note:** Rate limits scale automatically with your highest active tier — whether from a SaaS plan (Free/Pro/Agency) or a stackable Monthly Developer API Credit Subscription (Starter 60 RPM, Scale 120 RPM, Enterprise 300 RPM). Cached Vault lookups, Batch Vault calls, Sandbox requests, and Crawl polling never consume your concurrent live-scan slots.
+
+> **Paid accounts:** Live and saved data need a **paid account**: any [plan](https://serpspur.com/pricing/) or one credit pack from $10. Calls with a key of a free account return `402 paid_plan_required` and cost nothing; `mode=sandbox` stays open to everyone.
 
 ## Endpoints Summary
 
@@ -49,8 +51,8 @@ Returns your real-time rollover credit balance, SaaS plan tier, stackable Monthl
 | `account.plan_tier` | `enum` | Underlying SaaS workspace tier: "free", "pro", or "agency". |
 | `account.credit_balance` | `integer` | Current unified wallet balance in credits. Unused credits roll over forever. |
 | `account.rate_limit_rpm` | `integer` | Effective requests per minute: max(SaaS RPM, active API Subscription RPM). Ranges from 30 up to 300 req/min. |
-| `account.rate_limit_burst` | `integer` | Tier-scaled per-second burst ceiling: 5/s (Free), 8/s (Starter/Pro), 10/s (Scale/Agency), 15/s (Enterprise). |
-| `account.concurrent_live_limit` | `integer` | Max simultaneous blocking live upstream calls per user (6 Free, 8 Pro/Starter, 10 Agency/Scale, 12 Enterprise). Vault, Batch & Polling are unaffected. |
+| `account.rate_limit_burst` | `integer` | Tier-scaled per-second burst ceiling: 5/s (credit packs), 8/s (Starter/Pro), 10/s (Scale/Agency), 15/s (Enterprise). |
+| `account.concurrent_live_limit` | `integer` | Max simultaneous blocking live calls per user (6 on credit packs, 8 Pro/Starter, 10 Agency/Scale, 12 Enterprise). Vault, Batch & Polling are unaffected. |
 | `account.api_subscription.{active, tier, name, monthly_credits, rate_limit_rpm, quantity}` | `object` | Active stackable Monthly Developer API Subscription details (Starter 25K, Scale 70K, Enterprise 200K × quantity). |
 | `account.low_balance_alert.{enabled, threshold, webhook_configured}` | `object` | Current pipeline outage alert state configured in your Developer Portal. |
 
@@ -70,7 +72,7 @@ Returns your real-time rollover credit balance, SaaS plan tier, stackable Monthl
 | :--- | :--- | :--- |
 | `X-RateLimit-Limit / Remaining / Reset` | `header` | Minute-window RPM ceiling, remaining calls in current minute, and UTC epoch reset timestamp. |
 | `X-RateLimit-Burst-Limit` | `header` | Effective per-second burst limit (5–15 req/sec depending on tier). |
-| `X-RateLimit-Concurrent-Live-Limit` | `header` | Effective simultaneous live upstream call limit for your tier (6–12). |
+| `X-RateLimit-Concurrent-Live-Limit` | `header` | Effective simultaneous live call limit for your tier (6–12). |
 | `X-SerpSpur-Credits-Deducted / Credits-Remaining` | `header` | Exact credits charged for this request and updated remaining wallet balance. |
 | `X-SerpSpur-Cache` | `header` | Cache state: "HIT" (Vault), "MISS" (Live), "CURSOR" (Page 2+ stream), "ASYNC" (Crawl queued), "POLL", or "SANDBOX". |
 | `X-SerpSpur-Low-Balance / Low-Balance-Threshold` | `header` | Present ("true") whenever remaining balance drops at or below your alert threshold. |
@@ -82,13 +84,13 @@ Returns your real-time rollover credit balance, SaaS plan tier, stackable Monthl
 | :--- | :--- | :--- |
 | `400 Bad Request` | `invalid_*` | Missing/malformed domain, keyword, URL, filter value, or SSRF-blocked private/loopback host. |
 | `401 Unauthorized` | `missing_credentials / invalid_api_key` | Missing auth header, invalid ss_live_ prefix, revoked key, or Basic Auth email mismatch. |
-| `402 Payment Required` | `insufficient_credits` | Wallet balance is lower than required cost. Top up via /pricing/?tab=api. |
+| `402 Payment Required` | `insufficient_credits / paid_plan_required` | Wallet balance is lower than required cost, or the key belongs to a free account (live and saved data need a plan or a credit pack). See /pricing/?tab=api. |
 | `403 Forbidden` | `insufficient_scope / ip_not_whitelisted / key_paused` | Key lacks required API scope, caller IP is outside CIDR whitelist, or key is paused. |
 | `404 Not Found` | `not_in_vault / crawl_not_found` | Target absent from cache during mode=vault (0 Cr charged) or unknown crawl job_id. |
 | `409 Conflict` | `crawl_not_completed` | Requested ?format=csv on an async crawl that is still queued or running. |
 | `422 Unprocessable Entity` | `analysis_failed / crawl_start_failed` | Target site unreachable or blocked during live scan (0 Cr charged). |
 | `429 Too Many Requests` | `rate_limit_exceeded / burst_limit_exceeded / too_many_concurrent_live_requests / key_daily_cap_reached` | Minute RPM, per-second burst, simultaneous live-scan semaphore, or per-key daily spend cap hit. |
-| `503 / 504 Service Busy / Timeout` | `api_maintenance / crawl_queue_busy / upstream_timeout` | Temporary maintenance, crawl queue busy, or upstream timeout (always 0 Cr charged). |
+| `503 / 504 Service Busy / Timeout` | `api_maintenance / crawl_queue_busy / upstream_timeout` | Temporary maintenance, crawl queue busy, or a source that answered too late (always 0 Cr charged). |
 
 #### Code Examples
 

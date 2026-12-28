@@ -9,7 +9,7 @@ Fetch live organic results, paid ads, AI Overviews (markdown & citations), Featu
 - 7 Search Engines in 1 API: Google, Bing (+ChatGPT search index), Yahoo!, YouTube, Seznam.cz, Naver (KR), Baidu (CN)
 - Full Structured SERP Parsing: Organic results (sitelinks, breadcrumbs, site names, publish dates, ratings, prices, FAQ rich snippets, thumbnails), Paid Ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck
 - Built-In Domain Rank Matching: Pass `domain=` to get exact position, ranking URL, `is_top_3` & `is_top_10` automatically (includes breadcrumb domain recovery)
-- Smart 24h SERP Vault & Transparent Surcharges: `mode=auto` costs **`1 Cr` flat** on cached SERPs vs **`2 Cr` base live** (`depth=10`, `$3.40/1k` on Enterprise) + dynamic add-ons for deeper pages (`depth > 10`), async AI Overview, PAA click depth, and Google search operators; `mode=live` always runs a fresh real-time lookup
+- Smart 24h SERP Vault & Transparent Surcharges: `mode=auto` costs **`1 Cr` flat** on cached SERPs vs **`3 Cr` base live** (`depth=10`, `$5.10/1k` on Enterprise) + dynamic add-ons for deeper pages (`depth > 10`), async AI Overview, PAA click depth, and Google search operators; `mode=live` always runs a fresh real-time lookup
 - Supports both JSON and RFC-4180 CSV (`?format=csv`) output
 
 > **Architecture & Billing Note:** `POST /api/v1/serp/multi` executes all uncached requested engines in parallel in a single HTTP request (default `depth=10`), blending 24-hour Vault hits (`1 Cr` flat) with dynamic Live crawls (`2 Cr` base/engine + surcharges). Every response — including 0-credit `mode=sandbox` — returns `billing.cost_breakdown` and `X-SerpSpur-Cost-Breakdown`. Failed engines always charge **`0 Cr`**.
@@ -18,14 +18,14 @@ Fetch live organic results, paid ads, AI Overviews (markdown & citations), Featu
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/serp`](#get-apiv1serp) | Vault (24h): `1 Cr` flat · Live: **`2 Cr` base** (`depth=10`) + [surcharges](#dynamic-live-credit-surcharges--google-search-operators) | 24-Hour SERP Vault (`mode=live` bypasses cache) |
+| `GET` | [`/api/v1/serp`](#get-apiv1serp) | Vault (24h): `1 Cr` flat · Live: **`3 Cr` base** (`depth=10`) + [surcharges](#dynamic-live-credit-surcharges--google-search-operators) | 24-Hour SERP Vault (`mode=live` bypasses cache) |
 | `POST` | [`/api/v1/serp/multi`](#post-apiv1serpmulti) | **`2 Cr` base** / Live Engine (`depth=10`) + surcharges (`1 Cr` flat if 24h Cached) | Per-Engine 24h Hybrid |
 
 ---
 
 ## Dynamic Live Credit Surcharges & Google Search Operators
 
-To keep standard page-1 live SERP lookups ultra-affordable (**`2 Cr` = `$3.40 / 1,000` on API Enterprise**), live credit charges scale transparently with the complexity of each search. **24-hour Vault cache hits always cost a flat `1 Cr`**, regardless of `depth`, add-ons, or operators.
+A standard page-1 live lookup costs **`3 Cr`** (`$5.10 / 1,000` on API Enterprise; `2 Cr` per engine in `/serp/multi`). Live credit charges scale transparently with the complexity of each search. **24-hour Vault cache hits always cost a flat `1 Cr`**, regardless of `depth`, add-ons, or operators.
 
 ### Live Formula
 
@@ -35,23 +35,23 @@ total_credits = (base_live + extra_pages × 2 + ai_overview_add + paa_depth × 1
 
 - **`extra_pages`** = `max(0, ceil(effective_depth / 10) - 1)` *(YouTube & Baidu auto-clamp to `depth=20`, so you are never overcharged beyond 20 results).*
 - **Free Cost Preview:** Call any endpoint with **`mode=sandbox`** (`0 Cr`) using your exact `keyword`, `depth`, `ai_overview`, and `paa_depth` to inspect `billing.estimated_live_cost` and `billing.cost_breakdown` before spending any credits.
-- **Pre-Flight Protection:** Wallet balance (`HTTP 402`) and per-key daily caps (`HTTP 429`) are checked against the exact total *before* querying upstream search engines (returning `cost_breakdown` at `0 Cr`).
+- **Pre-Flight Protection:** Wallet balance (`HTTP 402`) and per-key daily caps (`HTTP 429`) are checked against the exact total *before* querying the search engines (returning `cost_breakdown` at `0 Cr`).
 
 ### Surcharge Components
 
 | Component | Default Rate | Applies To | Notes |
 | :--- | ---: | :--- | :--- |
-| **24h Vault Hit** | **`1 Cr` flat** | All 7 engines | Same `1 Cr` regardless of `depth`, AI Overview, or operators (`$0` upstream cost) |
-| **Live Base (`depth` 1–10)** | **`2 Cr`** | All 7 engines | First 10 results (page 1) + all inline ads, featured snippet, PAA, knowledge graph, local pack, videos, shopping, related searches & spellcheck |
+| **24h Vault Hit** | **`1 Cr` flat** | All 7 engines | Same `1 Cr` regardless of `depth`, AI Overview, or operators |
+| **Live Base (`depth` 1–10)** | **`3 Cr`** (`2 Cr` per engine in `/serp/multi`) | All 7 engines | First 10 results (page 1) + all inline ads, featured snippet, PAA, knowledge graph, local pack, videos, shopping, related searches & spellcheck |
 | **Extra Depth (`depth` 11–100)** | **`+2 Cr` / +10 res** | All 7 engines | Rounded up to the next 10 results (`ceil(effective_depth / 10) - 1`) |
 | **Async AI Overview (`ai_overview=full`)** | **`+2 Cr`** | Google only | Explicitly loads full async AI Overview markdown, structured items & citations (`inline` AI Overviews are included free) |
 | **PAA Expansion (`paa_depth=1..2`)** | **`+1 Cr` / level** | Google only | Simulates click expansion on People Also Ask questions to load deeper answers |
 | **Exact / No-Autocorrect (`exact=1` / `nfpr=1`)** | **`0 Cr`** | Google only | No extra surcharge |
-| **Google Advanced Search Operators** | **`5×` multiplier** | Google only | Mirrors Google / upstream SERP processing multiplier (configurable once-per-query default) |
+| **Google Advanced Search Operators** | **`5×` multiplier** | Google only | These searches take more processing; applied once per query |
 
-### Google Advanced Search Operators (Upstream `5×` Multiplier)
+### Google Advanced Search Operators (`5×` Multiplier)
 
-Queries submitted to `engine=google` that include any of the **19 supported advanced search operators** (with **no space after the colon**) require specialized upstream search processing and trigger the **`5×` live multiplier**:
+Queries submitted to `engine=google` that include any of the **19 supported advanced search operators** (with **no space after the colon**) require more processing and trigger the **`5×` live multiplier**:
 
 | Category | Supported Operators (`5×` on `engine=google`) |
 | :--- | :--- |
@@ -67,18 +67,18 @@ Queries submitted to `engine=google` that include any of the **19 supported adva
 
 | Example Request | Calculation | Total Credits | Enterprise (`$0.0017/Cr`) |
 | :--- | :--- | ---: | ---: |
-| `keyword=seo+api` (`depth=10`, default) | `2` | **`2 Cr`** | **`$3.40 / 1k`** |
-| `keyword=seo+api&depth=20` | `2 + (1 × 2)` | **`4 Cr`** | `$6.80 / 1k` |
-| `keyword=seo+api&depth=50` | `2 + (4 × 2)` | **`10 Cr`** | `$17.00 / 1k` |
-| `keyword=seo+api&depth=100` | `2 + (9 × 2)` | **`20 Cr`** | `$34.00 / 1k` |
-| `keyword=seo+api&depth=10&ai_overview=full` | `2 + 2` | **`4 Cr`** | `$6.80 / 1k` |
-| `keyword=seo+api&depth=10&ai_overview=full&paa_depth=2` | `2 + 2 + (2 × 1)` | **`6 Cr`** | `$10.20 / 1k` |
-| `keyword=site:serpspur.com` (`depth=10`) | `2 × 5` | **`10 Cr`** | `$17.00 / 1k` |
-| `keyword=site:serpspur.com+inurl:blog&depth=20` | `(2 + 2) × 5` | **`20 Cr`** | `$34.00 / 1k` |
-| `keyword=site:serpspur.com&depth=100` | `(2 + 18) × 5` | **`100 Cr`** | `$170.00 / 1k` |
+| `keyword=seo+api` (`depth=10`, default) | `3` | **`3 Cr`** | **`$5.10 / 1k`** |
+| `keyword=seo+api&depth=20` | `3 + (1 × 2)` | **`5 Cr`** | `$8.50 / 1k` |
+| `keyword=seo+api&depth=50` | `3 + (4 × 2)` | **`11 Cr`** | `$18.70 / 1k` |
+| `keyword=seo+api&depth=100` | `3 + (9 × 2)` | **`21 Cr`** | `$35.70 / 1k` |
+| `keyword=seo+api&depth=10&ai_overview=full` | `3 + 2` | **`5 Cr`** | `$8.50 / 1k` |
+| `keyword=seo+api&depth=10&ai_overview=full&paa_depth=2` | `3 + 2 + (2 × 1)` | **`7 Cr`** | `$11.90 / 1k` |
+| `keyword=site:serpspur.com` (`depth=10`) | `3 × 5` | **`15 Cr`** | `$25.50 / 1k` |
+| `keyword=site:serpspur.com+inurl:blog&depth=20` | `(3 + 2) × 5` | **`25 Cr`** | `$42.50 / 1k` |
+| `keyword=site:serpspur.com&depth=100` | `(3 + 18) × 5` | **`105 Cr`** | `$178.50 / 1k` |
 | `keyword=cache:serpspur.com` | Rejected (`HTTP 400`) | **`0 Cr`** | Free |
 
-> **Telemetry Header:** Every SERP response returns `X-SerpSpur-Cost-Breakdown: base=2;extra_pages=0;depth_add=0;aio_add=0;paa_add=0;op_mult=1;total=2` (or `vault_flat=1;live_saved=...` on Vault hits). All rates are configurable in WordPress Admin under **API Gateway & Logs → Card 7 (7-Engine Live SERP & Rank API)**.
+> **Telemetry Header:** Every SERP response returns `X-SerpSpur-Cost-Breakdown: base=3;extra_pages=0;depth_add=0;aio_add=0;paa_add=0;op_mult=1;total=3` (or `vault_flat=1;live_saved=...` on Vault hits).
 
 ---
 
@@ -87,7 +87,7 @@ Queries submitted to `engine=google` that include any of the **19 supported adva
 ### Single-Engine Live SERP & Dynamic Rank Match
 
 - **Base URL:** `https://serpspur.com/api/v1/serp`
-- **Credit Cost:** Vault (24h): `1 Cr` flat | Live: `2 Cr` base (`depth=10`) + `+2 Cr / +10 res` · `+2 Cr` async AIO · `+1 Cr / PAA lvl` · `5×` Google search operators
+- **Credit Cost:** Vault (24h): `1 Cr` flat | Live: `3 Cr` base (`depth=10`) + `+2 Cr / +10 res` · `+2 Cr` async AIO · `+1 Cr / PAA lvl` · `5×` Google search operators
 - **Cache Policy:** 24-Hour SERP Vault (`mode=live` always returns fresh real-time results)
 
 Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck ("Did you mean") for a keyword on any of the 7 supported engines. Supplying `domain=` automatically computes `target_domain_rank` without extra credits.
@@ -102,7 +102,7 @@ Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledg
 | `language` | No | `string` | `"en"` | ISO-2 language code (`en`, `es`, `de`, `fr`, `ja`, `ar`) or full name (e.g. `English`, automatically normalized). Alias: `hl`. |
 | `device` | No | `enum` | `"desktop"` | `"desktop"` or `"mobile"` (Google, Bing, Yahoo, YouTube). |
 | `domain` | No | `string` | `null` | Optional root domain for automatic organic rank & URL matching (`0` extra Cr). |
-| `depth` | No | `integer` | `10` | SERP result depth (`10`–`100`). Base (`2 Cr`) covers up to `10` results (~1.6 s). Each extra `10` results adds `+2 Cr` live (YouTube/Baidu clamped to `20`). |
+| `depth` | No | `integer` | `10` | SERP result depth (`10`–`100`). Base (`3 Cr`) covers up to `10` results (~1.6 s). Each extra `10` results adds `+2 Cr` live (YouTube/Baidu clamped to `20`). |
 | `mode` | No | `enum` | `"auto"` | `"sandbox"` (`0 Cr` + returns `estimated_live_cost` preview), `"vault"` (`1 Cr` flat 24h cache), `"live"` (always fresh), or `"auto"`. |
 | `ai_overview` | No | `enum` | `"inline"` | Google only: pass `"full"` to also load asynchronous AI Overviews with markdown & references (`+2 Cr` live; adds ~10 s latency). |
 | `paa_depth` | No | `integer` | `0` | Google only: People Also Ask expansion click depth (`0`–`2`; `+1 Cr` per level live). |
@@ -118,7 +118,7 @@ Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledg
 | `total_results_estimate / organic_results_count / ads_count` | `integer` | Estimated total indexed results, parsed organic result count, and paid ads count. |
 | `organic_results[]` | `array` | Ordered results with `position`, `rank_absolute`, `page`, `domain`, `url`, `is_redirect_url`, `displayed_link`, `site_name`, `favicon`, `title`, `description`, `extended_snippet`, `pre_snippet`, `date`, `highlighted[]`, `sitelinks[]`, `rating`, `price`, `faq[]`, `thumbnail_url`, `images[]`, `is_video`, `is_featured_snippet`, `amp_version`, `type` (plus YouTube `channel_name`, `views_count`, `duration`). |
 | `target_domain_rank` | `object\|null` | `{ domain, found, position, url, title, is_top_3, is_top_10 }` with automatic breadcrumb domain recovery. |
-| `search_metadata / public_serp_url / verification` | `object / string` | Upstream `se_domain`, `location_code`, `language_code`, `device`, `items_count`, `check_url`, `unresolved_goto_urls`, and UTC `verification.{scan_mode, verified_at, cache_age_minutes}`. |
+| `search_metadata / public_serp_url / verification` | `object / string` | `se_domain`, `location_code`, `language_code`, `device`, `items_count`, `check_url`, `unresolved_goto_urls`, and UTC `verification.{scan_mode, verified_at, cache_age_minutes}`. |
 
 **Structured SERP Feature Blocks (All 11 Modules)**
 
@@ -213,7 +213,7 @@ print_r($data);
     "videos": [],
     "shopping": []
   },
-  "billing": { "credits_deducted": 2, "billing_tier": "live", "cost_breakdown": { "base_credits": 2, "effective_depth": 10, "extra_pages": 0, "depth_surcharge": 0, "ai_overview_requested": false, "ai_overview_surcharge": 0, "paa_depth": 0, "paa_surcharge": 0, "detected_operators": [], "operator_multiplier": 1, "operator_surcharge": 0, "total_credits": 2 } }
+  "billing": { "credits_deducted": 3, "billing_tier": "live", "cost_breakdown": { "base_credits": 3, "effective_depth": 10, "extra_pages": 0, "depth_surcharge": 0, "ai_overview_requested": false, "ai_overview_surcharge": 0, "paa_depth": 0, "paa_surcharge": 0, "detected_operators": [], "operator_multiplier": 1, "operator_surcharge": 0, "total_credits": 2 } }
 }
 ```
 

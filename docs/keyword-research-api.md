@@ -6,7 +6,7 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 
 ## Key Capabilities
 
-- 6 Flexible Pricing Depths: Vault (2 Cr), Seed Depth 0 (10 Cr), Lite Depth 1 (11 Cr), Standard Depth 2 (14 Cr), Full 100-KW Depth 3 (20 Cr), Mega Depth 4 (32 Cr)
+- 6 Flexible Pricing Depths: Vault (2 Cr), Seed Depth 0 (10 Cr), Lite Depth 1 (11 Cr), Standard Depth 2 (14 Cr), Full 100-KW Depth 3 (25 Cr), Mega Depth 4 (35 Cr)
 - Backlinks-to-Rank Benchmark: Average referring domains, dofollow links & DR of current Top-10 SERP winners
 - Forum Weakness & Golden Gem Flags: Automatically spots easy-to-outrank Reddit/Quora/forum SERPs
 - 50-Keyword Batch Vault + Community Golden Gems Feed
@@ -17,7 +17,7 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/keywords`](#get-apiv1keywords) | Vault: 2 Cr · D0: 10 · Lite: 11 · D2: 14 · Full 100: 20 · Mega: 32 Cr | 30-Day Keyword Vault |
+| `GET` | [`/api/v1/keywords`](#get-apiv1keywords) | Vault: 2 Cr · D0: 10 · Lite: 11 · D2: 14 · Full 100: 25 · Mega: 35 Cr | 30-Day Keyword Vault |
 | `POST` | [`/api/v1/keywords/batch`](#post-apiv1keywordsbatch) | 11 Cr / Hit (0 Cr for Vault Misses) | 30-Day Vault (50 KWs) / Live (10 KWs) |
 | `GET` | [`/api/v1/keywords/golden`](#get-apiv1keywordsgolden) | 5 Credits / Call | Daily / Weekly Curated Feed |
 
@@ -28,9 +28,9 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 ### Single Keyword Intelligence & Related Cluster Scan (Depth 0–4)
 
 - **Base URL:** `https://serpspur.com/api/v1/keywords`
-- **Credit Cost:** Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 20 | Mega: 32 Cr
+- **Credit Cost:** Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 25 | Mega: 35 Cr
 - **Cache Policy:** 30-Day Keyword Vault (`<= 1 month` freshness)
-- **Data Freshness:** Live calls pull fresh upstream monthly Google Ads/Labs search volume metrics (`<= 1 month old`); optional shared Vault cache TTL is **30 days** per `(keyword, country, language)`.
+- **Data Freshness:** Live calls pull fresh monthly search volume metrics (`<= 1 month old`); optional shared Vault cache TTL is **30 days** per `(keyword, country, language)`.
 
 Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs).
 
@@ -41,7 +41,7 @@ Returns full seed keyword telemetry plus related keyword cluster sized by your c
 | `keyword` | **Yes** | `string` | `—` | Seed keyword query (1 to 120 characters). |
 | `country` | No | `ISO-2` | `"us"` | 2-letter ISO country code (us, gb, ca, au, de, in, etc.). |
 | `language` | No | `ISO-2` | `"en"` | 2-letter ISO language code (en, es, de, fr, etc.). |
-| `depth` | No | `integer (0–4)` | `3` | 0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (20 Cr), 4=Mega/200 KWs (32 Cr). |
+| `depth` | No | `integer (0–4)` | `3` | 0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (25 Cr), 4=Mega/200 KWs (35 Cr). |
 | `mode` | No | `enum` | `"full"` | "sandbox" (0 Cr), "vault" (2 Cr; 404 = 0 Cr), "seed", "lite", "standard", "full", or "mega". |
 
 #### Response Fields
@@ -50,14 +50,14 @@ Returns full seed keyword telemetry plus related keyword cluster sized by your c
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `found` | `boolean` | `true` when the keyword exists in the upstream index. When `false` (`code: "KEYWORD_NOT_FOUND"`), empty telemetry is returned and **never** cached in the 30-day Vault. |
+| `found` | `boolean` | `true` when the keyword exists in our index. When `false` (`code: "KEYWORD_NOT_FOUND"`), empty telemetry is returned and **never** cached in the 30-day Vault. |
 | `search_volume / cpc / low_bid / high_bid / difficulty / opportunity_score` | `number` | Monthly search volume, estimated CPC & top-of-page bid range (USD), Keyword Difficulty (`0–100`), and composite Opportunity Score (`0–100`). |
 | `competition / competition_index / competition_level` | `number / string` | Normalized ad competition (`0.00–1.00`), integer competition index (`0–100`), and `LOW` / `MEDIUM` / `HIGH` label. |
 | `volume_trend_yoy / qoq_momentum_3m / trend_direction / search_volume_trend / peak_month / monthly_searches[]` | `mixed` | YoY % trend, 3-month momentum, `rising \| stable \| declining` direction, `{ monthly, quarterly, yearly }` trend object, peak seasonality month, and 12-month sparkline array. |
 | `parent_topic / core_keyword / words_count / main_intent / foreign_intent[]` | `string / array` | Canonical parent topic & `core_keyword` (`null` if seed is canonical), exact word count, primary search intent (`informational`, `commercial`, `transactional`, `navigational`), and secondary intents. |
-| `synonym_clustering_algorithm / detected_language / is_another_language / keyword_categories[]` | `mixed` | Upstream clustering algorithm, detected ISO language code, foreign-language flag, and Google taxonomy category IDs. |
+| `synonym_clustering_algorithm / detected_language / is_another_language / keyword_categories[]` | `mixed` | Clustering algorithm, detected ISO language code, foreign-language flag, and Google taxonomy category IDs. |
 | `serp_features[] / has_ai_overview / has_forum_weakness / results_count / serp_check_url` | `array / bool / string` | Active SERP features, standalone `has_ai_overview` boolean, forum weakness flag, total indexed results count, and SERP verification URL. |
-| `data_freshness / last_updated / serp_last_updated / backlinks_last_updated / intent_last_updated` | `object / string` | Explicit freshness metadata (`source_freshness: "<= 1 month"`, `vault_ttl_days: 30`, `cached`, upstream timestamps). Also emitted in headers `X-SerpSpur-Freshness` and `X-SerpSpur-Found`. |
+| `data_freshness / last_updated / serp_last_updated / backlinks_last_updated / intent_last_updated` | `object / string` | Explicit freshness metadata (`source_freshness: "<= 1 month"`, `vault_ttl_days: 30`, `cached`, source timestamps). Also emitted in headers `X-SerpSpur-Freshness` and `X-SerpSpur-Found`. |
 
 **`backlinks_to_rank` & `related_keywords[]` Cluster Schema**
 
@@ -66,7 +66,7 @@ Returns full seed keyword telemetry plus related keyword cluster sized by your c
 | `backlinks_to_rank` | `object` | Top-10 organic link averages: `avg_ref_domains`, `avg_referring_main_domains`, `avg_referring_pages`, `avg_backlinks`, `avg_dofollow`, `avg_domain_rank` (`0–100`), `avg_url_rank` (`0–100`), `avg_domain_rank_raw`, `avg_url_rank_raw`. |
 | `related_keywords[].{keyword, volume, trend, difficulty, cpc, intent, ref_domains, dofollow_links, is_golden}` | `array` | Full metrics for every related keyword in the cluster plus `is_golden` low-KD / high-volume flag. |
 
-> **Data Freshness & Resilience:** Upstream Google Ads / Labs metrics are updated monthly (**`<= 1 month old`**). Shared Vault cache TTL is **30 days** (`krt_cache_duration = 30`). Transient upstream errors are automatically retried once before returning HTTP `502` (`0 Cr` charged). Empty upstream misses (`found: false`) are never cached in the Vault.
+> **Data Freshness & Resilience:** Search metrics are updated monthly (**`<= 1 month old`**). Shared Vault cache TTL is **30 days** (`krt_cache_duration = 30`). Temporary errors are automatically retried once before returning HTTP `502` (`0 Cr` charged). Empty misses (`found: false`) are never cached in the Vault.
 
 #### Code Examples
 

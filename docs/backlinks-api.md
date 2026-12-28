@@ -18,7 +18,7 @@ Built for link-building agencies, domain marketplaces, and SEO SaaS platforms wo
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
 | `GET` | [`/api/v1/backlinks`](#get-apiv1backlinks) | Vault: 3 Cr · Summary: 20 Cr · P1 1K: 75 Cr · P2+ Cursor 1K: 50 Cr | 30-Day Vault (Unfiltered) / Live Filtered |
-| `POST` | [`/api/v1/backlinks/gap`](#post-apiv1backlinksgap) | 30 Credits / Analysis | Live Intersection |
+| `POST` | [`/api/v1/backlinks/gap`](#post-apiv1backlinksgap) | 50 Credits / search + 70 per 1,000 rows | Live Intersection |
 | `POST` | [`/api/v1/backlinks/batch`](#post-apiv1backlinksbatch) | 3 Cr / Vault Hit (0 Cr for Misses) | 30-Day Vault Only |
 
 ---
@@ -164,7 +164,7 @@ techcrunch.com,https://techcrunch.com/seo-analytics-platforms-2026/,https://serp
 ### Competitor Backlink Gap Intersection (1–4 Competitors)
 
 - **Base URL:** `https://serpspur.com/api/v1/backlinks/gap`
-- **Credit Cost:** 25 Credits / Analysis
+- **Credit Cost:** 50 Credits / search + 70 per 1,000 rows returned
 - **Cache Policy:** Live Intersection
 
 Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting.
@@ -176,7 +176,7 @@ Finds high-authority referring domains linking to your competitors that do NOT y
 | `target` | **Yes** | `string` | `—` | Your domain to exclude from results (e.g. serpspur.com). |
 | `competitors` | **Yes** | `array<string>` | `—` | 1 to 4 competitor domains to intersect (e.g. ["ahrefs.com","semrush.com"]). |
 | `intersection` | No | `enum` | `"all"` | "all" (sites linking to ALL listed competitors) or "partial" (linking to any competitor). |
-| `limit` | No | `integer` | `50` | Max prospect domains returned (1–100). |
+| `limit` | No | `integer` | `50` | Max prospect domains returned (10–500). You pay for the rows actually returned. |
 | `mode` | No | `enum` | `"live"` | "live" or "sandbox" (0 Cr). |
 
 #### Response Fields

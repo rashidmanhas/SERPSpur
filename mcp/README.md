@@ -1,4 +1,4 @@
-# `@serpspur/mcp`
+# SERPSpur MCP connector
 
 Official zero-dependency Model Context Protocol (`stdio` ↔ Streamable HTTP) bridge and Dockerfile for the **SERPSpur Universal SEO & AI Intelligence API** — exposing **24 curated tools**, **4 workflow prompts**, and **2 documentation resources** to Claude Desktop, Cursor, Gemini CLI, Codex CLI, VS Code Copilot, Windsurf, Docker, Antigravity, and any MCP client.
 
@@ -6,6 +6,7 @@ Official zero-dependency Model Context Protocol (`stdio` ↔ Streamable HTTP) br
 
 ## Requirements
 
+- A paid SERPSpur account (a plan or a credit pack from $10) for live data; `--sandbox` works without an account
 - Node.js **18.0.0+** (uses native `fetch` — zero third-party dependencies)
 - A SERPSpur `ss_live_...` API key from [serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp) — or use `--sandbox` for instant 0-credit testing
 
@@ -17,8 +18,8 @@ Official zero-dependency Model Context Protocol (`stdio` ↔ Streamable HTTP) br
 {
   "mcpServers": {
     "serpspur": {
-      "command": "npx",
-      "args": ["-y", "@serpspur/mcp"],
+      "command": "node",
+      "args": ["/path/to/SERPSpur/mcp/bin/serpspur-mcp.js"],
       "env": {
         "SERPSPUR_API_KEY": "ss_live_YOUR_API_KEY"
       }
@@ -29,11 +30,7 @@ Official zero-dependency Model Context Protocol (`stdio` ↔ Streamable HTTP) br
 
 ### Zero-Credit Sandbox Test
 
-```bash
-npx -y @serpspur/mcp --sandbox
-```
-
-Or directly from a local clone of this repo (before publishing to npm):
+From a local clone of this repo:
 
 ```bash
 node ./mcp/bin/serpspur-mcp.js --sandbox

@@ -18,7 +18,7 @@ Connect **any MCP-compatible AI tool** — including **Claude (Web & Desktop), C
 7. [Built-In Documentation Resources (2)](#built-in-documentation-resources-2)
 8. [Zero-Credit Sandbox Mode](#zero-credit-sandbox-mode)
 9. [AI-Agent Credit Safety & Guardrails](#ai-agent-credit-safety--guardrails)
-10. [Local stdio Bridge (`@serpspur/mcp`)](#local-stdio-bridge-serpspurmcp)
+10. [Local stdio Bridge](#local-stdio-bridge)
 11. [Raw JSON-RPC 2.0 Examples (`curl`)](#raw-json-rpc-20-examples-curl)
 12. [Error Codes & Troubleshooting](#error-codes--troubleshooting)
 13. [Security & Compliance](#security--compliance)
@@ -32,7 +32,7 @@ flowchart LR
     C1["Claude / ChatGPT / Cursor OAuth"] -->|"OAuth 2.1 + PKCE (S256)"| OA["/api/v1/oauth/*"]
     C1 -->|"Streamable HTTP (Bearer)"| MCP["POST /api/v1/mcp"]
     C2["Claude Code / Gemini CLI / Codex CLI / VS Code / Windsurf / n8n"] -->|"Streamable HTTP (Bearer / X-API-Key)"| MCP
-    C3["Claude Desktop / Docker / stdio Clients"] -->|"JSON-RPC over stdin/stdout"| BR["@serpspur/mcp or Docker"]
+    C3["Claude Desktop / Docker / stdio Clients"] -->|"JSON-RPC over stdin/stdout"| BR["Connector file or Docker"]
     BR -->|"Streamable HTTP"| MCP
     OA -->|"Mints scoped revocable token"| KEYS["wp_blc_developer_api_keys"]
     MCP -->|"SHA-256 auth + scope + cap check"| KEYS
@@ -43,6 +43,10 @@ flowchart LR
 
 - **Zero duplicate billing logic:** Every paid tool executes through the exact same `SerpSpur_Universal_API_Gateway` atomic deduction, rate-limit, concurrency-slot, and Vault cache layer as the REST API.
 - **Unified revocation:** OAuth 2.1 connections (`Claude.ai`, `ChatGPT`, etc.) appear right inside your standard **API Credentials & Keys** table at [serpspur.com/api-docs/](https://serpspur.com/api-docs/) labeled `MCP OAuth: <Client Name>`. Pause or revoke any AI client with one click.
+
+---
+
+> **Paid accounts:** Connecting an assistant to live data needs a plan or a credit pack (from $10). With the demo key `ss_live_sandbox_demo` every tool answers with sample data, no account needed.
 
 ---
 
@@ -106,9 +110,10 @@ SERPSpur implements the open **MCP Streamable HTTP** specification (`POST /api/v
 4. Select your allowed **tool scopes** and **Daily AI-Agent Credit Guardrail** (default: `500 Cr/day`), then click **Approve & Connect**.
 5. Start a new chat. Claude will ask for your approval the first time it calls a SERPSpur tool.
 
-#### Option B: Config File (`stdio` via `@serpspur/mcp`)
+#### Option B: Config File (`stdio`, one connector file)
 
-Add to `claude_desktop_config.json` (requires **Node.js 18+**):
+1. Download the [connector file](https://serpspur.com/wp-content/plugins/broken-links-checker/js/serpspur-mcp.mjs?v=1.0.0) and save it in your user folder (requires **Node.js 18+**).
+2. Add this to `claude_desktop_config.json`, with the real path to the file (Windows: `C:/Users/YOUR_NAME/serpspur-mcp.mjs`):
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
@@ -116,8 +121,8 @@ Add to `claude_desktop_config.json` (requires **Node.js 18+**):
 {
   "mcpServers": {
     "serpspur": {
-      "command": "npx",
-      "args": ["-y", "@serpspur/mcp"],
+      "command": "node",
+      "args": ["/Users/YOUR_NAME/serpspur-mcp.mjs"],
       "env": {
         "SERPSPUR_API_KEY": "ss_live_YOUR_API_KEY"
       }
@@ -126,7 +131,7 @@ Add to `claude_desktop_config.json` (requires **Node.js 18+**):
 }
 ```
 
-*(For 0-credit sandbox testing without an account, pass `"args": ["-y", "@serpspur/mcp", "--sandbox"]` and omit `env`. If running from a cloned copy of this repo without npm, set `"command": "node"` and `"args": ["/path/to/SERPSpur/mcp/bin/serpspur-mcp.js"]`.)*
+*(For 0-credit sandbox testing without an account, add `"--sandbox"` as a second entry in `args` and omit `env`. From a cloned copy of this repo use the path to `mcp/bin/serpspur-mcp.js`.)*
 
 ### 2. ChatGPT (1-Click OAuth 2.1)
 
@@ -400,18 +405,18 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_serp` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` Vault · `2 Cr` base Live *(+2/+10 res, +2 AIO, +1/PAA, `5×` Google ops)* | `keyword` *(req)*, `engine`, `location` *(name or ISO-2)*, `language` *(ISO-2 or full name)*, `device`, `domain`, `depth` (10–100), `ai_overview` (`inline`\|`full`), `paa_depth` (0–2), `exact`, `mode` |
+| `serpspur_check_serp` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` Vault · `3 Cr` base Live *(+2/+10 res, +2 AIO, +1/PAA, `5×` Google ops)* | `keyword` *(req)*, `engine`, `location` *(name or ISO-2)*, `language` *(ISO-2 or full name)*, `device`, `domain`, `depth` (10–100), `ai_overview` (`inline`\|`full`), `paa_depth` (0–2), `exact`, `mode` |
 | `serpspur_check_serp_multi` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` cached · `2 Cr` base / live eng *(+ surcharges)* | `keyword` *(req)*, `domain`, `engines[]` (1–7), `depth` (10–100), `ai_overview`, `paa_depth`, `location`, `language`, `mode` |
 
-> **Google Search Operators:** Queries on `engine=google` containing `site:`, `inurl:`, `allinurl:`, `intitle:`, `allintitle:`, `intext:`, `allintext:`, `inanchor:`, `allinanchor:`, `filetype:`, `ext:`, `link:`, `define:`, `info:`, `id:`, `related:`, `source:`, `before:`, or `after:` apply the upstream **`5×`** live multiplier (retired `cache:` returns HTTP `400` at `0 Cr`). See [SERP surcharge rules](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators).
+> **Google Search Operators:** Queries on `engine=google` containing `site:`, `inurl:`, `allinurl:`, `intitle:`, `allintitle:`, `intext:`, `allintext:`, `inanchor:`, `allinanchor:`, `filetype:`, `ext:`, `link:`, `define:`, `info:`, `id:`, `related:`, `source:`, `before:`, or `after:` apply the **`5×`** live multiplier (retired `cache:` returns HTTP `400` at `0 Cr`). See [SERP surcharge rules](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators).
 
 ### Keyword Research API (3 Tools · 30-Day Vault · `<= 1 month` Freshness)
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_research_keyword` | `keywords` | `lite` (`depth=1`) | `2 Cr` Vault · `10–32 Cr` by depth | `keyword` *(req)*, `country`, `language`, `depth` (0–4), `mode` |
+| `serpspur_research_keyword` | `keywords` | `lite` (`depth=1`) | `2 Cr` Vault · `10–35 Cr` by depth | `keyword` *(req)*, `country`, `language`, `depth` (0–4), `mode` |
 | `serpspur_batch_keywords` | `keywords` | `vault` | `2–11 Cr` / hit (`0` miss) | `keywords[]` *(req, max 50 vault / 10 live)*, `country`, `language`, `mode` |
-| `serpspur_golden_keywords` | `keywords` | `live` | `2 Cr` | `period` (`daily`\|`weekly`), `limit` (1–50), `mode` |
+| `serpspur_golden_keywords` | `keywords` | `live` | `5 Cr` | `period` (`daily`\|`weekly`), `limit` (1–50), `mode` |
 
 ### Technical Site Audit & Async Crawl API (5 Tools · 24h Vault)
 
@@ -428,7 +433,7 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
 | `serpspur_get_backlinks` | `backlinks` | `auto` | `3 Cr` Vault · `20 Cr` Summary · `45+ Cr` Links | `domain` *(req)*, `include_links` (0\|1), `limit` (1–100, default 25), `dofollow_only`, `one_per_domain`, `mode` |
-| `serpspur_backlink_gap` | `backlinks` | `live` | `25 Cr` | `target` *(req)*, `competitors[]` *(req, 1–4)*, `limit` (1–100), `mode` |
+| `serpspur_backlink_gap` | `backlinks` | `live` | `50 Cr` + `70 Cr` / 1,000 rows | `target` *(req)*, `competitors[]` *(req, 1–4)*, `limit` (1–100), `mode` |
 | `serpspur_batch_backlinks` | `backlinks` | `vault` | `3 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### Domain Explorer API (2 Tools · 30-Day Vault)
@@ -505,7 +510,7 @@ Authenticate with the public key **`ss_live_sandbox_demo`** to verify handshakes
 
 ---
 
-## Local stdio Bridge (`@serpspur/mcp`)
+## Local stdio Bridge
 
 Source lives in [`./mcp/`](../mcp/). It is a **zero-dependency Node.js 18+ ESM CLI** (~180 lines) using native `fetch` that bridges newline-delimited JSON-RPC over `stdin`/`stdout` to `https://serpspur.com/api/v1/mcp`.
 

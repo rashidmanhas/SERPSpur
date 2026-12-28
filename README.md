@@ -62,7 +62,7 @@ Connect **any MCP-compatible AI tool** — **Claude (Web & Desktop), ChatGPT, Cl
 - **Remote Streamable HTTP Endpoint (Zero Install):** `POST https://serpspur.com/api/v1/mcp` *(alias: `https://serpspur.com/mcp`; browser `GET` returns HTTP `405` by spec)*
 - **1-Click OAuth 2.1 + PKCE (`S256`):** Automatic discovery via `/.well-known/oauth-protected-resource` & `/.well-known/oauth-authorization-server` for Claude, ChatGPT, Claude Code, and Cursor connectors
 - **API Key Auth:** Standard `Authorization: Bearer ss_live_...`, `X-API-Key: ss_live_...`, or HTTP Basic Auth (try `ss_live_sandbox_demo` at **0 credits**)
-- **Local `stdio` Bridge & Docker (`@serpspur/mcp`):** Zero-dependency Node.js 18+ wrapper + non-root Alpine [`Dockerfile`](./mcp/Dockerfile) in [`./mcp/`](./mcp/) (`npx -y @serpspur/mcp` or `docker build -t serpspur-mcp https://github.com/rashidmanhas/SERPSpur.git#main:mcp`)
+- **Local `stdio` Bridge & Docker:** Zero-dependency Node.js 18+ wrapper + non-root Alpine [`Dockerfile`](./mcp/Dockerfile) in [`./mcp/`](./mcp/) (one file: `node serpspur-mcp.js`, or `docker build -t serpspur-mcp https://github.com/rashidmanhas/SERPSpur.git#main:mcp`)
 
 See the full setup guide for all 10 client families, compatibility matrix, tool catalog, credit safety rules, and OAuth sequence diagrams in **[`docs/mcp-server.md`](./docs/mcp-server.md)** or open the interactive tabbed setup portal at **[serpspur.com/api-docs/?tab=mcp](https://serpspur.com/api-docs/?tab=mcp)**.
 
@@ -99,6 +99,8 @@ curl -X GET "https://serpspur.com/api/v1/keywords?keyword=seo+audit+tool&country
 ```
 
 ### 2. Authenticate in Production (3 Supported Methods)
+Live and saved data need a **paid account**: any [plan](https://serpspur.com/pricing/) or one credit pack from $10. Calls with a key of a free account return `402 paid_plan_required` and cost nothing; `mode=sandbox` stays open to everyone.
+
 Generate your personal `ss_live_...` API key inside the [SERPSpur Developer Portal](https://serpspur.com/api-docs/) (supports per-key scopes, IP CIDR whitelisting, and daily credit guardrails):
 
 ```bash
@@ -129,12 +131,12 @@ curl -u "developer@yourcompany.com:ss_live_YOUR_API_KEY" \
 | `GET` | `/api/v1/audit/crawls` | `0 Cr` (Task history) | Live history | [Site Audit API](./docs/site-audit-api.md#get-apiv1auditcrawls) |
 | `POST` | `/api/v1/audit/batch` | `1 Cr` / hit *(0 Cr misses, up to 50 URLs)* | 24h Vault | [Site Audit API](./docs/site-audit-api.md#post-apiv1auditbatch) |
 | `GET` | `/api/v1/backlinks` | `3 Cr` Vault · `20 Cr` Summary · `75 Cr` P1 1K · `50 Cr` P2+ 1K | 30d Vault | [Backlinks API](./docs/backlinks-api.md#get-apiv1backlinks) |
-| `POST` | `/api/v1/backlinks/gap` | `25 Cr` / intersection (1–4 competitors) | Live | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksgap) |
+| `POST` | `/api/v1/backlinks/gap` | `50 Cr` / search + `70 Cr` per 1,000 rows (1–4 competitors) | Live | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksgap) |
 | `POST` | `/api/v1/backlinks/batch` | `3 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [Backlinks API](./docs/backlinks-api.md#post-apiv1backlinksbatch) |
-| `GET` | `/api/v1/keywords` | `2 Cr` Vault · `10–32 Cr` Live (Depth `0–4`) | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywords) |
+| `GET` | `/api/v1/keywords` | `2 Cr` Vault · `10–35 Cr` Live (Depth `0–4`) | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywords) |
 | `POST` | `/api/v1/keywords/batch` | `11 Cr` / hit *(0 Cr misses; 50 Vault / 10 Live)* | 30d Vault | [Keyword Research API](./docs/keyword-research-api.md#post-apiv1keywordsbatch) |
-| `GET` | `/api/v1/keywords/golden` | `2 Cr` / call | Daily / Weekly | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywordsgolden) |
-| `GET` | `/api/v1/serp` | `1 Cr` Vault · **`2 Cr` base Live** (`d=10`, +[surcharges](./docs/serp-api.md#dynamic-live-credit-surcharges--google-search-operators)) | 24h Vault | [7-Engine SERP API](./docs/serp-api.md#get-apiv1serp) |
+| `GET` | `/api/v1/keywords/golden` | `5 Cr` / call | Daily / Weekly | [Keyword Research API](./docs/keyword-research-api.md#get-apiv1keywordsgolden) |
+| `GET` | `/api/v1/serp` | `1 Cr` Vault · **`3 Cr` base Live** (`d=10`, +[surcharges](./docs/serp-api.md#dynamic-live-credit-surcharges--google-search-operators)) | 24h Vault | [7-Engine SERP API](./docs/serp-api.md#get-apiv1serp) |
 | `POST` | `/api/v1/serp/multi` | `2 Cr` base / live eng (`1 Cr` cached, `d=10`, 1–7 engines) | 24h Hybrid | [7-Engine SERP API](./docs/serp-api.md#post-apiv1serpmulti) |
 | `GET` | `/api/v1/ai-mentions` | `6 Cr` Vault · `100 Cr` Single · `195 Cr` Dual LLM | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#get-apiv1ai-mentions) |
 | `POST` | `/api/v1/ai-mentions/batch` | `6 Cr` / hit *(0 Cr misses, up to 50 domains)* | 30d Vault | [AI Mentions API](./docs/ai-mentions-geo-api.md#post-apiv1ai-mentionsbatch) |
@@ -154,7 +156,7 @@ Unused credits **never expire** and stack seamlessly across one-time PAYG packs 
 
 | Plan / Pack | Type | Credits Included | Price (USD) | Effective RPM |
 | :--- | :--- | ---: | ---: | ---: |
-| **PAYG Starter Pack** | One-time (never expires) | 2,500 Cr | $10 | 30 req/min |
+| **PAYG Top-Up Pack** | One-time (never expires) | 2,500 Cr | $10 | 30 req/min |
 | **PAYG Freelancer Pack** | One-time (never expires) | 15,000 Cr | $40 | 30 req/min |
 | **PAYG Agency Pack** | One-time (never expires) | 70,000 Cr | $120 | 30 req/min |
 | **API Starter** | Monthly (stackable, rolls over) | 25,000 Cr / mo | $49 / mo | 60 req/min |
@@ -166,13 +168,13 @@ Unused credits **never expire** and stack seamlessly across one-time PAYG packs 
 ## Postman, OpenAPI 3.1 & Code Examples
 
 - **MCP `stdio` Bridge, Docker & Registry Manifest:**
-  - [mcp/](./mcp/) — Zero-dependency Node.js 18+ `stdio` ↔ Streamable HTTP bridge (`@serpspur/mcp`), [Dockerfile](./mcp/Dockerfile) & [server.json](./mcp/server.json)
+  - [mcp/](./mcp/) — Zero-dependency Node.js 18+ `stdio` ↔ Streamable HTTP bridge (one file), [Dockerfile](./mcp/Dockerfile) & [server.json](./mcp/server.json)
   - [docs/mcp-server.md](./docs/mcp-server.md) — Complete MCP protocol reference, 10 AI client configurations & OAuth 2.1 guide
 - **OpenAPI 3.1 Specifications:**
   - [openapi.yaml](./openapi.yaml) — YAML 1.2 specification for Swagger UI, Redoc, Mintlify, or SDK generators
   - [openapi.json](./openapi.json) — JSON specification synced with `https://serpspur.com/api/v1/openapi.json`
 - **Postman Collection (v2.1):**
-  - [postman/SERPSpur_API_v3.postman_collection.json](./postman/SERPSpur_API_v3.postman_collection.json) — All 21 endpoints organized in 8 folders
+  - [postman/SERPSpur_API_v3.postman_collection.json](./postman/SERPSpur_API_v3.postman_collection.json) — 21 REST requests organized in 8 folders
   - [postman/SERPSpur_Environment.postman_environment.json](./postman/SERPSpur_Environment.postman_environment.json) — Pre-configured Sandbox & Production environment variables
 - **Runnable Code Examples:**
   - **cURL:** [examples/curl/all-endpoints.sh](./examples/curl/all-endpoints.sh)

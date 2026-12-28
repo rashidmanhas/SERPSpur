@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * @serpspur/mcp — Official Zero-Dependency MCP stdio <-> Streamable HTTP Bridge
+ * SERPSpur MCP — Official Zero-Dependency MCP stdio <-> Streamable HTTP Bridge
  *
  * Connects local stdio-based MCP clients (e.g. Claude Desktop) directly to the
  * hosted SERPSpur Remote MCP Server at https://serpspur.com/api/v1/mcp.
@@ -33,15 +33,15 @@ let sandboxFlag = false;
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--version' || a === '-v') {
-    process.stdout.write(`@serpspur/mcp ${VERSION}\n`);
+    process.stdout.write(`serpspur-mcp ${VERSION}\n`);
     process.exit(0);
   }
   if (a === '--help' || a === '-h') {
     process.stdout.write(
       `SERPSpur MCP stdio Bridge v${VERSION}\n\n` +
       `Usage:\n` +
-      `  SERPSPUR_API_KEY=ss_live_... npx -y @serpspur/mcp\n` +
-      `  npx -y @serpspur/mcp --sandbox\n\n` +
+      `  SERPSPUR_API_KEY=ss_live_... node serpspur-mcp.js\n` +
+      `  node serpspur-mcp.js --sandbox\n\n` +
       `Options:\n` +
       `  --sandbox          Use the public 0-credit sandbox demo key\n` +
       `  --url <endpoint>   Custom MCP Streamable HTTP endpoint (default: ${DEFAULT_ENDPOINT})\n` +
@@ -71,7 +71,7 @@ if (sandboxFlag) {
 
 if (!apiKey) {
   process.stderr.write(
-    '[@serpspur/mcp] Missing SERPSPUR_API_KEY environment variable.\n' +
+    '[serpspur-mcp] Missing SERPSPUR_API_KEY environment variable.\n' +
     'Generate a scoped key at https://serpspur.com/api-docs/?tab=mcp or launch with --sandbox for 0-credit testing.\n'
   );
   process.exit(1);
@@ -181,7 +181,7 @@ async function forwardMessage(rawLine) {
         error: { code: -32000, message: msg },
       });
     } else {
-      process.stderr.write(`[@serpspur/mcp] Notification delivery error: ${err?.message || String(err)}\n`);
+      process.stderr.write(`[serpspur-mcp] Notification delivery error: ${err?.message || String(err)}\n`);
     }
   } finally {
     clearTimeout(timer);
