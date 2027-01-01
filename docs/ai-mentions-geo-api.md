@@ -11,13 +11,13 @@ Quantify how often ChatGPT and Google AI Overviews cite and recommend a brand or
 - Brand Entities & Categories: See how LLMs classify your brand and adjacent product entities
 - 30-Day GEO Vault + 50-Domain Batch Screening (6 Cr/hit)
 
-> **Architecture & Billing Note:** Results are cached for 30 days per (domain, location, engine_scope). Vault hits cost 6 Cr vs 100 Cr (single engine) or 195 Cr (both ChatGPT + Google AI live).
+> **Architecture & Billing Note:** Results are cached for 30 days per (domain, location, engine_scope). Vault hits cost 6 Cr vs 125 Cr (single engine) or 250 Cr (both ChatGPT + Google AI live).
 
 ## Endpoints Summary
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/ai-mentions`](#get-apiv1ai-mentions) | Vault (30d): 6 Cr · Single Engine: 100 Cr · Dual Engine: 195 Cr | 30-Day GEO Vault |
+| `GET` | [`/api/v1/ai-mentions`](#get-apiv1ai-mentions) | Vault (30d): 6 Cr · Single Engine: 125 Cr · Dual Engine: 250 Cr | 30-Day GEO Vault |
 | `POST` | [`/api/v1/ai-mentions/batch`](#post-apiv1ai-mentionsbatch) | 6 Cr / Vault Hit (0 Cr for Misses) | 30-Day GEO Vault |
 
 ---
@@ -27,7 +27,7 @@ Quantify how often ChatGPT and Google AI Overviews cite and recommend a brand or
 ### Brand AI Mentions, Citations & GEO Visibility Score
 
 - **Base URL:** `https://serpspur.com/api/v1/ai-mentions`
-- **Credit Cost:** Vault (30d): 6 Cr | Single Engine: 100 Cr | Dual Engine: 195 Cr
+- **Credit Cost:** Vault (30d): 6 Cr | Single Engine: 125 Cr | Dual Engine: 250 Cr
 - **Cache Policy:** 30-Day GEO Vault
 
 Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories.
@@ -107,7 +107,7 @@ print_r($data);
     "engines": { "chat_gpt": { "geo_score": 74, "mentions": 186 }, "google_ai_overview": { "geo_score": 81, "mentions": 226 } },
     "top_citing_domains": [ { "domain": "g2.com", "mentions": 42, "impressions": 18200 } ]
   },
-  "billing": { "credits_deducted": 195 }
+  "billing": { "credits_deducted": 250 }
 }
 ```
 

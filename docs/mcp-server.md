@@ -405,8 +405,8 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_serp` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` Vault · `3 Cr` base Live *(+2/+10 res, +2 AIO, +1/PAA, `5×` Google ops)* | `keyword` *(req)*, `engine`, `location` *(name or ISO-2)*, `language` *(ISO-2 or full name)*, `device`, `domain`, `depth` (10–100), `ai_overview` (`inline`\|`full`), `paa_depth` (0–2), `exact`, `mode` |
-| `serpspur_check_serp_multi` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` cached · `2 Cr` base / live eng *(+ surcharges)* | `keyword` *(req)*, `domain`, `engines[]` (1–7), `depth` (10–100), `ai_overview`, `paa_depth`, `location`, `language`, `mode` |
+| `serpspur_check_serp` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` Vault · `5 Cr` base Live *(+2/+10 res, +2 AIO, +1/PAA, `5×` Google ops)* | `keyword` *(req)*, `engine`, `location` *(name or ISO-2)*, `language` *(ISO-2 or full name)*, `device`, `domain`, `depth` (10–100), `ai_overview` (`inline`\|`full`), `paa_depth` (0–2), `exact`, `mode` |
+| `serpspur_check_serp_multi` | `rank_tracker` | `auto` (`depth=10`) | `1 Cr` cached · `4 Cr` base / live eng *(+ surcharges)* | `keyword` *(req)*, `domain`, `engines[]` (1–7), `depth` (10–100), `ai_overview`, `paa_depth`, `location`, `language`, `mode` |
 
 > **Google Search Operators:** Queries on `engine=google` containing `site:`, `inurl:`, `allinurl:`, `intitle:`, `allintitle:`, `intext:`, `allintext:`, `inanchor:`, `allinanchor:`, `filetype:`, `ext:`, `link:`, `define:`, `info:`, `id:`, `related:`, `source:`, `before:`, or `after:` apply the **`5×`** live multiplier (retired `cache:` returns HTTP `400` at `0 Cr`). See [SERP surcharge rules](./serp-api.md#dynamic-live-credit-surcharges--google-search-operators).
 
@@ -414,8 +414,8 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_research_keyword` | `keywords` | `lite` (`depth=1`) | `2 Cr` Vault · `10–35 Cr` by depth | `keyword` *(req)*, `country`, `language`, `depth` (0–4), `mode` |
-| `serpspur_batch_keywords` | `keywords` | `vault` | `2–11 Cr` / hit (`0` miss) | `keywords[]` *(req, max 50 vault / 10 live)*, `country`, `language`, `mode` |
+| `serpspur_research_keyword` | `keywords` | `lite` (`depth=1`) | `2 Cr` Vault · `15–52 Cr` by depth | `keyword` *(req)*, `country`, `language`, `depth` (0–4), `mode` |
+| `serpspur_batch_keywords` | `keywords` | `vault` | `2–16 Cr` / hit (`0` miss) | `keywords[]` *(req, max 50 vault / 10 live)*, `country`, `language`, `mode` |
 | `serpspur_golden_keywords` | `keywords` | `live` | `5 Cr` | `period` (`daily`\|`weekly`), `limit` (1–50), `mode` |
 
 ### Technical Site Audit & Async Crawl API (5 Tools · 24h Vault)
@@ -432,8 +432,8 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_get_backlinks` | `backlinks` | `auto` | `3 Cr` Vault · `20 Cr` Summary · `45+ Cr` Links | `domain` *(req)*, `include_links` (0\|1), `limit` (1–100, default 25), `dofollow_only`, `one_per_domain`, `mode` |
-| `serpspur_backlink_gap` | `backlinks` | `live` | `50 Cr` + `70 Cr` / 1,000 rows | `target` *(req)*, `competitors[]` *(req, 1–4)*, `limit` (1–100), `mode` |
+| `serpspur_get_backlinks` | `backlinks` | `auto` | `3 Cr` Vault · `40 Cr` Summary · `75+ Cr` Links | `domain` *(req)*, `include_links` (0\|1), `limit` (1–100, default 25), `dofollow_only`, `one_per_domain`, `mode` |
+| `serpspur_backlink_gap` | `backlinks` | `live` | `125 Cr` / competitor + `150 Cr` / 1,000 websites | `target` *(req)*, `competitors[]` *(req, 1–4)*, `limit` (1–100), `mode` |
 | `serpspur_batch_backlinks` | `backlinks` | `vault` | `3 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### Domain Explorer API (2 Tools · 30-Day Vault)
@@ -454,7 +454,7 @@ curl -X POST "https://serpspur.com/api/v1/oauth/revoke" \
 
 | Tool | Scope | Default Mode | Credit Cost | Key Parameters |
 | :--- | :--- | :--- | :--- | :--- |
-| `serpspur_check_ai_mentions` | `ai_mentions` | `auto` | `6 Cr` Vault · `100 Cr` 1-eng · `195 Cr` both | `domain` *(req)*, `engine` (`google`\|`chat_gpt`\|`both`), `country`, `mode` |
+| `serpspur_check_ai_mentions` | `ai_mentions` | `auto` | `6 Cr` Vault · `125 Cr` 1-eng · `250 Cr` both | `domain` *(req)*, `engine` (`google`\|`chat_gpt`\|`both`), `country`, `mode` |
 | `serpspur_batch_ai_mentions` | `ai_mentions` | `vault` | `6 Cr` / hit (`0` miss) | `domains[]` *(req, max 50)*, `mode` |
 
 ### Saved Dashboard Projects (4 Read-Only Tools · Free `0 Cr`)

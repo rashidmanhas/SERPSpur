@@ -36,11 +36,11 @@ curl -sS -X GET "${BASE_URL}/backlinks?domain=serpspur.com&include_links=1&limit
   -H "Authorization: Bearer ${API_KEY}"
 echo -e "\n"
 
-echo "=== 5. Backlinks — Competitor Link Gap Intersection ==="
+echo "=== 5. Backlinks — Competitor Backlink Gap with Exact Pages ==="
 curl -sS -X POST "${BASE_URL}/backlinks/gap" \
   -H "Authorization: Bearer ${API_KEY}" \
   -H "Content-Type: application/json" \
-  -d "{\"target\":\"serpspur.com\",\"competitors\":[\"ahrefs.com\",\"semrush.com\"],\"intersection\":\"all\",\"limit\":25,\"mode\":\"${MODE}\"}"
+  -d "{\"target\":\"your-website.com\",\"competitors\":[\"competitor-one.com\",\"competitor-two.com\"],\"intersection\":\"any\",\"limit\":25,\"mode\":\"${MODE}\"}"
 echo -e "\n"
 
 echo "=== 6. Keyword Research — Volume, KD, Momentum & Backlinks-to-Rank ==="

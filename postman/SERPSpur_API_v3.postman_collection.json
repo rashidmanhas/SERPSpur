@@ -320,7 +320,7 @@
                 "type": "text"
               }
             ],
-            "description": "Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming.\n\nCredit Cost: Vault: 3 Cr | Summary: 20 Cr | P1 1K: 75 Cr | P2+ Cursor 1K: 50 Cr.",
+            "description": "Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming.\n\nCredit Cost: Vault: 3 Cr | Summary: 40 Cr | P1 1K: 135 Cr | P2+ Cursor 1K: 100 Cr.",
             "url": {
               "raw": "{{base_url}}/backlinks?domain=serpspur.com&include_links=1&limit=1000&link_mode=one_per_domain&dofollow_only=1&platform_type=blogs&min_rank=40&mode={{mode}}",
               "host": [
@@ -368,7 +368,7 @@
           "response": []
         },
         {
-          "name": "POST /api/v1/backlinks/gap — Competitor Backlink Gap Intersection (1–4 Competitors)",
+          "name": "POST /api/v1/backlinks/gap — Competitor Backlink Gap with Exact Pages (1–4 Competitors)",
           "request": {
             "method": "POST",
             "header": [
@@ -383,10 +383,10 @@
                 "type": "text"
               }
             ],
-            "description": "Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting.\n\nCredit Cost: 50 Credits / search + 70 per 1,000 rows.",
+            "description": "Finds the websites that link to your competitors and not to you. Every website comes with the exact page of its link, the anchor text inside its sentence, and how good the chance is to get a link there too.\n\nCredit Cost: 125 Credits / competitor + 150 per 1,000 websites.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"target\": \"serpspur.com\",\n  \"competitors\": [\n    \"ahrefs.com\",\n    \"semrush.com\"\n  ],\n  \"intersection\": \"all\",\n  \"limit\": 50,\n  \"mode\": \"{{mode}}\"\n}",
+              "raw": "{\n  \"target\": \"your-website.com\",\n  \"competitors\": [\n    \"competitor-one.com\",\n    \"competitor-two.com\"\n  ],\n  \"intersection\": \"any\",\n  \"limit\": 50,\n  \"mode\": \"{{mode}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -422,7 +422,7 @@
                 "type": "text"
               }
             ],
-            "description": "Screens up to 50 domains in one call against the 30-day Backlinks Vault for authority summaries. Only cache hits are billed (8 Cr/hit).\n\nCredit Cost: 3 Cr / Vault Hit (0 Cr for Misses).",
+            "description": "Screens up to 50 domains in one call against the 30-day Backlinks Vault for authority summaries. Only cache hits are billed (3 Cr/hit).\n\nCredit Cost: 3 Cr / Vault Hit (0 Cr for Misses).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"domains\": [\n    \"serpspur.com\",\n    \"ahrefs.com\"\n  ],\n  \"mode\": \"{{mode}}\"\n}",
@@ -462,7 +462,7 @@
                 "type": "text"
               }
             ],
-            "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs).\n\nCredit Cost: Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 25 | Mega: 35 Cr.",
+            "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs).\n\nCredit Cost: Vault: 2 Cr | D0: 15 | Lite: 16 | D2: 20 | Full 100: 25 | Mega: 52 Cr.",
             "url": {
               "raw": "{{base_url}}/keywords?keyword=seo%20audit%20tool&country=us&language=en&mode={{mode}}",
               "host": [
@@ -509,7 +509,7 @@
                 "type": "text"
               }
             ],
-            "description": "Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live.\n\nCredit Cost: 11 Cr / Hit (0 Cr for Vault Misses).",
+            "description": "Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live.\n\nCredit Cost: 16 Cr / Hit (0 Cr for Vault Misses).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"keywords\": [\n    \"seo audit tool\",\n    \"broken link checker\"\n  ],\n  \"country\": \"us\",\n  \"mode\": \"{{mode}}\"\n}",
@@ -588,7 +588,7 @@
                 "type": "text"
               }
             ],
-            "description": "Fetches organic results, AI Overview detection, and SERP features for a keyword on any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank without extra credits.\n\nCredit Cost: Vault (24h): 1 Cr flat | Live: 3 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
+            "description": "Fetches organic results, AI Overview detection, and SERP features for a keyword on any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank without extra credits.\n\nCredit Cost: Vault (24h): 1 Cr flat | Live: 5 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
             "url": {
               "raw": "{{base_url}}/serp?keyword=seo%20audit%20tool&engine=google&location=United%20States&domain=serpspur.com&mode={{mode}}",
               "host": [
@@ -639,7 +639,7 @@
                 "type": "text"
               }
             ],
-            "description": "Dispatches up to 7 search engines concurrently in one request and returns side-by-side positions, AI Overview presence, and organic results for every engine.\n\nCredit Cost: 2 Cr base / Live Engine (depth=10) + surcharges · 1 Cr flat if 24h Cached.",
+            "description": "Dispatches up to 7 search engines concurrently in one request and returns side-by-side positions, AI Overview presence, and organic results for every engine.\n\nCredit Cost: 4 Cr base / Live Engine (depth=10) + surcharges · 1 Cr flat if 24h Cached.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"keyword\": \"seo audit tool\",\n  \"domain\": \"serpspur.com\",\n  \"engines\": [\n    \"google\",\n    \"bing\",\n    \"yahoo\",\n    \"youtube\"\n  ],\n  \"mode\": \"{{mode}}\"\n}",
@@ -679,7 +679,7 @@
                 "type": "text"
               }
             ],
-            "description": "Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories.\n\nCredit Cost: Vault (30d): 6 Cr | Single Engine: 100 Cr | Dual Engine: 195 Cr.",
+            "description": "Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories.\n\nCredit Cost: Vault (30d): 6 Cr | Single Engine: 125 Cr | Dual Engine: 250 Cr.",
             "url": {
               "raw": "{{base_url}}/ai-mentions?domain=serpspur.com&engine=both&location=United%20States&mode={{mode}}",
               "host": [

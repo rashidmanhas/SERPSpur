@@ -6,7 +6,7 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 
 ## Key Capabilities
 
-- 6 Flexible Pricing Depths: Vault (2 Cr), Seed Depth 0 (10 Cr), Lite Depth 1 (11 Cr), Standard Depth 2 (14 Cr), Full 100-KW Depth 3 (25 Cr), Mega Depth 4 (35 Cr)
+- 6 Flexible Pricing Depths: Vault (2 Cr), Seed Depth 0 (15 Cr), Lite Depth 1 (16 Cr), Standard Depth 2 (20 Cr), Full 100-KW Depth 3 (25 Cr), Mega Depth 4 (52 Cr)
 - Backlinks-to-Rank Benchmark: Average referring domains, dofollow links & DR of current Top-10 SERP winners
 - Forum Weakness & Golden Gem Flags: Automatically spots easy-to-outrank Reddit/Quora/forum SERPs
 - 50-Keyword Batch Vault + Community Golden Gems Feed
@@ -17,8 +17,8 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/keywords`](#get-apiv1keywords) | Vault: 2 Cr · D0: 10 · Lite: 11 · D2: 14 · Full 100: 25 · Mega: 35 Cr | 30-Day Keyword Vault |
-| `POST` | [`/api/v1/keywords/batch`](#post-apiv1keywordsbatch) | 11 Cr / Hit (0 Cr for Vault Misses) | 30-Day Vault (50 KWs) / Live (10 KWs) |
+| `GET` | [`/api/v1/keywords`](#get-apiv1keywords) | Vault: 2 Cr · D0: 15 · Lite: 16 · D2: 20 · Full 100: 25 · Mega: 52 Cr | 30-Day Keyword Vault |
+| `POST` | [`/api/v1/keywords/batch`](#post-apiv1keywordsbatch) | 16 Cr / Hit (0 Cr for Vault Misses) | 30-Day Vault (50 KWs) / Live (10 KWs) |
 | `GET` | [`/api/v1/keywords/golden`](#get-apiv1keywordsgolden) | 5 Credits / Call | Daily / Weekly Curated Feed |
 
 ---
@@ -28,7 +28,7 @@ Pull real-time search demand, 12-month seasonality trends, YoY/QoQ growth veloci
 ### Single Keyword Intelligence & Related Cluster Scan (Depth 0–4)
 
 - **Base URL:** `https://serpspur.com/api/v1/keywords`
-- **Credit Cost:** Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 25 | Mega: 35 Cr
+- **Credit Cost:** Vault: 2 Cr | D0: 15 | Lite: 16 | D2: 20 | Full 100: 25 | Mega: 52 Cr
 - **Cache Policy:** 30-Day Keyword Vault (`<= 1 month` freshness)
 - **Data Freshness:** Live calls pull fresh monthly search volume metrics (`<= 1 month old`); optional shared Vault cache TTL is **30 days** per `(keyword, country, language)`.
 
@@ -41,7 +41,7 @@ Returns full seed keyword telemetry plus related keyword cluster sized by your c
 | `keyword` | **Yes** | `string` | `—` | Seed keyword query (1 to 120 characters). |
 | `country` | No | `ISO-2` | `"us"` | 2-letter ISO country code (us, gb, ca, au, de, in, etc.). |
 | `language` | No | `ISO-2` | `"en"` | 2-letter ISO language code (en, es, de, fr, etc.). |
-| `depth` | No | `integer (0–4)` | `3` | 0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (25 Cr), 4=Mega/200 KWs (35 Cr). |
+| `depth` | No | `integer (0–4)` | `3` | 0=Seed only (15 Cr), 1=Lite/8 KWs (16 Cr), 2=Standard/30 KWs (20 Cr), 3=Full/100 KWs (25 Cr), 4=Mega/200 KWs (52 Cr). |
 | `mode` | No | `enum` | `"full"` | "sandbox" (0 Cr), "vault" (2 Cr; 404 = 0 Cr), "seed", "lite", "standard", "full", or "mega". |
 
 #### Response Fields
@@ -132,7 +132,7 @@ print_r($data);
 ### Batch Keyword Intelligence (Up to 50 Vault / 10 Live)
 
 - **Base URL:** `https://serpspur.com/api/v1/keywords/batch`
-- **Credit Cost:** 11 Cr / Hit (0 Cr for Vault Misses)
+- **Credit Cost:** 16 Cr / Hit (0 Cr for Vault Misses)
 - **Cache Policy:** 30-Day Vault (50 KWs) / Live (10 KWs)
 
 Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live.
@@ -201,7 +201,7 @@ print_r($data);
 ```json
 {
   "success": true,
-  "data": { "requested_count": 2, "hits_count": 2, "misses_count": 0, "credits_deducted": 22, "results": {} }
+  "data": { "requested_count": 2, "hits_count": 2, "misses_count": 0, "credits_deducted": 32, "results": {} }
 }
 ```
 

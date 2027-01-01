@@ -426,7 +426,7 @@
                     "Backlinks & Gap API"
                 ],
                 "summary": "Domain Authority Summary & Agency-Filtered Backlink Stream",
-                "description": "Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming. Credit Cost: Vault: 3 Cr | Summary: 20 Cr | P1 1K: 75 Cr | P2+ Cursor 1K: 50 Cr.",
+                "description": "Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming. Credit Cost: Vault: 3 Cr | Summary: 40 Cr | P1 1K: 135 Cr | P2+ Cursor 1K: 100 Cr.",
                 "operationId": "ep_get_backlinks",
                 "responses": {
                     "200": {
@@ -456,7 +456,7 @@
                         "name": "include_links",
                         "in": "query",
                         "required": false,
-                        "description": "0 = Authority Summary & distributions only (20 Cr). 1 = Include granular top_backlinks[] rows.",
+                        "description": "0 = Authority Summary & distributions only (40 Cr). 1 = Include granular top_backlinks[] rows.",
                         "schema": {
                             "type": "string"
                         }
@@ -586,8 +586,8 @@
                 "tags": [
                     "Backlinks & Gap API"
                 ],
-                "summary": "Competitor Backlink Gap Intersection (1–4 Competitors)",
-                "description": "Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting. Credit Cost: 50 Credits / search + 70 per 1,000 rows.",
+                "summary": "Competitor Backlink Gap with Exact Pages (1–4 Competitors)",
+                "description": "Finds the websites that link to your competitors and not to you. Every website comes with the exact page of its link, the anchor text inside its sentence, and how good the chance is to get a link there too. Credit Cost: 125 Credits / competitor + 150 per 1,000 websites.",
                 "operationId": "ep_post_backlinks_gap",
                 "responses": {
                     "200": {
@@ -612,19 +612,31 @@
                                 "properties": {
                                     "target": {
                                         "type": "string",
-                                        "description": "Your domain to exclude from results (e.g. serpspur.com)."
+                                        "description": "Your website. Websites that already link to it are left out."
                                     },
                                     "competitors": {
                                         "type": "array",
-                                        "description": "1 to 4 competitor domains to intersect (e.g. [\"ahrefs.com\",\"semrush.com\"])."
+                                        "description": "1 to 4 competitor domains (e.g. [\"competitor-one.com\",\"competitor-two.com\"])."
                                     },
                                     "intersection": {
                                         "type": "string",
-                                        "description": "\"all\" (sites linking to ALL listed competitors) or \"partial\" (linking to any competitor)."
+                                        "description": "\"any\" (websites that link to at least one competitor) or \"all\" (websites that link to every one of them)."
                                     },
                                     "limit": {
                                         "type": "integer",
-                                        "description": "Max prospect domains returned (10–500). You pay for the rows actually returned."
+                                        "description": "Most websites returned (10–500), best chance first. You pay for the websites actually returned."
+                                    },
+                                    "min_rank": {
+                                        "type": "integer",
+                                        "description": "Only websites with at least this Domain Rank (0–100)."
+                                    },
+                                    "max_spam_score": {
+                                        "type": "integer",
+                                        "description": "Only links with at most this spam score (0–100)."
+                                    },
+                                    "dofollow_only": {
+                                        "type": "boolean",
+                                        "description": "Only follow links."
                                     },
                                     "mode": {
                                         "type": "string",
@@ -694,7 +706,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Single Keyword Intelligence & Related Cluster Scan (Depth 0–4)",
-                "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 2 Cr | D0: 10 | Lite: 11 | D2: 14 | Full 100: 25 | Mega: 35 Cr.",
+                "description": "Returns full seed keyword telemetry plus related keyword cluster sized by your chosen depth (0 = seed only, 1 = lite/top 8, 2 = standard/top 30, 3 = full/100 KWs, 4 = mega/200 KWs). Data freshness: live monthly search volume metrics (<= 1 month old) with an optional 30-day shared Vault cache. Credit Cost: Vault: 2 Cr | D0: 15 | Lite: 16 | D2: 20 | Full 100: 25 | Mega: 52 Cr.",
                 "operationId": "ep_get_keywords",
                 "responses": {
                     "200": {
@@ -742,7 +754,7 @@
                         "name": "depth",
                         "in": "query",
                         "required": false,
-                        "description": "0=Seed only (10 Cr), 1=Lite/8 KWs (11 Cr), 2=Standard/30 KWs (14 Cr), 3=Full/100 KWs (25 Cr), 4=Mega/200 KWs (35 Cr).",
+                        "description": "0=Seed only (15 Cr), 1=Lite/8 KWs (16 Cr), 2=Standard/30 KWs (20 Cr), 3=Full/100 KWs (25 Cr), 4=Mega/200 KWs (52 Cr).",
                         "schema": {
                             "type": "integer"
                         }
@@ -765,7 +777,7 @@
                     "Keyword Research API"
                 ],
                 "summary": "Batch Keyword Intelligence (Up to 50 Vault / 10 Live)",
-                "description": "Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live. Credit Cost: 11 Cr / Hit (0 Cr for Vault Misses).",
+                "description": "Enriches up to 50 keywords in 1 call against the 30-day Keyword Vault (0 credits for misses) or up to 10 keywords live. Credit Cost: 16 Cr / Hit (0 Cr for Vault Misses).",
                 "operationId": "ep_post_keywords_batch",
                 "responses": {
                     "200": {
@@ -860,7 +872,7 @@
                     "7-Engine SERP API"
                 ],
                 "summary": "Single-Engine Live SERP & Dynamic Rank Match",
-                "description": "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (\"Did you mean\") for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank at 0 extra credits. Live cost scales transparently with depth, async AI Overview, PAA click depth, and Google search operators (call mode=sandbox to preview exact estimated_live_cost for 0 Cr). Supports ?format=csv. Credit Cost: Vault (24h): 1 Cr flat | Live: 3 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
+                "description": "Fetches structured organic results, ads, AI Overview, Featured Snippet, Knowledge Graph, People Also Ask, Local Pack, Related Searches, Videos, Shopping, Top Stories, Images, Discussions & Forums, and Spellcheck (\"Did you mean\") for any of the 7 supported engines. Supplying domain= automatically computes target_domain_rank at 0 extra credits. Live cost scales transparently with depth, async AI Overview, PAA click depth, and Google search operators (call mode=sandbox to preview exact estimated_live_cost for 0 Cr). Supports ?format=csv. Credit Cost: Vault (24h): 1 Cr flat | Live: 5 Cr base (depth=10) + 2 Cr/+10 res · +2 Cr AIO · +1 Cr/PAA lvl · 5× Google operators.",
                 "operationId": "ep_get_serp",
                 "responses": {
                     "200": {
@@ -935,7 +947,7 @@
                         "name": "depth",
                         "in": "query",
                         "required": false,
-                        "description": "SERP result depth (10–100). Base live price (3 Cr) covers up to 10 results (page 1, ~1.6 s). Each extra 10 results adds +2 Cr live (YouTube & Baidu auto-clamped to 20 — never overcharged).",
+                        "description": "SERP result depth (10–100). Base live price (5 Cr) covers up to 10 results (page 1, ~1.6 s). Each extra 10 results adds +2 Cr live (YouTube & Baidu auto-clamped to 20 — never overcharged).",
                         "schema": {
                             "type": "integer"
                         }
@@ -994,7 +1006,7 @@
                     "7-Engine SERP API"
                 ],
                 "summary": "Parallel Multi-Engine SERP & Rank Comparison (1–7 Engines)",
-                "description": "Dispatches up to 7 search engines concurrently in one request (default depth=10) and returns side-by-side positions, AI Overview presence, organic results, and per-engine billing breakdown. Failed engines charge 0 Cr. Credit Cost: 2 Cr base / Live Engine (depth=10) + surcharges · 1 Cr flat if 24h Cached.",
+                "description": "Dispatches up to 7 search engines concurrently in one request (default depth=10) and returns side-by-side positions, AI Overview presence, organic results, and per-engine billing breakdown. Failed engines charge 0 Cr. Credit Cost: 4 Cr base / Live Engine (depth=10) + surcharges · 1 Cr flat if 24h Cached.",
                 "operationId": "ep_post_serp_multi",
                 "responses": {
                     "200": {
@@ -1053,7 +1065,7 @@
                     "AI Mentions (GEO) API"
                 ],
                 "summary": "Brand AI Mentions, Citations & GEO Visibility Score",
-                "description": "Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories. Credit Cost: Vault (30d): 6 Cr | Single Engine: 100 Cr | Dual Engine: 195 Cr.",
+                "description": "Measures brand/domain citations across ChatGPT and Google AI Overviews, returning composite GEO score, per-engine metrics, top citing domains, and recognized entity categories. Credit Cost: Vault (30d): 6 Cr | Single Engine: 125 Cr | Dual Engine: 250 Cr.",
                 "operationId": "ep_get_ai_mentions",
                 "responses": {
                     "200": {

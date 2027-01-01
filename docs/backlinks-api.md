@@ -6,19 +6,19 @@ Built for link-building agencies, domain marketplaces, and SEO SaaS platforms wo
 
 ## Key Capabilities
 
-- Agency Cursor Pagination: Stream millions of links (1,000/page) — Page 2+ skips summary at 50 Cr / 1,000 links
+- Agency Cursor Pagination: Stream millions of links (1,000/page) — Page 2+ skips summary at 100 Cr / 1,000 links
 - 11 Zero-Surcharge Filters: CMS/platform, link type, live/lost, dofollow, min_rank, max_spam_score, TLD, anchor & more
-- Fair Zero-Link Auto-Downgrade: If a domain has 0 matching backlinks, automatically bills Summary rate (20 Cr) instead of Links rate
+- Fair Zero-Link Auto-Downgrade: If a domain has 0 matching backlinks, automatically bills Summary rate (40 Cr) instead of Links rate
 - Direct CSV Streaming: Append ?format=csv to download filtered backlink rows cleanly
 
-> **Architecture & Billing Note:** Page 1 with include_links=1 bills 60 Cr base + 5 Cr per 100 actually returned links (65 Cr for 100 links; 110 Cr for 1,000 links). Pass pagination.next_cursor into cursor= on Page 2+ to skip the authority summary automatically and pay only 30 Cr base + 5 Cr / 100 returned (80 Cr per 1,000 links) with zero 10,000-row cap!
+> **Architecture & Billing Note:** Page 1 with include_links=1 bills 75 Cr base + 6 Cr per 100 actually returned links (81 Cr for 100 links; 135 Cr for 1,000 links). Pass pagination.next_cursor into cursor= on Page 2+ to skip the authority summary automatically and pay only 40 Cr base + 6 Cr / 100 returned (100 Cr per 1,000 links) with zero 10,000-row cap!
 
 ## Endpoints Summary
 
 | Method | Endpoint | Credit Cost | Caching |
 | :--- | :--- | :--- | :--- |
-| `GET` | [`/api/v1/backlinks`](#get-apiv1backlinks) | Vault: 3 Cr · Summary: 20 Cr · P1 1K: 75 Cr · P2+ Cursor 1K: 50 Cr | 30-Day Vault (Unfiltered) / Live Filtered |
-| `POST` | [`/api/v1/backlinks/gap`](#post-apiv1backlinksgap) | 50 Credits / search + 70 per 1,000 rows | Live Intersection |
+| `GET` | [`/api/v1/backlinks`](#get-apiv1backlinks) | Vault: 3 Cr · Summary: 40 Cr · P1 1K: 135 Cr · P2+ Cursor 1K: 100 Cr | 30-Day Vault (Unfiltered) / Live Filtered |
+| `POST` | [`/api/v1/backlinks/gap`](#post-apiv1backlinksgap) | 125 Credits / competitor + 150 per 1,000 websites | Live Intersection |
 | `POST` | [`/api/v1/backlinks/batch`](#post-apiv1backlinksbatch) | 3 Cr / Vault Hit (0 Cr for Misses) | 30-Day Vault Only |
 
 ---
@@ -28,7 +28,7 @@ Built for link-building agencies, domain marketplaces, and SEO SaaS platforms wo
 ### Domain Authority Summary & Agency-Filtered Backlink Stream
 
 - **Base URL:** `https://serpspur.com/api/v1/backlinks`
-- **Credit Cost:** Vault: 3 Cr | Summary: 20 Cr | P1 1K: 75 Cr | P2+ Cursor 1K: 50 Cr
+- **Credit Cost:** Vault: 3 Cr | Summary: 40 Cr | P1 1K: 135 Cr | P2+ Cursor 1K: 100 Cr
 - **Cache Policy:** 30-Day Vault (Unfiltered) / Live Filtered
 
 Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spam score, CMS/TLD/country/semantic distributions, and up to 1,000 granular backlink rows per request with unlimited cursor pagination and optional CSV streaming.
@@ -38,7 +38,7 @@ Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spa
 | Parameter | Required | Type | Default | Description |
 | :--- | :---: | :--- | :--- | :--- |
 | `domain` | **Yes** | `string` | `—` | Target root domain (e.g. ahrefs.com). |
-| `include_links` | No | `0 \| 1` | `0` | 0 = Authority Summary & distributions only (20 Cr). 1 = Include granular top_backlinks[] rows. |
+| `include_links` | No | `0 \| 1` | `0` | 0 = Authority Summary & distributions only (40 Cr). 1 = Include granular top_backlinks[] rows. |
 | `limit` | No | `integer` | `50` | Backlinks per page (10 to 1,000). Usage-billed per 100 actually returned rows. |
 | `cursor` | No | `string` | `null` | Opaque pagination.next_cursor token from prior response for unlimited Page 2+ streaming (skips Summary automatically). |
 | `offset / links_only` | No | `int / 0\|1` | `0 / 0` | Integer offset up to 10,000 (use cursor past 10K). links_only=1 skips Summary on Page 1. |
@@ -92,7 +92,7 @@ Retrieves normalized 0–100 Domain Rank, referring domains, dofollow ratio, spa
 curl -X GET "https://serpspur.com/api/v1/backlinks?domain=serpspur.com&include_links=1&limit=1000&link_mode=one_per_domain&dofollow_only=1&platform_type=blogs&min_rank=40" \
   -H "Authorization: Bearer ss_live_YOUR_API_KEY"
 
-# Page 2+: Stream Millions Using next_cursor (Skips Summary -> 50 Cr / 1,000)
+# Page 2+: Stream Millions Using next_cursor (Skips Summary -> 100 Cr / 1,000)
 curl -X GET "https://serpspur.com/api/v1/backlinks?domain=serpspur.com&cursor=NEXT_CURSOR_TOKEN&limit=1000&format=csv" \
   -H "Authorization: Bearer ss_live_YOUR_API_KEY" -o backlinks-page2.csv
 ```
@@ -147,7 +147,7 @@ print_r($data);
     "top_backlinks": [ { "referring_domain": "techcrunch.com", "domain_rank": 92, "is_dofollow": true, "platform_type": "cms,blogs", "first_seen": "2026-03-14" } ],
     "pagination": { "returned_count": 100, "total_available": 28400, "has_more": true, "next_cursor": "eyJzZWFyY2hfYWZ0ZXIiOi..." }
   },
-  "billing": { "credits_deducted": 48, "links_returned": 100, "summary_skipped": false, "downgraded_zero_links": false }
+  "billing": { "credits_deducted": 81, "links_returned": 100, "summary_skipped": false, "downgraded_zero_links": false }
 }
 ```
 
@@ -161,32 +161,53 @@ techcrunch.com,https://techcrunch.com/seo-analytics-platforms-2026/,https://serp
 
 ## `POST` `/api/v1/backlinks/gap`
 
-### Competitor Backlink Gap Intersection (1–4 Competitors)
+### Competitor Backlink Gap with Exact Pages (1–4 Competitors)
 
 - **Base URL:** `https://serpspur.com/api/v1/backlinks/gap`
-- **Credit Cost:** 50 Credits / search + 70 per 1,000 rows returned
+- **Credit Cost:** 125 Credits / competitor + 150 per 1,000 websites returned
 - **Cache Policy:** Live Intersection
 
-Finds high-authority referring domains linking to your competitors that do NOT yet link to your target domain — ranked by authority for immediate outreach prospecting.
+Finds the websites that link to your competitors and not to you. Every website comes with the exact page of its link, the anchor text inside its sentence, and how good the chance is to get a link there too.
 
 #### Parameters
 
 | Parameter | Required | Type | Default | Description |
 | :--- | :---: | :--- | :--- | :--- |
-| `target` | **Yes** | `string` | `—` | Your domain to exclude from results (e.g. serpspur.com). |
-| `competitors` | **Yes** | `array<string>` | `—` | 1 to 4 competitor domains to intersect (e.g. ["ahrefs.com","semrush.com"]). |
-| `intersection` | No | `enum` | `"all"` | "all" (sites linking to ALL listed competitors) or "partial" (linking to any competitor). |
-| `limit` | No | `integer` | `50` | Max prospect domains returned (10–500). You pay for the rows actually returned. |
+| `target` | **Yes** | `string` | `—` | Your website. Websites that already link to it are left out. |
+| `competitors` | **Yes** | `array<string>` | `—` | 1 to 4 competitor domains (e.g. ["competitor-one.com","competitor-two.com"]). |
+| `intersection` | No | `enum` | `"any"` | "any" (websites that link to at least one competitor) or "all" (websites that link to every one of them). |
+| `limit` | No | `integer` | `50` | Most websites returned (10–500), best chance first. You pay for the websites actually returned. |
+| `min_rank` | No | `integer` | `0` | Only websites with at least this Domain Rank (0–100). |
+| `max_spam_score` | No | `integer` | `—` | Only links with at most this spam score (0–100). |
+| `dofollow_only` | No | `boolean` | `false` | Only follow links. |
 | `mode` | No | `enum` | `"live"` | "live" or "sandbox" (0 Cr). |
 
 #### Response Fields
 
-**gap_opportunities[] Fields**
+**opportunities[]: one entry per website, best chance first**
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `domain / domain_rank` | `string / int` | Prospect referring domain and 0–100 Domain Rank. |
-| `competitors_linked_count / competitor_links` | `int / object` | How many competitors each prospect links to and exact link counts per competitor. |
+| `referring_domain / domain_rank / spam_score` | `string / int / int` | The website that links to your competitors, its Domain Rank (0–100) and the spam score of the link (0–100). |
+| `chance / chance_reasons[]` | `enum / array` | `high`, `add_yourself` (a page where you can add your website yourself), `good` or `low`, with the reasons in words. |
+| `competitors[].domain / backlinks` | `string / int \| null` | The competitors this website links to, and how many links each of them has there. `null`: it links there, but the number is not known. |
+| `platform / country / first_seen` | `string / string / date` | Kind of website, its country (ISO-2) and the day the link was first seen. |
+
+**opportunities[].page: the exact place of the link**
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `url / title / kind` | `string` | The page with the link, its title, and what it is (list, article, directory, profile, forum and more). |
+| `text_before / anchor / text_after` | `string` | The sentence around the link. An empty anchor means the link has no text, for example a picture. |
+| `links_to / links_to_competitors[]` | `string / array` | The page of the competitor it links to, and every competitor named on the same page. |
+| `follow / place` | `boolean / string` | Whether the link passes its strength on, and where on the page it stands. |
+
+**summary and billing**
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `summary.websites_found / linking_to_several` | `int` | How many websites this search found before your limit cuts the list, and how many of them link to several of your competitors. With `intersection` "all": every website in the index that links to all of them. |
+| `billing.credits_deducted / rows_billed` | `int` | What this call cost and for how many websites. |
 
 #### Code Examples
 
@@ -195,17 +216,17 @@ Finds high-authority referring domains linking to your competitors that do NOT y
 curl -X POST "https://serpspur.com/api/v1/backlinks/gap" \
   -H "Authorization: Bearer ss_live_YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"target":"serpspur.com","competitors":["ahrefs.com","semrush.com"],"intersection":"all","limit":50}'
+  -d '{"target":"your-website.com","competitors":["competitor-one.com","competitor-two.com"],"intersection":"any","limit":50}'
 ```
 
 **Node.js (fetch)**
 ```javascript
-fetch('https://serpspur.com/api/v1/backlinks/gap', { method: 'POST', headers: { 'Authorization': 'Bearer ss_live_YOUR_API_KEY', 'Content-Type': 'application/json' }, body: JSON.stringify({ target: 'serpspur.com', competitors: ['ahrefs.com','semrush.com'] }) });
+fetch('https://serpspur.com/api/v1/backlinks/gap', { method: 'POST', headers: { 'Authorization': 'Bearer ss_live_YOUR_API_KEY', 'Content-Type': 'application/json' }, body: JSON.stringify({ target: 'your-website.com', competitors: ['competitor-one.com','competitor-two.com'] }) });
 ```
 
 **Python (requests)**
 ```python
-requests.post("https://serpspur.com/api/v1/backlinks/gap", headers={"Authorization": "Bearer ss_live_YOUR_API_KEY"}, json={"target": "serpspur.com", "competitors": ["ahrefs.com", "semrush.com"]})
+requests.post("https://serpspur.com/api/v1/backlinks/gap", headers={"Authorization": "Bearer ss_live_YOUR_API_KEY"}, json={"target": "your-website.com", "competitors": ["competitor-one.com", "competitor-two.com"]})
 ```
 
 **PHP (cURL)**
@@ -221,7 +242,7 @@ curl_setopt_array($ch, [
         'Content-Type: application/json',
         'Accept: application/json',
     ],
-    CURLOPT_POSTFIELDS     => '{"target":"serpspur.com","competitors":["ahrefs.com","semrush.com"],"intersection":"all","limit":50}',
+    CURLOPT_POSTFIELDS     => '{"target":"your-website.com","competitors":["competitor-one.com","competitor-two.com"],"intersection":"any","limit":50}',
 ]);
 $response = curl_exec($ch);
 curl_close($ch);
@@ -235,8 +256,30 @@ print_r($data);
 ```json
 {
   "success": true,
-  "data": { "target": "serpspur.com", "competitors": ["ahrefs.com","semrush.com"], "total_opportunities": 42, "gap_opportunities": [ { "domain": "searchenginejournal.com", "domain_rank": 89, "competitors_linked_count": 2 } ] },
-  "billing": { "credits_deducted": 25 }
+  "data": {
+    "target": "your-website.com",
+    "competitors": ["competitor-one.com", "competitor-two.com"],
+    "intersection_mode": "any",
+    "summary": { "websites_found": 73, "linking_to_several": 21, "total_opportunities": 42, "high_chance_count": 6 },
+    "opportunities": [ {
+      "referring_domain": "city-magazine.example",
+      "domain_rank": 78,
+      "spam_score": 2,
+      "chance": "high",
+      "competitors": [ { "domain": "competitor-one.com", "backlinks": 3 }, { "domain": "competitor-two.com", "backlinks": 1 } ],
+      "page": {
+        "url": "https://city-magazine.example/best-coffee",
+        "title": "The 12 best places for coffee in the city",
+        "kind": "list",
+        "text_before": "For a quiet morning, try ",
+        "anchor": "Competitor One",
+        "text_after": ", which roasts its own beans.",
+        "follow": true,
+        "place": "article"
+      }
+    } ]
+  },
+  "billing": { "credits_deducted": 257, "rows_billed": 42 }
 }
 ```
 
